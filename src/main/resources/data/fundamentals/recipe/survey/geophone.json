@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "PMP",
+    " N "
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "P": {
+      "item": "tfmg:plastic_sheet"
+    },
+    "M": {
+      "item": "fundamentals:steel_magnet"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "id": "fundamentals:geophone",
+    "count": 4
+  }
+}

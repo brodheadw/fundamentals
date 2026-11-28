@@ -229,6 +229,10 @@
     "fundamentals:sodium_lamp",
     "fundamentals:blacklight",
     "fundamentals:mercury_vapour_lamp",
-    "fundamentals:low_pressure_sodium_lamp"
+    "fundamentals:low_pressure_sodium_lamp",
+    "fundamentals:muon_telescope",
+    "fundamentals:geophone",
+    "fundamentals:seismograph",
+    "fundamentals:holotable"
   ]
 }

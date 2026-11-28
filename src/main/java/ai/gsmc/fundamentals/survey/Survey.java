@@ -1,7 +1,14 @@
 package ai.gsmc.fundamentals.survey;
 
 import ai.gsmc.fundamentals.Fundamentals;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
@@ -19,12 +26,21 @@ import java.util.function.BiConsumer;
  * Instruments for what happens out of sight: the Geiger counter, the seismometer and the radio telescope; and for the weather
  * and the land: the hair hygrometer, the weather radar, the weather balloon, the aerial camera and the magnetometer; and from orbit, the
  * Earth-observation satellite and the ground station that tasks it; and on the bench, the arc spectrometer that assays a sample and
- * the oscilloscope that traces a signal; and for a mountain laboratory, the dip needle, the gravimeter and the transit telescope.
+ * the oscilloscope that traces a signal; and for a mountain laboratory, the dip needle, the gravimeter and the transit telescope;
+ * and under the ground, the ground-penetrating radar, the muon telescope, the seismograph and its geophones, and the holotable
+ * that shows what they found.
  */
 public final class Survey {
 
     private static final String[] POINTS = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"};
 
+    private static Block muonTelescope, geophone, seismograph, holotable;
+    private static BlockEntityType<MuonTelescopeBlockEntity> muonTelescopeEntity;
+    private static BlockEntityType<SeismographBlockEntity> seismographEntity;
+    private static BlockEntityType<HolotableBlockEntity> holotableEntity;
+    private static final DataComponentType<Integer> RADAR_BAND = DataComponentType.<Integer>builder()
+            .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
+    private static Item groundRadar, muonTelescopeItem, geophoneItem, seismographItem, holotableItem, surveyRecord, scintillator, photomultiplier;
     private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation, spectrometer, oscilloscope, dipNeedle, gravimeter, transitTelescope;
     private static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity;
     private static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity;
@@ -42,6 +58,16 @@ public final class Survey {
 
     private Survey() {}
 
+    public static Block muonTelescope() { return muonTelescope; }
+    public static Block geophone() { return geophone; }
+    public static Block seismograph() { return seismograph; }
+    public static Block holotable() { return holotable; }
+    public static BlockEntityType<MuonTelescopeBlockEntity> muonTelescopeEntity() { return muonTelescopeEntity; }
+    public static BlockEntityType<SeismographBlockEntity> seismographEntity() { return seismographEntity; }
+    public static BlockEntityType<HolotableBlockEntity> holotableEntity() { return holotableEntity; }
+    public static DataComponentType<Integer> radarBand() { return RADAR_BAND; }
+    public static Item groundRadar() { return groundRadar; }
+    public static Item surveyRecord() { return surveyRecord; }
     public static Block seismometer() { return seismometer; }
     public static Block radioTelescope() { return radioTelescope; }
     public static Block hygrometer() { return hygrometer; }
@@ -68,7 +94,8 @@ public final class Survey {
     public static Item satellite() { return satellite; }
     public static List<Item> items() {
         return List.of(geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
-                satellite, groundStationItem, spectrometerItem, oscilloscopeItem, dipNeedleItem, gravimeterItem, transitTelescopeItem);
+                satellite, groundStationItem, spectrometerItem, oscilloscopeItem, dipNeedleItem, gravimeterItem, transitTelescopeItem,
+                groundRadar, scintillator, photomultiplier, muonTelescopeItem, geophoneItem, seismographItem, holotableItem);
     }
 
     /** The compass point, of sixteen, from one place toward another: north is toward negative z. */
@@ -105,6 +132,15 @@ public final class Survey {
         registry.accept(Fundamentals.id("dip_needle"), dipNeedle);
         registry.accept(Fundamentals.id("gravimeter"), gravimeter);
         registry.accept(Fundamentals.id("transit_telescope"), transitTelescope);
+        muonTelescope = new MuonTelescopeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.METAL).noOcclusion());
+        geophone = new GeophoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5F).sound(SoundType.METAL).noOcclusion());
+        seismograph = new SeismographBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5F).sound(SoundType.METAL).noOcclusion());
+        holotable = new HolotableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F).sound(SoundType.METAL).noOcclusion()
+                .lightLevel(state -> 6));
+        registry.accept(Fundamentals.id("muon_telescope"), muonTelescope);
+        registry.accept(Fundamentals.id("geophone"), geophone);
+        registry.accept(Fundamentals.id("seismograph"), seismograph);
+        registry.accept(Fundamentals.id("holotable"), holotable);
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {
@@ -128,6 +164,27 @@ public final class Survey {
         registry.accept(Fundamentals.id("dip_needle"), dipNeedleEntity);
         registry.accept(Fundamentals.id("gravimeter"), gravimeterEntity);
         registry.accept(Fundamentals.id("transit_telescope"), transitTelescopeEntity);
+        muonTelescopeEntity = BlockEntityType.Builder.of(MuonTelescopeBlockEntity::new, muonTelescope).build(null);
+        seismographEntity = BlockEntityType.Builder.of(SeismographBlockEntity::new, seismograph).build(null);
+        holotableEntity = BlockEntityType.Builder.of(HolotableBlockEntity::new, holotable).build(null);
+        registry.accept(Fundamentals.id("muon_telescope"), muonTelescopeEntity);
+        registry.accept(Fundamentals.id("seismograph"), seismographEntity);
+        registry.accept(Fundamentals.id("holotable"), holotableEntity);
+    }
+
+    public static void registerComponents(BiConsumer<ResourceLocation, DataComponentType<?>> registry) {
+        registry.accept(Fundamentals.id("survey_record"), SurveyRecord.COMPONENT);
+        registry.accept(Fundamentals.id("radar_band"), RADAR_BAND);
+    }
+
+    /** A block's item with a line under its name saying what it is. */
+    private static BlockItem described(Block block, String name) {
+        return new BlockItem(block, new Item.Properties()) {
+            @Override
+            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                tooltip.add(Component.translatable("tooltip.fundamentals." + name).withStyle(ChatFormatting.GRAY));
+            }
+        };
     }
 
     public static void registerEntities(BiConsumer<ResourceLocation, EntityType<?>> registry) {
@@ -153,5 +210,13 @@ public final class Survey {
         registry.accept(Fundamentals.id("dip_needle"), dipNeedleItem = new BlockItem(dipNeedle, new Item.Properties()));
         registry.accept(Fundamentals.id("gravimeter"), gravimeterItem = new BlockItem(gravimeter, new Item.Properties()));
         registry.accept(Fundamentals.id("transit_telescope"), transitTelescopeItem = new BlockItem(transitTelescope, new Item.Properties()));
+        registry.accept(Fundamentals.id("ground_radar"), groundRadar = new GroundRadarItem(new Item.Properties().stacksTo(1)));
+        registry.accept(Fundamentals.id("plastic_scintillator"), scintillator = new Item(new Item.Properties()));
+        registry.accept(Fundamentals.id("photomultiplier_tube"), photomultiplier = new Item(new Item.Properties()));
+        registry.accept(Fundamentals.id("muon_telescope"), muonTelescopeItem = described(muonTelescope, "muon_telescope"));
+        registry.accept(Fundamentals.id("geophone"), geophoneItem = described(geophone, "geophone"));
+        registry.accept(Fundamentals.id("seismograph"), seismographItem = described(seismograph, "seismograph"));
+        registry.accept(Fundamentals.id("holotable"), holotableItem = described(holotable, "holotable"));
+        registry.accept(Fundamentals.id("survey_record"), surveyRecord = new SurveyRecordItem(new Item.Properties().stacksTo(1)));
     }
 }

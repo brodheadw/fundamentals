@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LQL",
+    "PMP",
+    "AAA"
+  ],
+  "key": {
+    "L": {
+      "item": "fundamentals:led_chip"
+    },
+    "Q": {
+      "item": "fundamentals:lens"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    },
+    "A": {
+      "tag": "c:plates/aluminum"
+    }
+  },
+  "result": {
+    "id": "fundamentals:holotable",
+    "count": 2
+  }
+}

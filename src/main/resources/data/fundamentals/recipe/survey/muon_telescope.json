@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "PMP",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "S": {
+      "item": "fundamentals:plastic_scintillator"
+    },
+    "P": {
+      "item": "fundamentals:photomultiplier_tube"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    }
+  },
+  "result": {
+    "id": "fundamentals:muon_telescope",
+    "count": 1
+  }
+}

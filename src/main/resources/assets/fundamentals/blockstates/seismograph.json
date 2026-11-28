@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/seismograph"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/seismograph",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/seismograph",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/seismograph",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fundamentals:block/seismograph"
+    },
+    "facing=down": {
+      "model": "fundamentals:block/seismograph"
+    }
+  }
+}
