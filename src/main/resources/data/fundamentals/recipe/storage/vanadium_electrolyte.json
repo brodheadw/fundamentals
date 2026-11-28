@@ -1,0 +1,35 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:vanadium_pentoxide"
+    },
+    {
+      "item": "fundamentals:vanadium_pentoxide"
+    },
+    {
+      "item": "fundamentals:oxalic_acid"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "tfmg:sulfuric_acid"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:vanadium_electrolyte",
+      "amount": 1000
+    },
+    {
+      "id": "tfmg:carbon_dioxide",
+      "amount": 250
+    }
+  ],
+  "heat_requirement": "heated"
+}

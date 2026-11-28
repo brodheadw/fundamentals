@@ -1130,11 +1130,13 @@ def batteries():
     pgm_vat("ethylene_carbonate", item("silver_nugget") + [fluid("tfmg:ethylene", 500), fluid("tfmg:air", 500), fluid("tfmg:carbon_dioxide", 250)],
             [result("ethylene_carbonate", 2), {"id": "fundamentals:silver_nugget", "chance": 0.95}], folder=USES)
     mixing("lithium_ion_electrolyte", item("lithium_hexafluorophosphate") + item("ethylene_carbonate", 2), [result_fluid("lithium_ion_electrolyte", 500)])
-    for cathode in ("nmc_cathode", "lfp_cathode"):
-        mixing(f"lithium_charge_from_{cathode}", item(cathode) + tag("c:dusts/graphite") + tag("c:plates/aluminum") + tag("c:plates/copper") + separator
-               + [fluid("lithium_ion_electrolyte", 250)], [result("tfmg:lithium_charge", 2)])
+    # The Factory's lithium charge is the NMC cell; an LFP cell, 3.2 V to NMC's 3.7, is a cell of its own.
+    for cathode, cell, name in (("nmc_cathode", "tfmg:lithium_charge", "lithium_charge_from_nmc_cathode"), ("lfp_cathode", "lfp_cell", "lfp_cell")):
+        mixing(name, item(cathode) + tag("c:dusts/graphite") + tag("c:plates/aluminum") + tag("c:plates/copper") + separator
+               + [fluid("lithium_ion_electrolyte", 250)], [result(cell, 2)])
     disabled(TFMG / "crafting/materials/lithium_charge.json")
     accumulator(TFMG / "crafting/materials/accumulatorfrom_lithium.json", [" W ", "CKC", " B "], "tfmg:lithium_charge")
+    accumulator(USES / "accumulator_from_lfp.json", [" W ", "CKC", " B "], "lfp_cell")
 
     mixing("nickel_hydroxide", tag("c:nuggets/zinc") + [fluid("nickel_sulfate_liquor", 500), fluid("caustic_soda", 500)], [result("nickel_hydroxide", 2)])
     tag_file(DATA / "tags/item/hydride_rare_earths.json", ["fundamentals:lanthanum_ingot", "fundamentals:cerium_ingot"])

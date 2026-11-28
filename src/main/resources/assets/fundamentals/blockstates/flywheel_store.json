@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "horizontal_axis=x": {
+      "model": "fundamentals:block/flywheel_store"
+    },
+    "horizontal_axis=z": {
+      "model": "fundamentals:block/flywheel_store",
+      "y": 90
+    }
+  }
+}

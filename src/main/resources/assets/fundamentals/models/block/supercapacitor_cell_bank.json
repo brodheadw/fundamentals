@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fundamentals:block/supercapacitor_cell_bank",
+    "north": "fundamentals:block/supercapacitor_cell_bank",
+    "south": "fundamentals:block/supercapacitor_cell_bank",
+    "east": "fundamentals:block/supercapacitor_cell_bank",
+    "west": "fundamentals:block/supercapacitor_cell_bank",
+    "up": "fundamentals:block/supercapacitor_cell_bank_top",
+    "down": "fundamentals:block/supercapacitor_cell_bank_inner"
+  }
+}

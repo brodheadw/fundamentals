@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "SKS",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "tag": "c:storage_blocks/steel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "K": {
+      "item": "create:clutch"
+    }
+  },
+  "result": {
+    "id": "fundamentals:flywheel_store"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fundamentals:block/lead_acid_cell_bank",
+    "north": "fundamentals:block/lead_acid_cell_bank",
+    "south": "fundamentals:block/lead_acid_cell_bank",
+    "east": "fundamentals:block/lead_acid_cell_bank",
+    "west": "fundamentals:block/lead_acid_cell_bank",
+    "up": "fundamentals:block/lead_acid_cell_bank_top",
+    "down": "fundamentals:block/lead_acid_cell_bank_inner"
+  }
+}

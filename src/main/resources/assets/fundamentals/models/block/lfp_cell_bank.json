@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fundamentals:block/lfp_cell_bank",
+    "north": "fundamentals:block/lfp_cell_bank",
+    "south": "fundamentals:block/lfp_cell_bank",
+    "east": "fundamentals:block/lfp_cell_bank",
+    "west": "fundamentals:block/lfp_cell_bank",
+    "up": "fundamentals:block/lfp_cell_bank_top",
+    "down": "fundamentals:block/lfp_cell_bank_inner"
+  }
+}

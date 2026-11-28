@@ -32,6 +32,7 @@ public final class Losses {
                 : block instanceof VoltageAlteringBlockEntity || block instanceof LargeTransformerBlockEntity ? 0.98
                 : block instanceof LargeSwitchBlockEntity ? 1
                 : block instanceof ConverterBlockEntity || block instanceof AccumulatorBlockEntity ? 0.95
+                : block instanceof ai.gsmc.fundamentals.storage.StoreBlockEntity store ? store.efficiency()
                 : block instanceof PowerSupplyBlockEntity ? 0.85
                 : block instanceof ElectricPumpBlockEntity ? 0.7
                 : block instanceof ElectrodeHolderBlockEntity ? 0.6
