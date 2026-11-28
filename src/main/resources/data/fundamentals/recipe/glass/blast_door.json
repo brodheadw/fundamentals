@@ -2,19 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "HYH",
-    "HLH",
-    "HMH"
+    "CWC",
+    "WMW",
+    "CWC"
   ],
   "key": {
-    "H": {
-      "item": "tfmg:heavy_plate"
+    "C": {
+      "item": "fundamentals:tungsten_carbide"
     },
-    "Y": {
-      "tag": "c:dyes/yellow"
-    },
-    "L": {
-      "item": "fundamentals:laminated_glass"
+    "W": {
+      "item": "fundamentals:tungsten_ingot"
     },
     "M": {
       "item": "tfmg:electric_motor"
