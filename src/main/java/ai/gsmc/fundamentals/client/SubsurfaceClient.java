@@ -169,7 +169,9 @@ public final class SubsurfaceClient {
             float target = tile.turn() * 45;
             if (Float.isNaN(tile.shownTurn)) tile.shownTurn = target;
             float gap = ((target - tile.shownTurn) % 360 + 540) % 360 - 180;
-            tile.shownTurn += Math.signum(gap) * Math.min(Math.abs(gap), 1.5F);
+            // eases toward its turn at ninety degrees a second, whatever the frame rate
+            float step = 4.5F * net.minecraft.client.Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
+            tile.shownTurn += Math.signum(gap) * Math.min(Math.abs(gap), step);
             double scale = HolotableBlockEntity.scale(record, table.w(), table.d());
             float sx = record.sizeX() * record.cell(), sz = record.sizeZ() * record.cell();
             ms.pushPose();

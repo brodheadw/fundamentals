@@ -233,6 +233,7 @@
     "fundamentals:muon_telescope",
     "fundamentals:geophone",
     "fundamentals:seismograph",
-    "fundamentals:holotable"
+    "fundamentals:holotable",
+    "fundamentals:strike_plate"
   ]
 }
