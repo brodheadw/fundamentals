@@ -118,6 +118,7 @@ GASES = {
     "uranium_hexafluoride": ("Uranium Hexafluoride", 0xF2F2EC),
     "enriched_uranium_hexafluoride": ("Enriched Uranium Hexafluoride", 0xEEF2E4),
     "depleted_uranium_hexafluoride": ("Depleted Uranium Hexafluoride", 0xE8E8E6),
+    "highly_enriched_uranium_hexafluoride": ("Highly Enriched Uranium Hexafluoride", 0xEAF0DC),
     "phosphorus_pentafluoride": ("Phosphorus Pentafluoride", 0xF0F2EE),
     "sulfur_dioxide": ("Sulfur Dioxide", 0xF2F0E2),
     "sulfur_trioxide": ("Sulfur Trioxide", 0xF4F2EA),
