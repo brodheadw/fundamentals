@@ -2,29 +2,26 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "fundamentals:lfp_cathode"
+      "item": "fundamentals:activated_carbon"
     },
     {
-      "tag": "c:dusts/graphite"
+      "item": "fundamentals:activated_carbon"
     },
     {
       "tag": "c:plates/aluminum"
     },
     {
-      "tag": "c:plates/copper"
-    },
-    {
-      "tag": "c:plates/polyethylene"
+      "item": "minecraft:paper"
     },
     {
       "type": "neoforge:single",
       "amount": 250,
-      "fluid": "fundamentals:lithium_ion_electrolyte"
+      "fluid": "fundamentals:supercapacitor_electrolyte"
     }
   ],
   "results": [
     {
-      "id": "tfmg:lithium_charge",
+      "id": "fundamentals:supercapacitor_cell",
       "count": 2
     }
   ]

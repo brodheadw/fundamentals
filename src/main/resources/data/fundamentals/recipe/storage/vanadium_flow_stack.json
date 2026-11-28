@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "GMG",
+    "PMP"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "G": {
+      "tag": "c:dusts/graphite"
+    },
+    "M": {
+      "item": "fundamentals:eptfe_laminate"
+    },
+    "P": {
+      "tag": "c:plates/pvc"
+    }
+  },
+  "result": {
+    "id": "fundamentals:vanadium_flow_stack"
+  }
+}

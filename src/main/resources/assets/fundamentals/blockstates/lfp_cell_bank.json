@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fundamentals:block/lfp_cell_bank"
+    }
+  }
+}

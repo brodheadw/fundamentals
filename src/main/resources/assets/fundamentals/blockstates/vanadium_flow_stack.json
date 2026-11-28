@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "horizontal_axis=x": {
+      "model": "fundamentals:block/vanadium_flow_stack"
+    },
+    "horizontal_axis=z": {
+      "model": "fundamentals:block/vanadium_flow_stack",
+      "y": 90
+    }
+  }
+}

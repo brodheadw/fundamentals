@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fundamentals:block/nmc_cell_bank",
+    "north": "fundamentals:block/nmc_cell_bank",
+    "south": "fundamentals:block/nmc_cell_bank",
+    "east": "fundamentals:block/nmc_cell_bank",
+    "west": "fundamentals:block/nmc_cell_bank",
+    "up": "fundamentals:block/nmc_cell_bank_top",
+    "down": "fundamentals:block/nmc_cell_bank_inner"
+  }
+}

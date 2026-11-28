@@ -108,7 +108,8 @@ public class BatteryTests {
         var cathode = processing(helper, "fundamentals:uses/lfp_cathode");
         helper.assertTrue(takes(cathode, "fundamentals:iron_phosphate") && takes(cathode, "fundamentals:lithium_carbonate") && gives(cathode, "fundamentals:lfp_cathode"),
                 "iron phosphate should calcine with lithium carbonate to LFP");
-        step(helper, "lithium_charge_from_lfp_cathode", "fundamentals:lfp_cathode", "tfmg:lithium_charge");
+        step(helper, "lfp_cell", "fundamentals:lfp_cathode", "fundamentals:lfp_cell");
+        accumulator(helper, "fundamentals:uses/accumulator_from_lfp", "fundamentals:lfp_cell");
         helper.succeed();
     }
 

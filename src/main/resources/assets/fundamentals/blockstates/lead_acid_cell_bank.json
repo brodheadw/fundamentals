@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fundamentals:block/lead_acid_cell_bank"
+    }
+  }
+}

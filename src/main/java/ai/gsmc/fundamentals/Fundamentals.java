@@ -85,6 +85,7 @@ public class Fundamentals {
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlocks(helper::register);
                 MaterialItems.registerBlocks(helper::register);
                 Electricity.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.storage.Storage.registerBlocks(helper::register);
                 Separation.registerBlocks(helper::register);
                 Uses.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.bombs.Bombs.registerBlocks(helper::register);
@@ -107,6 +108,7 @@ public class Fundamentals {
                 IronWorking.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlockEntities(helper::register);
                 Electricity.registerBlockEntities(helper::register);
+                ai.gsmc.fundamentals.storage.Storage.registerBlockEntities(helper::register);
                 Separation.registerBlockEntities(helper::register);
                 Plastics.registerBlockEntities(helper::register);
                 Titanium.registerBlockEntities(helper::register);
@@ -162,6 +164,7 @@ public class Fundamentals {
                 HandTools.registerItems(helper::register);
                 MaterialItems.registerItems(helper::register);
                 Electricity.registerItems(helper::register);
+                ai.gsmc.fundamentals.storage.Storage.registerItems(helper::register);
                 Separation.registerItems(helper::register);
                 Uses.registerItems(helper::register);
                 ai.gsmc.fundamentals.uses.Arms.registerItems(helper::register);
@@ -278,6 +281,7 @@ public class Fundamentals {
             ai.gsmc.fundamentals.client.AutomataClient.register(modBus);
             ai.gsmc.fundamentals.client.WeatherClient.register(modBus);
             ai.gsmc.fundamentals.client.InstrumentClient.register(modBus);
+            ai.gsmc.fundamentals.client.StorageClient.register(modBus);
             modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers.class,
                     event -> event.registerEntityRenderer(ai.gsmc.fundamentals.bombs.Bombs.charge(), net.minecraft.client.renderer.entity.TntRenderer::new));
         }
@@ -301,6 +305,7 @@ public class Fundamentals {
                     ai.gsmc.fundamentals.mill.WoodenMill.items().forEach(output::accept);
                     HandTools.items().forEach(output::accept);
                     Electricity.items().forEach(output::accept);
+                    ai.gsmc.fundamentals.storage.Storage.items().forEach(output::accept);
                     Thermometers.items().forEach(output::accept);
                     ai.gsmc.fundamentals.air.Barometers.items().forEach(output::accept);
                     output.accept(ai.gsmc.fundamentals.air.FieldMill.item());

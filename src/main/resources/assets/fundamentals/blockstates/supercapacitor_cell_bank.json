@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fundamentals:block/supercapacitor_cell_bank"
+    }
+  }
+}

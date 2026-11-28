@@ -615,6 +615,23 @@
       "autoignition": 458,
       "toxic": true
     },
+    "fundamentals:vanadium_electrolyte": {
+      "density": 1350,
+      "viscosity": 5.0,
+      "freezes": -10,
+      "boils": 105,
+      "aqueous": true,
+      "corrosive": true
+    },
+    "fundamentals:supercapacitor_electrolyte": {
+      "density": 880,
+      "viscosity": 0.6,
+      "freezes": -45,
+      "boils": 82,
+      "flash_point": 2,
+      "autoignition": 524,
+      "toxic": true
+    },
     "fundamentals:phosphorus_pentafluoride": {
       "density": 5.24,
       "freezes": -93.8,

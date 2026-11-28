@@ -103,6 +103,7 @@ PRECURSORS = {
     "oleum": ("Oleum", 0xD8D4C8),
     "methanol": ("Methanol", 0xF2F4F6),
     "formaldehyde": ("Formalin", 0xEEF2EE),
+    "supercapacitor_electrolyte": ("Supercapacitor Electrolyte", 0xF0F2EE),
 }
 GASES = {
     "argon": ("Argon", 0xC8D8F0),
@@ -135,7 +136,8 @@ PLATINUM_LIQUORS = {
 }
 SULFATE_LIQUORS = {"beryllium_sulfate_liquor": ("Beryllium Sulfate Liquor", CLEAR), "lithium_sulfate_liquor": ("Lithium Sulfate Liquor", CLEAR),
                    "uranyl_sulfate_liquor": ("Uranyl Sulfate Liquor", 0xE2E070), "zinc_leach_liquor": ("Zinc Leach Liquor", 0xC6CCB0),
-                   "zinc_sulfate_liquor": ("Zinc Sulfate Liquor", CLEAR), "indium_sulfate_liquor": ("Indium Sulfate Liquor", 0xC8B48C)}
+                   "zinc_sulfate_liquor": ("Zinc Sulfate Liquor", CLEAR), "indium_sulfate_liquor": ("Indium Sulfate Liquor", 0xC8B48C),
+                   "vanadium_electrolyte": ("Vanadium Electrolyte", 0x2A4F66)}
 CHLORIDE_LIQUORS = {"indium_chloride_liquor": ("Indium Chloride Liquor", CLEAR)}
 CAUSTICS = {"caustic_soda": ("Caustic Soda", 0xEEF2F0), "sodium_aluminate_liquor": ("Sodium Aluminate Liquor", 0xB8864A),
             "sodium_tungstate_liquor": ("Sodium Tungstate Liquor", 0xE6ECE8), "spent_bayer_liquor": ("Spent Bayer Liquor", 0xB89060),
