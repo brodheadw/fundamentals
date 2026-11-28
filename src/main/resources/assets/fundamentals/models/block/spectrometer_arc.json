@@ -1,0 +1,45 @@
+{
+  "textures": {
+    "arc": "fundamentals:block/spectrometer_arc",
+    "particle": "fundamentals:block/spectrometer_arc"
+  },
+  "elements": [
+    {
+      "from": [
+        11.6,
+        10,
+        4.6
+      ],
+      "to": [
+        12.4,
+        11,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#arc"
+        },
+        "south": {
+          "texture": "#arc"
+        },
+        "east": {
+          "texture": "#arc"
+        },
+        "west": {
+          "texture": "#arc"
+        },
+        "up": {
+          "texture": "#arc"
+        },
+        "down": {
+          "texture": "#arc"
+        }
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ]
+}

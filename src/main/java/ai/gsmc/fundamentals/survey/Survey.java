@@ -18,13 +18,16 @@ import java.util.function.BiConsumer;
 /**
  * Instruments for what happens out of sight: the Geiger counter, the seismometer and the radio telescope; and for the weather
  * and the land: the hair hygrometer, the weather radar, the weather balloon, the aerial camera and the magnetometer; and from orbit, the
- * Earth-observation satellite and the ground station that tasks it.
+ * Earth-observation satellite and the ground station that tasks it; and on the bench, the arc spectrometer that assays a sample and
+ * the oscilloscope that traces a signal.
  */
 public final class Survey {
 
     private static final String[] POINTS = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"};
 
-    private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation;
+    private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation, spectrometer, oscilloscope;
+    private static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity;
+    private static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity;
     private static BlockEntityType<SeismometerBlockEntity> seismometerEntity;
     private static BlockEntityType<RadioTelescopeBlockEntity> radioTelescopeEntity;
     private static BlockEntityType<HygrometerBlockEntity> hygrometerEntity;
@@ -32,7 +35,7 @@ public final class Survey {
     private static BlockEntityType<GroundStationBlockEntity> groundStationEntity;
     private static EntityType<WeatherBalloon> weatherBalloonEntity;
     private static Item geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
-            satellite, groundStationItem;
+            satellite, groundStationItem, spectrometerItem, oscilloscopeItem, assaySlip;
 
     private Survey() {}
 
@@ -41,6 +44,11 @@ public final class Survey {
     public static Block hygrometer() { return hygrometer; }
     public static Block weatherRadar() { return weatherRadar; }
     public static Block groundStation() { return groundStation; }
+    public static Block spectrometer() { return spectrometer; }
+    public static Block oscilloscope() { return oscilloscope; }
+    public static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity() { return spectrometerEntity; }
+    public static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity() { return oscilloscopeEntity; }
+    public static Item assaySlip() { return assaySlip; }
     public static BlockEntityType<SeismometerBlockEntity> seismometerEntity() { return seismometerEntity; }
     public static BlockEntityType<RadioTelescopeBlockEntity> radioTelescopeEntity() { return radioTelescopeEntity; }
     public static BlockEntityType<HygrometerBlockEntity> hygrometerEntity() { return hygrometerEntity; }
@@ -51,7 +59,7 @@ public final class Survey {
     public static Item satellite() { return satellite; }
     public static List<Item> items() {
         return List.of(geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
-                satellite, groundStationItem);
+                satellite, groundStationItem, spectrometerItem, oscilloscopeItem);
     }
 
     /** The compass point, of sixteen, from one place toward another: north is toward negative z. */
@@ -75,6 +83,10 @@ public final class Survey {
         registry.accept(Fundamentals.id("weather_radar"), weatherRadar);
         groundStation = new GroundStationBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.METAL).noOcclusion());
         registry.accept(Fundamentals.id("ground_station"), groundStation);
+        spectrometer = new SpectrometerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.METAL).noOcclusion());
+        oscilloscope = new OscilloscopeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion());
+        registry.accept(Fundamentals.id("spectrometer"), spectrometer);
+        registry.accept(Fundamentals.id("oscilloscope"), oscilloscope);
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {
@@ -88,6 +100,10 @@ public final class Survey {
         registry.accept(Fundamentals.id("weather_radar"), weatherRadarEntity);
         groundStationEntity = BlockEntityType.Builder.of(GroundStationBlockEntity::new, groundStation).build(null);
         registry.accept(Fundamentals.id("ground_station"), groundStationEntity);
+        spectrometerEntity = BlockEntityType.Builder.of(SpectrometerBlockEntity::new, spectrometer).build(null);
+        oscilloscopeEntity = BlockEntityType.Builder.of(OscilloscopeBlockEntity::new, oscilloscope).build(null);
+        registry.accept(Fundamentals.id("spectrometer"), spectrometerEntity);
+        registry.accept(Fundamentals.id("oscilloscope"), oscilloscopeEntity);
     }
 
     public static void registerEntities(BiConsumer<ResourceLocation, EntityType<?>> registry) {
@@ -107,5 +123,8 @@ public final class Survey {
         registry.accept(Fundamentals.id("magnetometer"), magnetometer = new MagnetometerItem(new Item.Properties().stacksTo(1)));
         registry.accept(Fundamentals.id("satellite"), satellite = new SatelliteItem(new Item.Properties().stacksTo(1)));
         registry.accept(Fundamentals.id("ground_station"), groundStationItem = new BlockItem(groundStation, new Item.Properties()));
+        registry.accept(Fundamentals.id("spectrometer"), spectrometerItem = new BlockItem(spectrometer, new Item.Properties()));
+        registry.accept(Fundamentals.id("oscilloscope"), oscilloscopeItem = new BlockItem(oscilloscope, new Item.Properties()));
+        registry.accept(Fundamentals.id("assay_slip"), assaySlip = new Item(new Item.Properties().stacksTo(1)));
     }
 }

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "TMT",
+    "SBS"
+  ],
+  "key": {
+    "G": {
+      "item": "fundamentals:graphite"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "fundamentals:spectrometer",
+    "count": 1
+  }
+}

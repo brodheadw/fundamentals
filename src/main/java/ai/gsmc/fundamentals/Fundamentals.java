@@ -229,6 +229,7 @@ public class Fundamentals {
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.magnet.MagnetLure::onTooltip);
         NeoForge.EVENT_BUS.addListener(Magnets::attach);
         modBus.addListener(Oxidation::registerDataMaps);
+        modBus.addListener(ai.gsmc.fundamentals.survey.Assay::registerDataMaps);
         modBus.addListener(Temperatures::setup);
         modBus.addListener(Liquids::registerDataMaps);
         NeoForge.EVENT_BUS.addListener(Liquids::onDataMapsUpdated);
@@ -272,6 +273,7 @@ public class Fundamentals {
             ai.gsmc.fundamentals.client.GlassClient.register(modBus);
             ai.gsmc.fundamentals.client.AutomataClient.register(modBus);
             ai.gsmc.fundamentals.client.WeatherClient.register(modBus);
+            ai.gsmc.fundamentals.client.InstrumentClient.register(modBus);
             modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers.class,
                     event -> event.registerEntityRenderer(ai.gsmc.fundamentals.bombs.Bombs.charge(), net.minecraft.client.renderer.entity.TntRenderer::new));
         }
