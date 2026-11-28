@@ -2,7 +2,7 @@
   "type": "create:cutting",
   "ingredients": [
     {
-      "tag": "c:rods/steel"
+      "tag": "c:ingots/steel"
     }
   ],
   "processing_time": 100,
