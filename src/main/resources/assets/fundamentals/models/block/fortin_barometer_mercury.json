@@ -1,0 +1,38 @@
+{
+  "textures": {
+    "wood": "fundamentals:block/fortin_barometer_wood",
+    "front": "fundamentals:block/fortin_barometer_front",
+    "brass": "create:block/brass_block",
+    "cistern": "fundamentals:block/fortin_barometer_cistern",
+    "mercury": "fundamentals:block/fortin_barometer_mercury",
+    "particle": "create:block/brass_block"
+  },
+  "elements": [
+    {
+      "from": [
+        7.25,
+        8,
+        12.9
+      ],
+      "to": [
+        8.75,
+        9,
+        13.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mercury"
+        },
+        "east": {
+          "texture": "#mercury"
+        },
+        "west": {
+          "texture": "#mercury"
+        },
+        "up": {
+          "texture": "#mercury"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/gravimeter"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/gravimeter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/gravimeter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/gravimeter",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fundamentals:block/gravimeter"
+    },
+    "facing=down": {
+      "model": "fundamentals:block/gravimeter"
+    }
+  }
+}

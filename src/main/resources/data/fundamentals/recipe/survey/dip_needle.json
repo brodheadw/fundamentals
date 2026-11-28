@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BNB",
+    " W "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "N": {
+      "item": "fundamentals:steel_magnet"
+    },
+    "W": {
+      "item": "minecraft:dark_oak_planks"
+    }
+  },
+  "result": {
+    "id": "fundamentals:dip_needle",
+    "count": 1
+  }
+}

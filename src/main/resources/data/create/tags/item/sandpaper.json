@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "fundamentals:emery_cloth",
-    "fundamentals:garnet_paper"
+    "fundamentals:garnet_paper",
+    "fundamentals:steel_wool"
   ]
 }

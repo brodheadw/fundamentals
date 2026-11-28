@@ -2,10 +2,11 @@ package ai.gsmc.fundamentals.air;
 
 import net.minecraft.util.Mth;
 
-/** Two barometers: one reads the pressure, the other records it and warns of a falling glass. */
+/** Three barometers: two read the pressure, a wheel dial and a Fortin mercury column; the third records it and warns of a falling glass. */
 public enum Barometer {
     MERCURY("mercury_barometer", false),
-    BAROGRAPH("barograph", true);
+    BAROGRAPH("barograph", true),
+    FORTIN("fortin_barometer", false);
 
     /** The dial's span in hectopascals, from deep storm to a high, dry spell or a valley floor. */
     public static final double MIN = 940, MAX = 1060;

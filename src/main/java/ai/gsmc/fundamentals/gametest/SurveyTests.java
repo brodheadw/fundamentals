@@ -8,7 +8,10 @@ import ai.gsmc.fundamentals.survey.AerialCameraItem;
 import ai.gsmc.fundamentals.survey.Assay;
 import ai.gsmc.fundamentals.survey.OscilloscopeBlockEntity;
 import ai.gsmc.fundamentals.survey.SpectrometerBlockEntity;
+import ai.gsmc.fundamentals.survey.DipNeedleBlockEntity;
 import ai.gsmc.fundamentals.survey.Disturbances;
+import ai.gsmc.fundamentals.survey.GravimeterBlockEntity;
+import ai.gsmc.fundamentals.survey.TransitTelescopeBlockEntity;
 import ai.gsmc.fundamentals.survey.GeigerCounterItem;
 import ai.gsmc.fundamentals.survey.GroundStationBlockEntity;
 import ai.gsmc.fundamentals.survey.HygrometerBlockEntity;
@@ -305,5 +308,56 @@ public class SurveyTests {
             helper.assertTrue(scope.source() == OscilloscopeBlockEntity.Source.ELECTRIC && scope.ch1(0) > 0 && scope.ch2(0) > 0,
                     "the probe on the bulb reads its voltage and current: " + scope.ch1(0) + " V, " + scope.ch2(0) + " A");
         });
+    }
+
+    @GameTest(template = "empty", batch = "survey")
+    public void theDipNeedleReadsMoreBesideMagnetite(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Survey.dipNeedle().defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        DipNeedleBlockEntity needle = helper.getBlockEntity(at);
+        needle.sample(helper.getLevel());
+        double quiet = needle.reading().anomaly();
+        helper.setBlock(at.east(2), BuiltInRegistries.BLOCK.get(Fundamentals.id("magnetite_ore")).defaultBlockState().setValue(OreBlock.GRADE, OreBlock.Grade.CORE));
+        needle.sample(helper.getLevel());
+        helper.assertTrue(needle.reading().anomaly() - quiet > 1000 && needle.field().x > 0,
+                "magnetite two blocks east reads thousands of nT and turns the needle east: " + needle.reading());
+        helper.assertTrue(needle.signal() > 0, "and the comparator reads it");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "survey")
+    public void theGravimeterFeelsADenseMassBelow(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 5, 1);
+        helper.setBlock(at, Survey.gravimeter().defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        GravimeterBlockEntity gravimeter = helper.getBlockEntity(at);
+        gravimeter.sample(helper.getLevel());
+        double before = gravimeter.reading().microgal();
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(2, 3, 2))) helper.setBlock(pos, Blocks.IRON_BLOCK);
+        gravimeter.sample(helper.getLevel());
+        double anomaly = gravimeter.reading().microgal() - before;
+        // 27 m³ of iron, 5,200 kg/m³ over the rock, about three metres down: G·Δρ·V/r² ≈ 100 µGal
+        helper.assertTrue(anomaly > 30 && anomaly < 300 && gravimeter.reading().depth() > 0, "a buried iron mass reads a positive anomaly: " + anomaly + " µGal");
+        helper.succeed();
+    }
+
+    // alone in its batch: it sets the time of day
+    @GameTest(template = "empty", batch = "telescope")
+    public void theTransitTelescopeReadsTheMoonsPhase(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long time = level.getDayTime();
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Survey.transitTelescope().defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        TransitTelescopeBlockEntity telescope = helper.getBlockEntity(at);
+        try {
+            // midnight of the third night, a last-quarter moon
+            level.setDayTime(2 * 24000 + 18000);
+            telescope.sample(level);
+            helper.assertTrue(telescope.phase() == 2 && telescope.sunAltitude() < -80, "midnight of night three: last quarter, the Sun below: " + telescope.phase());
+            helper.assertTrue(telescope.sky() != TransitTelescopeBlockEntity.Sky.OPEN || telescope.signal() == 7,
+                    "under open sky the comparator counts the phase from new: " + telescope.signal());
+        } finally {
+            level.setDayTime(time);
+        }
+        helper.succeed();
     }
 }

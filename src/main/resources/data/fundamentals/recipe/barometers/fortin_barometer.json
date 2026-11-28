@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "WGW",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "W": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "fundamentals:mercury"
+    }
+  },
+  "result": {
+    "id": "fundamentals:fortin_barometer",
+    "count": 1
+  }
+}

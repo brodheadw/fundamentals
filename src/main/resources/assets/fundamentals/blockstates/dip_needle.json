@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/dip_needle"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/dip_needle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/dip_needle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/dip_needle",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fundamentals:block/dip_needle"
+    },
+    "facing=down": {
+      "model": "fundamentals:block/dip_needle"
+    }
+  }
+}
