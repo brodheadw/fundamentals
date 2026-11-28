@@ -269,7 +269,7 @@ OTHER_MINEABLE = {"pickaxe": ["fundamentals:bloomery", "fundamentals:panel_rack"
                                 "fundamentals:nmc_cell_bank", "fundamentals:lfp_cell_bank", "fundamentals:lead_acid_cell_bank", "fundamentals:supercapacitor_cell_bank",
                                 "fundamentals:vanadium_flow_stack", "fundamentals:flywheel_store", "fundamentals:muon_telescope", "fundamentals:geophone",
                                 "fundamentals:seismograph", "fundamentals:holotable", "fundamentals:pressurised_water_reactor", "fundamentals:steam_turbine",
-                                "fundamentals:cooling_tower", "fundamentals:plant_part", "fundamentals:plant_shell", "fundamentals:corium"] + BUILDING_BLOCKS + STORAGE_BLOCKS + PLASTIC_BLOCKS + FIXTURE_BLOCKS
+                                "fundamentals:cooling_tower", "fundamentals:plant_part", "fundamentals:plant_shell", "fundamentals:corium", "fundamentals:programmable_arm"] + BUILDING_BLOCKS + STORAGE_BLOCKS + PLASTIC_BLOCKS + FIXTURE_BLOCKS
                 + [f"fundamentals:{name}" for name in OXIDATION_BLOCKS]}
 # Laminated glass wants a pickaxe of iron; sapphire, Mohs 9, and the blast door's armour plate want diamond.
 OTHER_TIERED = {"stone": STORAGE_BLOCKS + [f"fundamentals:{name}" for name in OXIDATION_BLOCKS if name != "inert_storage_drum"]
