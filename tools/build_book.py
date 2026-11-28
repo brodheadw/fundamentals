@@ -1406,8 +1406,8 @@ def glass():
         "Source: Harris, Materials for Infrared Windows and Domes (SPIE, 1999).", "Sapphire windows")
         + [crafting("fundamentals:glass/sapphire_window")], 3)
     entry("glass", "blast_door", "The blast door", "fundamentals:blast_door", pages_of(
-        "A blast door is a slab of armour plate on a motor: the doors of Cheyenne Mountain weigh twenty-five tons apiece. Heavy plate, a laminated armour glass viewport, "
-        "a yellow dye for the hazard striping and an electric motor make a blast door. Placed, it stands three wide and three high in front of you, all of it at once, "
+        "A blast door is a slab of armour on a motor: the doors of Cheyenne Mountain weigh twenty-five tons apiece. This one is faced in tungsten carbide over tungsten, "
+        "the hardest and the densest armour there is, with no viewport; an electric motor slides it, and the lock's circuitry sits behind access panels on its inner face. Placed, it stands three wide and three high in front of you, all of it at once, "
         "and needs that much room.", "The blast door") + pages_of(
         "It opens on electricity alone. Its bottom middle block is the drive, an electrical block of The Factory's grid: fed at fifty volts or more, the two leaves slide apart, "
         "drawing a motor's load, 24 ohms, while they move and a holding latch's, 480, once open. Cut the circuit and an accumulator shuts them. "
