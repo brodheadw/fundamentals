@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "PMP",
+    "PNP"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:plates/copper"
+    },
+    "P": {
+      "item": "tfmg:plastic_sheet"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    },
+    "N": {
+      "item": "fundamentals:nickel_cadmium_cell"
+    }
+  },
+  "result": {
+    "id": "fundamentals:ground_radar",
+    "count": 1
+  }
+}

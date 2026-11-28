@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "CMC",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "C": {
+      "item": "tfmg:circuit_board"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    },
+    "B": {
+      "item": "fundamentals:nickel_cadmium_cell"
+    }
+  },
+  "result": {
+    "id": "fundamentals:seismograph",
+    "count": 1
+  }
+}

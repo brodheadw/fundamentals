@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "tfmg:plastic_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 50,
+      "fluid": "tfmg:creosote"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:plastic_scintillator"
+    }
+  ],
+  "heat_requirement": "heated"
+}

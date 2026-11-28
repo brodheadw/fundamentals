@@ -54,6 +54,11 @@ public final class Disturbances {
         return (Math.log10(Math.max(tonnesTnt, 1.0E-9) * 4.184E9 * COUPLING) - 4.8) / 1.5;
     }
 
+    /** The blast in tonnes of TNT that would make a quake of this magnitude. */
+    public static double tonnes(double magnitude) {
+        return Math.pow(10, 1.5 * magnitude + 4.8) / (4.184E9 * COUPLING);
+    }
+
     /** A fission bomb's yield, scaled from Little Boy's fifteen kilotons at a fireball of 24 blocks. */
     public static double kilotons(int radius) {
         return 15.0 * Math.pow(radius / 24.0, 3);

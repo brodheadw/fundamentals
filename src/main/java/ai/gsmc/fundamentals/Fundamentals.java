@@ -193,6 +193,7 @@ public class Fundamentals {
             event.register(Registries.DATA_COMPONENT_TYPE, helper -> {
                 Oxidation.registerComponents(helper::register);
                 Magnets.registerComponents(helper::register);
+                ai.gsmc.fundamentals.survey.Survey.registerComponents(helper::register);
             });
             event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, helper -> {
                 Oxidation.registerAttachments(helper::register);
@@ -281,6 +282,7 @@ public class Fundamentals {
             ai.gsmc.fundamentals.client.AutomataClient.register(modBus);
             ai.gsmc.fundamentals.client.WeatherClient.register(modBus);
             ai.gsmc.fundamentals.client.InstrumentClient.register(modBus);
+            ai.gsmc.fundamentals.client.SubsurfaceClient.register(modBus);
             ai.gsmc.fundamentals.client.StorageClient.register(modBus);
             modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers.class,
                     event -> event.registerEntityRenderer(ai.gsmc.fundamentals.bombs.Bombs.charge(), net.minecraft.client.renderer.entity.TntRenderer::new));
