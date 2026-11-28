@@ -4,6 +4,7 @@
 	"package": "ai.gsmc.fundamentals.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"ArmBlockEntityAccessor",
 		"BasinVentMixin",
 		"BoilerFreshWaterMixin",
 		"CompoundContainerAccessor",
@@ -36,7 +37,8 @@
 		"VoltmeterMagnetMixin"
 	],
 	"client": [
-		"AdvancementWidgetMixin"
+		"AdvancementWidgetMixin",
+		"ArmVisualAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
