@@ -27,7 +27,7 @@ public class SeismographBlockEntity extends SurveyBlockEntity {
 
     public static final int CHANNELS = 48, SPREAD = 24, SHOT_RANGE = 16, SAMPLES = 64;
     /** Blocks of depth a kilogram of explosive images. */
-    static final double DEPTH_PER_KG = 40;
+    public static final double DEPTH_PER_KG = 40;
 
     private SurveyRecord record;
     private long lastShot = -1;

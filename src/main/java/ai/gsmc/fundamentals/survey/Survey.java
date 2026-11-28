@@ -34,13 +34,13 @@ public final class Survey {
 
     private static final String[] POINTS = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"};
 
-    private static Block muonTelescope, geophone, seismograph, holotable;
+    private static Block muonTelescope, geophone, seismograph, holotable, strikePlate;
     private static BlockEntityType<MuonTelescopeBlockEntity> muonTelescopeEntity;
     private static BlockEntityType<SeismographBlockEntity> seismographEntity;
     private static BlockEntityType<HolotableBlockEntity> holotableEntity;
     private static final DataComponentType<Integer> RADAR_BAND = DataComponentType.<Integer>builder()
             .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
-    private static Item groundRadar, muonTelescopeItem, geophoneItem, seismographItem, holotableItem, surveyRecord, scintillator, photomultiplier;
+    private static Item groundRadar, muonTelescopeItem, geophoneItem, seismographItem, holotableItem, surveyRecord, scintillator, photomultiplier, strikePlateItem;
     private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation, spectrometer, oscilloscope, dipNeedle, gravimeter, transitTelescope;
     private static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity;
     private static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity;
@@ -95,7 +95,7 @@ public final class Survey {
     public static List<Item> items() {
         return List.of(geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
                 satellite, groundStationItem, spectrometerItem, oscilloscopeItem, dipNeedleItem, gravimeterItem, transitTelescopeItem,
-                groundRadar, scintillator, photomultiplier, muonTelescopeItem, geophoneItem, seismographItem, holotableItem);
+                groundRadar, scintillator, photomultiplier, muonTelescopeItem, geophoneItem, seismographItem, holotableItem, strikePlateItem);
     }
 
     /** The compass point, of sixteen, from one place toward another: north is toward negative z. */
@@ -141,6 +141,8 @@ public final class Survey {
         registry.accept(Fundamentals.id("geophone"), geophone);
         registry.accept(Fundamentals.id("seismograph"), seismograph);
         registry.accept(Fundamentals.id("holotable"), holotable);
+        strikePlate = new StrikePlateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.ANVIL).noOcclusion());
+        registry.accept(Fundamentals.id("strike_plate"), strikePlate);
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {
@@ -215,6 +217,7 @@ public final class Survey {
         registry.accept(Fundamentals.id("photomultiplier_tube"), photomultiplier = new Item(new Item.Properties()));
         registry.accept(Fundamentals.id("muon_telescope"), muonTelescopeItem = described(muonTelescope, "muon_telescope"));
         registry.accept(Fundamentals.id("geophone"), geophoneItem = described(geophone, "geophone"));
+        registry.accept(Fundamentals.id("strike_plate"), strikePlateItem = described(strikePlate, "strike_plate"));
         registry.accept(Fundamentals.id("seismograph"), seismographItem = described(seismograph, "seismograph"));
         registry.accept(Fundamentals.id("holotable"), holotableItem = described(holotable, "holotable"));
         registry.accept(Fundamentals.id("survey_record"), surveyRecord = new SurveyRecordItem(new Item.Properties().stacksTo(1)));

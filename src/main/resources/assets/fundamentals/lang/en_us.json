@@ -352,6 +352,8 @@
   "block.fundamentals.galvanized_steel_trapdoor": "Galvanized Steel Trapdoor",
   "block.fundamentals.garnet_ore": "Garnet Ore",
   "block.fundamentals.geophone": "Geophone",
+  "block.fundamentals.strike_plate": "Seismic Strike Plate",
+  "tooltip.fundamentals.strike_plate": "A seismic source without explosives: strike it with a smithing hammer near a seismograph's geophones to image the shallow ground",
   "block.fundamentals.goethite_ore": "Goethite",
   "block.fundamentals.gold_bars": "Golden Bars",
   "block.fundamentals.gold_chain": "Golden Chain",

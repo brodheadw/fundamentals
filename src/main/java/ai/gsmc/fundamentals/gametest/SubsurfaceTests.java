@@ -3,11 +3,13 @@ package ai.gsmc.fundamentals.gametest;
 import ai.gsmc.fundamentals.Fundamentals;
 import ai.gsmc.fundamentals.heat.ThermometerBlock;
 import ai.gsmc.fundamentals.registry.OreBlock;
+import ai.gsmc.fundamentals.survey.Disturbances;
 import ai.gsmc.fundamentals.survey.Ground;
 import ai.gsmc.fundamentals.survey.GroundRadarItem;
 import ai.gsmc.fundamentals.survey.HolotableBlockEntity;
 import ai.gsmc.fundamentals.survey.MuonTelescopeBlockEntity;
 import ai.gsmc.fundamentals.survey.SeismographBlockEntity;
+import ai.gsmc.fundamentals.survey.StrikePlateBlock;
 import ai.gsmc.fundamentals.survey.Survey;
 import ai.gsmc.fundamentals.survey.SurveyRecord;
 import ai.gsmc.fundamentals.survey.SurveyRecordItem;
@@ -148,6 +150,34 @@ public class SubsurfaceTests {
         helper.assertTrue(five * 32 * Math.sqrt(2) <= 5 && five * 16 <= 1.5 * 5, "and it fits the table as it turns");
         helper.setBlock(new BlockPos(5, 1, 5), Blocks.AIR);
         helper.assertTrue(HolotableBlockEntity.footprint(level, helper.absolutePos(new BlockPos(1, 1, 1))) == null, "a table with a corner missing is no rectangle");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public void aHammerOnTheStrikePlateIsAShallowShot(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos plate = helper.absolutePos(new BlockPos(1, 1, 1));
+        StrikePlateBlock.strike(level, plate);
+        var shots = Disturbances.since(level, Disturbances.Kind.QUAKE, 1).stream().filter(e -> e.pos().equals(plate)).toList();
+        helper.assertTrue(shots.size() == 1, "the blow is logged as a shot");
+        double kg = Disturbances.tonnes(shots.get(0).size()) * 1000;
+        helper.assertTrue(Math.abs(kg - 0.1) < 0.001 && SeismographBlockEntity.DEPTH_PER_KG * Math.cbrt(kg) < 20,
+                "a tenth of a kilogram, imaging under twenty blocks: " + kg);
+        helper.succeed();
+    }
+
+    /** Every survey item can be made (the record is printed by the seismograph, not crafted). */
+    @GameTest(template = "empty")
+    public void everySurveyItemHasARecipe(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager().getRecipes();
+        var access = helper.getLevel().registryAccess();
+        for (var item : Survey.items()) {
+            if (item instanceof SurveyRecordItem) continue;
+            boolean made = recipes.stream().anyMatch(holder -> holder.value().getResultItem(access).is(item)
+                    || holder.value() instanceof com.simibubi.create.content.processing.recipe.ProcessingRecipe<?, ?> processing
+                    && processing.getRollableResults().stream().anyMatch(r -> r.getStack().is(item)));
+            helper.assertTrue(made, item + " has no recipe");
+        }
         helper.succeed();
     }
 }
