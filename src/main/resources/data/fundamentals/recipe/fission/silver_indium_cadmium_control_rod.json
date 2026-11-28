@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "SAS",
+    "SIS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "A": {
+      "tag": "c:ingots/silver"
+    },
+    "I": {
+      "item": "fundamentals:indium_ingot"
+    },
+    "C": {
+      "item": "fundamentals:cadmium_ingot"
+    }
+  },
+  "result": {
+    "id": "fundamentals:silver_indium_cadmium_control_rod"
+  }
+}

@@ -45,6 +45,16 @@ What's agreed but not built, in the order it's likely to go. The working plan be
   them behind. Its 50 mB batch is fixed and does not grow with the line, the liquor in the cells is not drawn, and it has no
   Ponder scene and no line in the showcase.
 
+## Fission plant
+
+- **Fission plant loose ends.** Not seen in the game client yet: the three meshes, their lighting, the plume and the turning coupling
+  were checked only in an offline render. No soluble boron, so the rods hold the whole excess and one redstone step is worth up to
+  1,600 pcm mid-core; the rod stops keep that safe but coarse. The turbine takes its steam as saturated at 280 °C whatever the steam
+  generator made it at, and the condenser's cooling water as the local wet bulb plus the tower's design approach rather than the
+  pond's own temperature. No moisture separator reheaters, feedwater heaters (folded into the cycle's efficiency), containment
+  building, auxiliary feedwater or residual heat removal; the charging pumps make up coolant only while the coolant pump has power.
+  No Ponder scene or book page.
+
 ## Other metals
 
 - **Battery loose ends.** Grids are sawn from antimonial lead plate, not cast. Nickel-cadmium waits on cadmium
@@ -113,8 +123,8 @@ What's agreed but not built, in the order it's likely to go. The working plan be
   something; the plastic magnetomigration cell and mixer-settler casing never soften, and a cell's liquor can be read hotter than
   the 105 °C or so it would boil at.
 - **Zirconium and hafnium loose ends.** Most zirconium metal and nearly all hafnium go into reactors (Zircaloy, zirconium with a
-  per cent and a half of tin, clads the fuel; hafnium makes control rods), and the pack has no reactor, so neither has its biggest sink;
-  zirconium only lines a chemical vat and hafnium only goes into the superalloy. The extractive distillation is one basin with salt for
+  per cent and a half of tin, clads the fuel; hafnium makes control rods): the fission plant's fuel assemblies and hafnium rod
+  clusters are those sinks now, though a core takes only 25 assemblies and nine clusters. The extractive distillation is one basin with salt for
   the potassium chloroaluminate melt; the MIBK-thiocyanate and TBP solvent extractions are not modelled, nor is alkali fusion of zircon or
   baddeleyite. Zircon carries no uranium or thorium here, the chlorination makes no silicon tetrachloride, and hard-rock zircon washes
   without grinding as the sand does. Yttria still lines the fireproof vat where zirconia belongs.

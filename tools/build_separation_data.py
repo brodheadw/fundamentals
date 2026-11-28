@@ -106,6 +106,7 @@ PRECURSORS = {
     "supercapacitor_electrolyte": ("Supercapacitor Electrolyte", 0xF0F2EE),
 }
 GASES = {
+    "steam": ("Steam", 0xF4F6F8),
     "argon": ("Argon", 0xC8D8F0),
     "chlorine": ("Chlorine", 0xD2E496),
     "water_gas": ("Water Gas", 0xD8DCE0),

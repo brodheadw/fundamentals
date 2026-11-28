@@ -1,0 +1,17 @@
+newmtl fission_concrete
+map_Kd fundamentals:block/fission_concrete
+
+newmtl fission_concrete_inner
+map_Kd fundamentals:block/fission_concrete_inner
+
+newmtl fission_fill
+map_Kd fundamentals:block/fission_fill
+
+newmtl fission_insulation
+map_Kd fundamentals:block/fission_insulation
+
+newmtl fission_structural
+map_Kd fundamentals:block/fission_structural
+
+newmtl fission_water
+map_Kd fundamentals:block/fission_water

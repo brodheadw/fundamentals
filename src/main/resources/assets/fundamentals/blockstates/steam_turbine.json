@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/steam_turbine"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/steam_turbine"
+    },
+    "facing=south": {
+      "model": "fundamentals:block/steam_turbine"
+    },
+    "facing=west": {
+      "model": "fundamentals:block/steam_turbine"
+    }
+  }
+}

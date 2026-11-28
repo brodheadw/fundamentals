@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "S",
+    "H",
+    "H",
+    "H"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "H": {
+      "tag": "c:ingots/hafnium"
+    }
+  },
+  "result": {
+    "id": "fundamentals:hafnium_control_rod"
+  }
+}

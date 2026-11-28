@@ -1061,6 +1061,12 @@
       "density": 5090,
       "boils": 56.5,
       "toxic": true
+    },
+    "fundamentals:steam": {
+      "density": 0.59,
+      "viscosity": 0.0123,
+      "freezes": 0,
+      "boils": 100
     }
   }
 }

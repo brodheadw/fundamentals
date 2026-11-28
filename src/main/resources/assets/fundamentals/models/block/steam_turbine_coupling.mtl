@@ -1,0 +1,5 @@
+newmtl fission_flange
+map_Kd fundamentals:block/fission_flange
+
+newmtl fission_shaft
+map_Kd fundamentals:block/fission_shaft

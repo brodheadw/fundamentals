@@ -268,12 +268,13 @@ OTHER_MINEABLE = {"pickaxe": ["fundamentals:bloomery", "fundamentals:panel_rack"
                                 "fundamentals:fortin_barometer", "fundamentals:dip_needle", "fundamentals:gravimeter", "fundamentals:transit_telescope", "fundamentals:copper_mesh", "fundamentals:copper_mesh_pane",
                                 "fundamentals:nmc_cell_bank", "fundamentals:lfp_cell_bank", "fundamentals:lead_acid_cell_bank", "fundamentals:supercapacitor_cell_bank",
                                 "fundamentals:vanadium_flow_stack", "fundamentals:flywheel_store", "fundamentals:muon_telescope", "fundamentals:geophone",
-                                "fundamentals:seismograph", "fundamentals:holotable"] + BUILDING_BLOCKS + STORAGE_BLOCKS + PLASTIC_BLOCKS + FIXTURE_BLOCKS
+                                "fundamentals:seismograph", "fundamentals:holotable", "fundamentals:pressurised_water_reactor", "fundamentals:steam_turbine",
+                                "fundamentals:cooling_tower", "fundamentals:plant_part", "fundamentals:plant_shell", "fundamentals:corium"] + BUILDING_BLOCKS + STORAGE_BLOCKS + PLASTIC_BLOCKS + FIXTURE_BLOCKS
                 + [f"fundamentals:{name}" for name in OXIDATION_BLOCKS]}
 # Laminated glass wants a pickaxe of iron; sapphire, Mohs 9, and the blast door's armour plate want diamond.
 OTHER_TIERED = {"stone": STORAGE_BLOCKS + [f"fundamentals:{name}" for name in OXIDATION_BLOCKS if name != "inert_storage_drum"]
                 + ["fundamentals:copper_mesh", "fundamentals:copper_mesh_pane"],
-                "iron": ["fundamentals:laminated_glass", "fundamentals:laminated_glass_pane"],
+                "iron": ["fundamentals:laminated_glass", "fundamentals:laminated_glass_pane", "fundamentals:corium"],
                 "diamond": ["fundamentals:sapphire_window", "fundamentals:blast_door"]}
 
 SHARED = ("aluminum",)

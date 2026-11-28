@@ -41,7 +41,7 @@ ship NeoForge only on 1.21.1 and Forge only up to 1.20.1, so a Forge build means
 
 Real plant first, each modelled on how it actually works, with real numbers; the sci-fi ones grounded in published research.
 
-1. **A real fission plant** (in progress): a pressurised-water reactor whose heat makes steam that turns a turbine, condensed and
+1. **A real fission plant** (built in 0.38): a pressurised-water reactor whose heat makes steam that turns a turbine, condensed and
    rejected through a cooling tower; Create: Nuclear's one-box reactor turns heat straight into rotation and has no steam loop,
    vents, turbines or tower. Wanted as working parts, not decoration: the turbine hall where the shaft meets the drive line, a
    cooling tower (one rising through the volcano rock would look the part), vent stacks (TFMG smokestacks). Zircaloy cladding and
