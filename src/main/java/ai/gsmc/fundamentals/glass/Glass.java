@@ -68,6 +68,8 @@ public final class Glass {
         blastDoor = new BlastDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(250.0F, 3600.0F)
                 .sound(SoundType.NETHERITE_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK).isValidSpawn((state, level, pos, type) -> false));
         block(registry, "blast_door", blastDoor);
+        block(registry, "alarm_tube", new AlarmTubeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F)
+                .sound(SoundType.LANTERN).noOcclusion().lightLevel(state -> state.getValue(AlarmTubeBlock.LIT) ? 12 : 0)));
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {

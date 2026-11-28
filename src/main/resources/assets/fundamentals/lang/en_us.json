@@ -257,6 +257,7 @@
   "assay.fundamentals.of": "Assay of %s:",
   "assay.fundamentals.ore": "Ore %s%% mineral by its face, head grade %s%% %s",
   "assay.fundamentals.trace": "Trace: %s",
+  "block.fundamentals.alarm_tube": "Alarm Tube",
   "block.fundamentals.aluminium_scandium_block": "Block of Al-Sc",
   "block.fundamentals.anfo_charge": "ANFO Charge",
   "block.fundamentals.aqua_regia": "Aqua Regia",

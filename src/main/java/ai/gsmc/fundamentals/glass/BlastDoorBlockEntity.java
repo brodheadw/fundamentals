@@ -22,8 +22,25 @@ public class BlastDoorBlockEntity extends ElectricBlockEntity implements com.sim
     /** Ohms: a motor's load (about 600 W at 120 V) while the leaves run, a latch's hold once they are open. */
     public static final float RUNNING = 24, HOLDING = 480;
 
+    /** Ticks the locks take to unseal before the leaves move, venting the seal's steam: a second. */
+    public static final int UNSEAL = 20;
+
     private int progress, lastProgress;
     private boolean opening;
+    /** While positive, the door is unsealing toward {@link #pending} and the leaves wait. */
+    private int unsealing;
+    private boolean pending;
+    /** Doors moving or unsealing, by level, until a game time: what warning lamps watch for. */
+    private static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, java.util.Map<BlockPos, Long>> ALARMED = new java.util.HashMap<>();
+
+    /** Whether a blast door within {@code radius} of {@code at} is unsealing or moving. */
+    public static boolean alarmed(net.minecraft.world.level.Level level, BlockPos at, int radius) {
+        long now = level.getGameTime();
+        var doors = ALARMED.get(level.dimension());
+        if (doors == null) return false;
+        doors.values().removeIf(until -> until < now);
+        return doors.keySet().stream().anyMatch(pos -> pos.distSqr(at) <= (double) radius * radius);
+    }
 
     public BlastDoorBlockEntity(BlockPos pos, BlockState state) {
         super(Glass.blastDoorEntity(), pos, state);
@@ -57,20 +74,37 @@ public class BlastDoorBlockEntity extends ElectricBlockEntity implements com.sim
         lastProgress = progress;
         if (!level.isClientSide) {
             boolean want = live();
-            if (want != opening) {
-                opening = want;
-                if (!opening) setOpen(false);
-                level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0F, 0.5F);
-                sendData();
+            // a change of mind first unseals the locks for a second, venting steam at the seam; only then do the leaves run
+            if (want != (unsealing > 0 ? pending : opening)) {
+                pending = want;
+                unsealing = UNSEAL;
+                level.playSound(null, worldPosition.above(), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.2F, 0.6F);
+                ALARMED.computeIfAbsent(level.dimension(), k -> new java.util.HashMap<>()).put(worldPosition.immutable(), level.getGameTime() + 10);
+                AlarmTubeBlock.wake(level, worldPosition);
             }
+            if (unsealing > 0) {
+                vent(4);
+                if (--unsealing == 0) {
+                    opening = pending;
+                    if (!opening) setOpen(false);
+                    level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0F, 0.5F);
+                    sendData();
+                }
+            }
+            if (unsealing > 0 || moving()) ALARMED.computeIfAbsent(level.dimension(), k -> new java.util.HashMap<>()).put(worldPosition.immutable(), level.getGameTime() + 10);
             // a warning horn sounds while the leaves run
             if (moving() && progress % 20 == 0) level.playSound(null, worldPosition.above(2), SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), SoundSource.BLOCKS, 1.5F, 0.6F);
             if (!opening && progress > 0) clear();
         }
         int before = progress;
-        progress = Math.clamp(progress + (opening ? 1 : -1), 0, TRAVEL);
+        if (unsealing == 0) progress = Math.clamp(progress + (opening ? 1 : -1), 0, TRAVEL);
         if (!level.isClientSide && before != progress && (progress == 0 || progress == TRAVEL)) {
             level.playSound(null, worldPosition.above(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.8F, 0.4F);
+            // shut, it seals again: a last breath of steam from the seam
+            if (progress == 0) {
+                level.playSound(null, worldPosition.above(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 0.7F);
+                vent(16);
+            }
         }
         if (!level.isClientSide && opening && progress == TRAVEL && !getBlockState().getValue(BlastDoorBlock.OPEN)) setOpen(true);
         if (wasRunning != (opening && progress < TRAVEL)) updateNextTick();
@@ -84,6 +118,21 @@ public class BlastDoorBlockEntity extends ElectricBlockEntity implements com.sim
         ai.gsmc.fundamentals.goggles.Readout.bar(tooltip, "travel", progress, TRAVEL, true, 100 * progress / TRAVEL + "% open");
         if (!live()) ai.gsmc.fundamentals.goggles.Readout.needs(tooltip, "volts_door", MIN_VOLTS);
         return true;
+    }
+
+    /** Steam from the seam where the leaves meet, both faces, up the door's height. */
+    private void vent(int puffs) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
+        Direction facing = getBlockState().getValue(BlastDoorBlock.FACING);
+        var seam = net.minecraft.world.phys.Vec3.atBottomCenterOf(worldPosition);
+        for (int side : new int[] {1, -1}) {
+            var face = seam.add(facing.getStepX() * 0.6 * side, 0, facing.getStepZ() * 0.6 * side);
+            for (int i = 0; i < puffs; i++) {
+                double y = level.random.nextDouble() * 2.8;
+                server.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, face.x, face.y + y, face.z, 1,
+                        0.05, 0.05, 0.05, 0.02);
+            }
+        }
     }
 
     /** Shuts no one in: whoever the closing leaves would take is put out of the doorway on the side they are nearer. */

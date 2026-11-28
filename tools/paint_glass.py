@@ -224,6 +224,24 @@ def door_back():
     return img
 
 
+def alarm_tube(part):
+    """The alarm tube's textures: its brass cap, and its envelope dark (a grey filament behind smoked glass) or lit (red-orange, hot at the core)."""
+    img = Image.new("RGBA", (16, 16))
+    rng = random.Random("alarm tube " + part)
+    for y in range(16):
+        for x in range(16):
+            if part == "cap":
+                c = [(122, 88, 40), (168, 124, 58), (204, 160, 82), (232, 196, 120)][(1 if y % 4 == 0 else 2) + rng.choice((0, 0, -1, 1))]
+            else:
+                core = abs(x - 7.5) < 2 and 3 <= y <= 12
+                if part == "bulb":
+                    c = (96, 96, 92) if core and x in (7, 8) else (54, 46, 44) if (x + y) % 7 else (78, 66, 62)
+                else:
+                    c = (255, 236, 170) if core and x in (7, 8) else (255, 120, 60) if core else (226, 54, 36) if (x + y) % 7 else (250, 96, 70)
+            img.putpixel((x, y), c + (255,))
+    return img
+
+
 def door_icon():
     """The item: the closed door in small, two dark gunmetal leaves with a rib across them, meeting in a toothed seam."""
     img = Image.new("RGBA", (16, 16), CLEAR)
@@ -259,6 +277,8 @@ def main():
     sapphire_window().save(TEXTURES / "block/sapphire_window.png")
     door_face().save(TEXTURES / "block/blast_door.png")
     door_back().save(TEXTURES / "block/blast_door_back.png")
+    for part, name in (("cap", "alarm_tube_cap"), ("bulb", "alarm_tube_bulb"), ("lit", "alarm_tube_bulb_lit")):
+        alarm_tube(part).save(TEXTURES / f"block/{name}.png")
     door_edge().save(TEXTURES / "block/blast_door_edge.png")
     door_icon().save(TEXTURES / "item/blast_door.png")
     riot_shield().save(TEXTURES / "item/riot_shield.png")
