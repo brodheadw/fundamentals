@@ -37,6 +37,31 @@ ship NeoForge only on 1.21.1 and Forge only up to 1.20.1, so a Forge build means
 5. **Material-property machines** — e.g. magnet strength read from material stats; leave an API seam
    for a future field simulation.
 
+## Planned machines (Will, 2026-11-28)
+
+Real plant first, each modelled on how it actually works, with real numbers; the sci-fi ones grounded in published research.
+
+1. **A real fission plant** (in progress): a pressurised-water reactor whose heat makes steam that turns a turbine, condensed and
+   rejected through a cooling tower; Create: Nuclear's one-box reactor turns heat straight into rotation and has no steam loop,
+   vents, turbines or tower. Wanted as working parts, not decoration: the turbine hall where the shaft meets the drive line, a
+   cooling tower (one rising through the volcano rock would look the part), vent stacks (TFMG smokestacks). Zircaloy cladding and
+   hafnium control rods are the reactor sinks the zirconium and hafnium chains lack (see TODO).
+2. **Particle accelerator**: a cyclotron, then a linac; isotopes fission cannot make, a calibration source for the muon telescope.
+3. **Refrigeration and air separation**: a vapour-compression cycle for cold rooms and ice plants; a cryogenic column splitting air
+   into liquid nitrogen, oxygen and argon (feeds the cryostat and the chemistry).
+4. **Desalination and water treatment**: reverse osmosis and multi-stage flash at their real energy costs; brine to the halite and
+   lithium chains.
+5. **Machine tools and additive manufacturing**: lathe and CNC mill for precision parts, then metal powder-bed fusion.
+6. **Telecom**: telegraph, radio links, fibre optics, carrying redstone and display data between bases.
+7. **Coilgun then railgun**: electromagnetic launchers on the battery banks, beside Big Cannons' chemical guns.
+8. **Powered exoskeleton**: lifting and carrying assistance on battery packs.
+9. **Fusion reactor** (grounded sci-fi): a tokamak with superconducting magnets, D-T fuel bred from lithium blankets, plasma
+   stability to keep.
+10. **Plasma window / force field**: plasma windows are real (they hold vacuum against air in accelerators); scaled up, barriers
+    that stop mobs and gas but pass the player.
+11. **Cloud seeding / weather control**: silver iodide rockets or a ground generator; reads with the barometer.
+12. **Survey drones**: autonomous scouts that fly a pattern and return survey records for the holotable.
+
 ## Housekeeping
 
 - [x] Add a mod icon (`src/main/resources/assets/fundamentals/icon.png`) and the `logoFile` reference.
