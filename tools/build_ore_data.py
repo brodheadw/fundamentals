@@ -264,7 +264,7 @@ OTHER_MINEABLE = {"pickaxe": ["fundamentals:bloomery", "fundamentals:panel_rack"
                                 "fundamentals:magnetomigration_cell", "fundamentals:dyed_plastic_pipe", "fundamentals:titanium_pipe",
                                 "fundamentals:titanium_mechanical_pump", "fundamentals:titanium_fluid_valve", "fundamentals:titanium_fluid_tank",
                                 "fundamentals:mercury_thermometer", "fundamentals:spirit_thermometer", "fundamentals:bimetallic_thermometer", "fundamentals:type_k_thermocouple", "fundamentals:type_s_thermocouple", "fundamentals:mercury_barometer", "fundamentals:barograph", "fundamentals:waste_canister", "fundamentals:power_supply", "fundamentals:field_mill", "fundamentals:bismuth_crystal",
-                                "fundamentals:laminated_glass", "fundamentals:laminated_glass_pane", "fundamentals:sapphire_window", "fundamentals:blast_door", "fundamentals:spectrometer", "fundamentals:oscilloscope",
+                                "fundamentals:laminated_glass", "fundamentals:laminated_glass_pane", "fundamentals:sapphire_window", "fundamentals:blast_door", "fundamentals:alarm_tube", "fundamentals:spectrometer", "fundamentals:oscilloscope",
                                 "fundamentals:fortin_barometer", "fundamentals:dip_needle", "fundamentals:gravimeter", "fundamentals:transit_telescope", "fundamentals:copper_mesh", "fundamentals:copper_mesh_pane",
                                 "fundamentals:nmc_cell_bank", "fundamentals:lfp_cell_bank", "fundamentals:lead_acid_cell_bank", "fundamentals:supercapacitor_cell_bank",
                                 "fundamentals:vanadium_flow_stack", "fundamentals:flywheel_store", "fundamentals:muon_telescope", "fundamentals:geophone",

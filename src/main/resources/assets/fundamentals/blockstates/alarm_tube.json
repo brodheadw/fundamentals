@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "fundamentals:block/alarm_tube"
+    },
+    "lit=true": {
+      "model": "fundamentals:block/alarm_tube_lit"
+    }
+  }
+}

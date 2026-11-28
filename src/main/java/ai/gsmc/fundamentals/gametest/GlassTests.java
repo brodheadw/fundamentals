@@ -2,6 +2,7 @@ package ai.gsmc.fundamentals.gametest;
 
 import ai.gsmc.fundamentals.Fundamentals;
 import ai.gsmc.fundamentals.glass.BlastDoorBlock;
+import ai.gsmc.fundamentals.glass.AlarmTubeBlock;
 import ai.gsmc.fundamentals.glass.BlastDoorBlockEntity;
 import ai.gsmc.fundamentals.glass.Glass;
 import net.minecraft.core.BlockPos;
@@ -112,9 +113,16 @@ public class GlassTests {
         BlockPos generator = controller.relative(facing);
         Block creative = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tfmg:creative_generator"));
         helper.assertTrue(shut(helper, controller, facing), "a new door stands shut");
+        BlockPos tube = generator.above(2);
+        helper.setBlock(tube.above(), Blocks.STONE);
+        helper.setBlock(tube, Glass.block("alarm_tube"));
         helper.setBlock(generator, creative);
         int[] running = new int[1];
         helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.assertTrue(helper.getBlockState(tube).getValue(AlarmTubeBlock.LIT), "the alarm tube on the ceiling blinks as the door unseals");
+                    helper.assertTrue(((BlastDoorBlockEntity) helper.getBlockEntity(controller)).open(1) == 0, "and the leaves wait for the seal to vent");
+                })
                 .thenWaitUntil(() -> {
                     BlastDoorBlockEntity door = helper.getBlockEntity(controller);
                     helper.assertTrue(door.opening() && door.moving() && door.getPowerUsage() > 0, "fed by the grid the door starts to open and draws power: "

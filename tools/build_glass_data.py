@@ -87,12 +87,27 @@ def recipes():
                                                   "ingredients": item("tempered_glass_pane", 2) + item("polycarbonate_sheet"),
                                                   "results": [result("laminated_glass_pane", 2)]})
     shaped("sapphire_window", [" P ", "PBP", " P "], {"P": {"tag": "c:plates/steel"}, "B": {"item": "fundamentals:sapphire_boule"}}, result("sapphire_window"))
-    shaped("blast_door", ["HYH", "HLH", "HMH"], {"H": {"item": "tfmg:heavy_plate"}, "Y": {"tag": "c:dyes/yellow"},
-                                                 "L": {"item": "fundamentals:laminated_glass"}, "M": {"item": "tfmg:electric_motor"}}, result("blast_door"))
+    # tungsten carbide over tungsten, no viewport (Will, 2026-11-28)
+    shaped("blast_door", ["CWC", "WMW", "CWC"], {"C": {"item": "fundamentals:tungsten_carbide"}, "W": {"item": "fundamentals:tungsten_ingot"},
+                                                 "M": {"item": "tfmg:electric_motor"}}, result("blast_door"))
+    # an electron tube in a brass ceiling cap, blinking while a blast door nearby runs
+    shaped("alarm_tube", ["B", "T", "G"], {"B": {"item": "create:brass_sheet"}, "T": {"item": "create:electron_tube"},
+                                           "G": {"tag": "c:glass_panes"}}, result("alarm_tube"))
 
 
 def glass_model(texture):
     return {**cube(texture), "render_type": "minecraft:translucent"}
+
+
+def alarm_tube_model(bulb):
+    """A tube hanging from the ceiling: a brass cap on the ceiling, a stem, a glass envelope round its filament, a tip at the foot."""
+    def box(lo, hi, tex):
+        return {"from": lo, "to": hi, "faces": {f: {"texture": tex, **({"cullface": "up"} if f == "up" and hi[1] == 16 else {})}
+                                                for f in ("north", "south", "east", "west", "up", "down")}}
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+            "textures": {"cap": "fundamentals:block/alarm_tube_cap", "bulb": f"fundamentals:block/{bulb}", "particle": "fundamentals:block/alarm_tube_cap"},
+            "elements": [box([5, 14, 5], [11, 16, 11], "#cap"), box([7, 12, 7], [9, 14, 9], "#cap"),
+                         box([5.5, 5, 5.5], [10.5, 12, 10.5], "#bulb"), box([7, 3, 7], [9, 5, 9], "#bulb")]}
 
 
 def assets(lang):
@@ -127,6 +142,12 @@ def assets(lang):
     write(ASSETS / "blockstates/blast_door.json", {"variants": {"": {"model": "fundamentals:block/blast_door"}}})
     write(ASSETS / "models/block/blast_door.json", {"textures": {"particle": "fundamentals:block/blast_door_edge"}})
     write(ASSETS / "models/item/blast_door.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "fundamentals:item/blast_door"}})
+    lang["block.fundamentals.alarm_tube"] = "Alarm Tube"
+    write(ASSETS / "blockstates/alarm_tube.json", {"variants": {"lit=false": {"model": "fundamentals:block/alarm_tube"},
+                                                                 "lit=true": {"model": "fundamentals:block/alarm_tube_lit"}}})
+    for model, bulb in (("alarm_tube", "alarm_tube_bulb"), ("alarm_tube_lit", "alarm_tube_bulb_lit")):
+        write(ASSETS / f"models/block/{model}.json", alarm_tube_model(bulb))
+    write(ASSETS / "models/item/alarm_tube.json", {"parent": "fundamentals:block/alarm_tube_lit"})
     lang["item.fundamentals.riot_shield"] = "Riot Shield"
     plate = {"north": [0, 0, 6, 11], "south": [6, 0, 12, 11], "east": [12, 0, 12.5, 11], "west": [12, 0, 12.5, 11], "up": [12, 0, 12.5, 6], "down": [12, 0, 12.5, 6]}
     grip = {face: [13, 0, 16, 4] for face in ("north", "south", "east", "west", "up", "down")}
@@ -143,7 +164,7 @@ def loot():
     for name in [*FRAGILE, *(f"{n}_pane" for n in FRAGILE)]:
         write(DATA / f"loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
             {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"fundamentals:{name}"}], "conditions": [SILK_TOUCH]}]})
-    for name in [*TOUGH, "laminated_glass_pane", "blast_door"]:
+    for name in [*TOUGH, "laminated_glass_pane", "blast_door", "alarm_tube"]:
         write(DATA / f"loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
             {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"fundamentals:{name}"}],
              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
