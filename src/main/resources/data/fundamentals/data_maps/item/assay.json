@@ -1,0 +1,5225 @@
+{
+  "replace": false,
+  "values": {
+    "create:brass_block": {
+      "elements": {
+        "Cu": 67.0,
+        "Zn": 33.0
+      }
+    },
+    "create:brass_ingot": {
+      "elements": {
+        "Cu": 67.0,
+        "Zn": 33.0
+      }
+    },
+    "create:brass_nugget": {
+      "elements": {
+        "Cu": 67.0,
+        "Zn": 33.0
+      }
+    },
+    "create:brass_sheet": {
+      "elements": {
+        "Cu": 67.0,
+        "Zn": 33.0
+      }
+    },
+    "create:copper_nugget": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "create:copper_sheet": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "create:crushed_raw_aluminum": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "create:crushed_raw_copper": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "create:crushed_raw_gold": {
+      "elements": {
+        "Au": 100.0
+      }
+    },
+    "create:crushed_raw_iron": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "create:crushed_raw_lead": {
+      "elements": {
+        "Pb": 86.51,
+        "S": 13.39,
+        "Ag": 0.1
+      },
+      "formula": "PbS",
+      "grade": [
+        "Pb"
+      ]
+    },
+    "create:crushed_raw_nickel": {
+      "elements": {
+        "Ni": 34.05,
+        "S": 33.06,
+        "Fe": 32.39,
+        "Co": 0.5
+      },
+      "formula": "Fe4.5Ni4.5S8",
+      "grade": [
+        "Ni"
+      ]
+    },
+    "create:crushed_raw_zinc": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:deepslate_zinc_ore": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:golden_sheet": {
+      "elements": {
+        "Au": 100.0
+      }
+    },
+    "create:iron_sheet": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "create:limestone": {
+      "elements": {
+        "O": 47.96,
+        "Ca": 40.04,
+        "C": 12.0
+      },
+      "formula": "CaCO3"
+    },
+    "create:raw_zinc": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:raw_zinc_block": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:zinc_block": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:zinc_ingot": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:zinc_nugget": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "create:zinc_ore": {
+      "elements": {
+        "Zn": 100.0
+      }
+    },
+    "fundamentals:alnico_ingot": {
+      "elements": {
+        "Fe": 51,
+        "Co": 24,
+        "Ni": 14,
+        "Al": 8,
+        "Cu": 3
+      }
+    },
+    "fundamentals:alumel_ingot": {
+      "elements": {
+        "Ni": 95,
+        "Mn": 2,
+        "Al": 2,
+        "Si": 1
+      }
+    },
+    "fundamentals:alumina": {
+      "elements": {
+        "Al": 52.93,
+        "O": 47.07
+      },
+      "formula": "Al2O3"
+    },
+    "fundamentals:aluminium_hydroxide": {
+      "elements": {
+        "O": 61.53,
+        "Al": 34.59,
+        "H": 3.88
+      },
+      "formula": "Al(OH)3"
+    },
+    "fundamentals:aluminium_powder": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "fundamentals:aluminium_scandium_block": {
+      "elements": {
+        "Al": 98,
+        "Sc": 2
+      }
+    },
+    "fundamentals:aluminium_scandium_ingot": {
+      "elements": {
+        "Al": 98,
+        "Sc": 2
+      }
+    },
+    "fundamentals:aluminium_scandium_nugget": {
+      "elements": {
+        "Al": 98,
+        "Sc": 2
+      }
+    },
+    "fundamentals:aluminium_scandium_plate": {
+      "elements": {
+        "Al": 98,
+        "Sc": 2
+      }
+    },
+    "fundamentals:ammonium_chloride": {
+      "elements": {
+        "Cl": 66.28,
+        "N": 26.19,
+        "H": 7.54
+      },
+      "formula": "NH4Cl"
+    },
+    "fundamentals:ammonium_chloroiridate": {
+      "elements": {
+        "Cl": 48.23,
+        "Ir": 43.59,
+        "N": 6.35,
+        "H": 1.83
+      },
+      "formula": "(NH4)2IrCl6"
+    },
+    "fundamentals:ammonium_chloroplatinate": {
+      "elements": {
+        "Cl": 47.92,
+        "Pt": 43.95,
+        "N": 6.31,
+        "H": 1.82
+      },
+      "formula": "(NH4)2PtCl6"
+    },
+    "fundamentals:ammonium_chlororhodate": {
+      "elements": {
+        "Cl": 57.53,
+        "Rh": 27.83,
+        "N": 11.37,
+        "H": 3.27
+      },
+      "formula": "(NH4)3RhCl6"
+    },
+    "fundamentals:ammonium_chlororuthenate": {
+      "elements": {
+        "Cl": 60.8,
+        "Ru": 28.89,
+        "N": 8.01,
+        "H": 2.31
+      },
+      "formula": "(NH4)2RuCl6"
+    },
+    "fundamentals:ammonium_fluoroberyllate": {
+      "elements": {
+        "F": 62.76,
+        "N": 23.14,
+        "Be": 7.44,
+        "H": 6.66
+      },
+      "formula": "(NH4)2BeF4"
+    },
+    "fundamentals:ammonium_nitrate": {
+      "elements": {
+        "O": 59.96,
+        "N": 35.0,
+        "H": 5.04
+      },
+      "formula": "NH4NO3"
+    },
+    "fundamentals:ammonium_paratungstate": {
+      "elements": {
+        "W": 72.08,
+        "O": 21.96,
+        "N": 4.58,
+        "H": 1.38
+      },
+      "formula": "(NH4)10H2W12O42"
+    },
+    "fundamentals:ammonium_perrhenate": {
+      "elements": {
+        "Re": 69.42,
+        "O": 23.86,
+        "N": 5.22,
+        "H": 1.5
+      },
+      "formula": "NH4ReO4"
+    },
+    "fundamentals:ammonium_phosphate": {
+      "elements": {
+        "O": 55.64,
+        "P": 26.93,
+        "N": 12.18,
+        "H": 5.26
+      },
+      "formula": "NH4H2PO4"
+    },
+    "fundamentals:anode_mud": {
+      "elements": {
+        "Mn": 63.19,
+        "O": 36.81
+      },
+      "formula": "MnO2"
+    },
+    "fundamentals:antimonial_lead_ingot": {
+      "elements": {
+        "Pb": 95,
+        "Sb": 5
+      }
+    },
+    "fundamentals:antimonial_lead_plate": {
+      "elements": {
+        "Pb": 95,
+        "Sb": 5
+      }
+    },
+    "fundamentals:antimony_ingot": {
+      "elements": {
+        "Sb": 100.0
+      }
+    },
+    "fundamentals:antimony_nugget": {
+      "elements": {
+        "Sb": 100.0
+      }
+    },
+    "fundamentals:antimony_oxide": {
+      "elements": {
+        "Sb": 83.54,
+        "O": 16.46
+      },
+      "formula": "Sb2O3"
+    },
+    "fundamentals:argentite_ore": {
+      "elements": {
+        "O": 39.65,
+        "Si": 24.25,
+        "Ag": 12.19,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "S": 1.81,
+        "K": 1.8,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0903,
+        "Mn": 0.0817
+      },
+      "formula": "Ag2S",
+      "grade": [
+        "Ag"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:azurite_ore": {
+      "elements": {
+        "O": 44.67,
+        "Si": 23.69,
+        "Cu": 8.85,
+        "Al": 6.91,
+        "Fe": 4.73,
+        "Ca": 3.49,
+        "Na": 1.98,
+        "Mg": 1.96,
+        "K": 1.76,
+        "C": 1.12,
+        "Ti": 0.47,
+        "H": 0.21,
+        "P": 0.0882,
+        "Mn": 0.0798
+      },
+      "formula": "Cu3(CO3)2(OH)2",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:bastnasite_concentrate": {
+      "elements": {
+        "Ce": 31.94,
+        "O": 21.88,
+        "La": 20.9,
+        "F": 8.66,
+        "Nd": 7.89,
+        "C": 5.48,
+        "Pr": 2.57,
+        "Sm": 0.69
+      },
+      "formula": "Ce0.50La0.33Nd0.12Pr0.04Sm0.01CO3F"
+    },
+    "fundamentals:bastnasite_dust": {
+      "elements": {
+        "Ce": 31.94,
+        "O": 21.88,
+        "La": 20.9,
+        "F": 8.66,
+        "Nd": 7.89,
+        "C": 5.48,
+        "Pr": 2.57,
+        "Sm": 0.69
+      },
+      "formula": "Ce0.50La0.33Nd0.12Pr0.04Sm0.01CO3F"
+    },
+    "fundamentals:bastnasite_ore": {
+      "elements": {
+        "O": 41.98,
+        "Si": 23.41,
+        "Al": 6.83,
+        "Ce": 5.43,
+        "Fe": 4.67,
+        "La": 3.55,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "F": 1.47,
+        "Nd": 1.34,
+        "C": 0.93,
+        "Ti": 0.47,
+        "Pr": 0.44,
+        "Sm": 0.12,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "Ce0.50La0.33Nd0.12Pr0.04Sm0.01CO3F",
+      "grade": [
+        "La",
+        "Ce",
+        "Pr",
+        "Nd",
+        "Sm"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:bauxite_ore": {
+      "elements": {
+        "O": 53.37,
+        "Al": 26.71,
+        "Fe": 13.99,
+        "H": 2.6,
+        "Ti": 1.8,
+        "Si": 1.52,
+        "Ga": 0.005
+      },
+      "grade": [
+        "Al"
+      ],
+      "mineral": 1.0
+    },
+    "fundamentals:bertrandite_ore": {
+      "elements": {
+        "O": 47.1,
+        "Si": 27.88,
+        "Al": 7.65,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Be": 1.06,
+        "Ti": 0.53,
+        "H": 0.19,
+        "P": 0.0976,
+        "Mn": 0.0883
+      },
+      "formula": "Be4Si2O7(OH)2",
+      "grade": [
+        "Be"
+      ],
+      "mineral": 0.07
+    },
+    "fundamentals:beryl_frit": {
+      "elements": {
+        "O": 53.58,
+        "Si": 31.35,
+        "Al": 10.04,
+        "Be": 5.03
+      },
+      "formula": "Be3Al2Si6O18"
+    },
+    "fundamentals:beryl_ore": {
+      "elements": {
+        "O": 47.07,
+        "Si": 28.61,
+        "Al": 8.47,
+        "Fe": 4.9,
+        "Ca": 3.61,
+        "Na": 2.05,
+        "Mg": 2.03,
+        "K": 1.82,
+        "Be": 0.65,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0914,
+        "Mn": 0.0827
+      },
+      "formula": "Be3Al2Si6O18",
+      "grade": [
+        "Be"
+      ],
+      "mineral": 0.13
+    },
+    "fundamentals:beryllium_copper_block": {
+      "elements": {
+        "Cu": 97.9,
+        "Be": 1.9,
+        "Co": 0.2
+      }
+    },
+    "fundamentals:beryllium_copper_ingot": {
+      "elements": {
+        "Cu": 97.9,
+        "Be": 1.9,
+        "Co": 0.2
+      }
+    },
+    "fundamentals:beryllium_fluoride": {
+      "elements": {
+        "F": 80.83,
+        "Be": 19.17
+      },
+      "formula": "BeF2"
+    },
+    "fundamentals:beryllium_hydroxide": {
+      "elements": {
+        "O": 74.37,
+        "Be": 20.95,
+        "H": 4.69
+      },
+      "formula": "Be(OH)2"
+    },
+    "fundamentals:beryllium_ingot": {
+      "elements": {
+        "Be": 100.0
+      }
+    },
+    "fundamentals:beryllium_nugget": {
+      "elements": {
+        "Be": 100.0
+      }
+    },
+    "fundamentals:beryllium_oxide": {
+      "elements": {
+        "O": 63.97,
+        "Be": 36.03
+      },
+      "formula": "BeO"
+    },
+    "fundamentals:beryllium_pebbles": {
+      "elements": {
+        "Be": 100.0
+      }
+    },
+    "fundamentals:bismuth_ingot": {
+      "elements": {
+        "Bi": 100.0
+      }
+    },
+    "fundamentals:bismuth_nugget": {
+      "elements": {
+        "Bi": 100.0
+      }
+    },
+    "fundamentals:bismuth_oxide": {
+      "elements": {
+        "Bi": 89.7,
+        "O": 10.3
+      },
+      "formula": "Bi2O3"
+    },
+    "fundamentals:bismuthinite_ore": {
+      "elements": {
+        "O": 34.11,
+        "Bi": 21.14,
+        "Si": 20.87,
+        "Al": 6.09,
+        "S": 4.86,
+        "Fe": 4.17,
+        "Ca": 3.07,
+        "Na": 1.75,
+        "Mg": 1.72,
+        "K": 1.55,
+        "Ti": 0.42,
+        "H": 0.1,
+        "P": 0.0777,
+        "Mn": 0.0703
+      },
+      "formula": "Bi2S3",
+      "grade": [
+        "Bi"
+      ],
+      "mineral": 0.26
+    },
+    "fundamentals:black_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:blister_copper_ingot": {
+      "elements": {
+        "Cu": 99.0,
+        "O": 0.5,
+        "S": 0.5
+      }
+    },
+    "fundamentals:blue_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:borax_ore": {
+      "elements": {
+        "O": 48.62,
+        "Si": 25.38,
+        "Al": 7.41,
+        "Fe": 5.07,
+        "Ca": 3.74,
+        "Na": 3.33,
+        "Mg": 2.1,
+        "K": 1.88,
+        "B": 1.13,
+        "H": 0.65,
+        "Ti": 0.51,
+        "P": 0.0945,
+        "Mn": 0.0855
+      },
+      "formula": "Na2B4O7·10H2O",
+      "grade": [
+        "B"
+      ],
+      "mineral": 0.1
+    },
+    "fundamentals:boric_acid": {
+      "elements": {
+        "O": 77.63,
+        "B": 17.48,
+        "H": 4.89
+      },
+      "formula": "H3BO3"
+    },
+    "fundamentals:bornite_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Cu": 9.5,
+        "Al": 7.0,
+        "Fe": 6.45,
+        "S": 3.83,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "Cu5FeS4",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:boron_carbide": {
+      "elements": {
+        "B": 78.26,
+        "C": 21.74
+      },
+      "formula": "B4C"
+    },
+    "fundamentals:braggite_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Fe": 5.24,
+        "Pt": 4.38,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "S": 1.2,
+        "Pd": 1.2,
+        "Ti": 0.53,
+        "Ni": 0.22,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883
+      },
+      "formula": "Pt0.6Pd0.3Ni0.1S",
+      "grade": [
+        "Pt",
+        "Pd"
+      ],
+      "mineral": 0.07
+    },
+    "fundamentals:bronze_block": {
+      "elements": {
+        "Cu": 88,
+        "Sn": 12
+      }
+    },
+    "fundamentals:bronze_ingot": {
+      "elements": {
+        "Cu": 88,
+        "Sn": 12
+      }
+    },
+    "fundamentals:bronze_nugget": {
+      "elements": {
+        "Cu": 88,
+        "Sn": 12
+      }
+    },
+    "fundamentals:bronze_plate": {
+      "elements": {
+        "Cu": 88,
+        "Sn": 12
+      }
+    },
+    "fundamentals:brown_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:cadmium_ingot": {
+      "elements": {
+        "Cd": 100.0
+      }
+    },
+    "fundamentals:cadmium_sponge": {
+      "elements": {
+        "Cd": 100.0
+      }
+    },
+    "fundamentals:calcined_spodumene": {
+      "elements": {
+        "O": 51.59,
+        "Si": 30.18,
+        "Al": 14.5,
+        "Li": 3.73
+      },
+      "formula": "LiAlSi2O6"
+    },
+    "fundamentals:calcium_chloride": {
+      "elements": {
+        "Cl": 63.89,
+        "Ca": 36.11
+      },
+      "formula": "CaCl2"
+    },
+    "fundamentals:calcium_ingot": {
+      "elements": {
+        "Ca": 100.0
+      }
+    },
+    "fundamentals:calomel": {
+      "elements": {
+        "Hg": 84.98,
+        "Cl": 15.02
+      },
+      "formula": "Hg2Cl2"
+    },
+    "fundamentals:canister": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "fundamentals:cassiterite_ore": {
+      "elements": {
+        "O": 41.61,
+        "Si": 23.12,
+        "Sn": 14.14,
+        "Al": 6.75,
+        "Fe": 4.67,
+        "Ca": 3.4,
+        "Na": 1.94,
+        "Mg": 1.91,
+        "K": 1.71,
+        "Ti": 0.46,
+        "H": 0.11,
+        "P": 0.0861,
+        "Mn": 0.0779
+      },
+      "formula": "SnO2",
+      "grade": [
+        "Sn"
+      ],
+      "mineral": 0.18
+    },
+    "fundamentals:cerium_fluoride": {
+      "elements": {
+        "Ce": 71.09,
+        "F": 28.91
+      },
+      "formula": "CeF3"
+    },
+    "fundamentals:cerium_ingot": {
+      "elements": {
+        "Ce": 100.0
+      }
+    },
+    "fundamentals:cerium_oxalate": {
+      "elements": {
+        "O": 48.59,
+        "Ce": 38.68,
+        "C": 9.95,
+        "H": 2.78
+      },
+      "formula": "Ce2(C2O4)3·10H2O"
+    },
+    "fundamentals:cerium_oxide": {
+      "elements": {
+        "Ce": 81.41,
+        "O": 18.59
+      },
+      "formula": "CeO2"
+    },
+    "fundamentals:chalcocite_ore": {
+      "elements": {
+        "O": 39.65,
+        "Si": 24.25,
+        "Cu": 11.18,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "S": 2.82,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0903,
+        "Mn": 0.0817
+      },
+      "formula": "Cu2S",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:chalcopyrite_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Fe": 9.35,
+        "Al": 7.0,
+        "S": 5.24,
+        "Cu": 5.19,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "CuFeS2",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:chromel_ingot": {
+      "elements": {
+        "Ni": 90,
+        "Cr": 10
+      }
+    },
+    "fundamentals:chromite_concentrate": {
+      "elements": {
+        "Cr": 46.46,
+        "O": 28.59,
+        "Fe": 24.95
+      },
+      "formula": "FeCr2O4"
+    },
+    "fundamentals:chromite_dust": {
+      "elements": {
+        "Cr": 46.46,
+        "O": 28.59,
+        "Fe": 24.95
+      },
+      "formula": "FeCr2O4"
+    },
+    "fundamentals:chromite_ore": {
+      "elements": {
+        "O": 42.95,
+        "Si": 23.12,
+        "Fe": 9.11,
+        "Cr": 8.36,
+        "Al": 6.75,
+        "Ca": 3.4,
+        "Na": 1.94,
+        "Mg": 1.91,
+        "K": 1.71,
+        "Ti": 0.46,
+        "H": 0.11,
+        "P": 0.0861,
+        "Mn": 0.0779
+      },
+      "formula": "FeCr2O4",
+      "grade": [
+        "Cr"
+      ],
+      "mineral": 0.18
+    },
+    "fundamentals:chromium_ingot": {
+      "elements": {
+        "Cr": 100.0
+      }
+    },
+    "fundamentals:chromium_oxide": {
+      "elements": {
+        "Cr": 68.42,
+        "O": 31.58
+      },
+      "formula": "Cr2O3"
+    },
+    "fundamentals:cinnabar_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Hg": 12.93,
+        "Al": 7.0,
+        "Fe": 4.79,
+        "Ca": 3.53,
+        "S": 2.07,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "HgS",
+      "grade": [
+        "Hg"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:cobalt_ingot": {
+      "elements": {
+        "Co": 100.0
+      }
+    },
+    "fundamentals:cobalt_nugget": {
+      "elements": {
+        "Co": 100.0
+      }
+    },
+    "fundamentals:cobalt_sulfate": {
+      "elements": {
+        "O": 41.29,
+        "Co": 38.02,
+        "S": 20.69
+      },
+      "formula": "CoSO4"
+    },
+    "fundamentals:cobaltite_ore": {
+      "elements": {
+        "O": 41.03,
+        "Si": 25.1,
+        "Al": 7.32,
+        "Fe": 5.01,
+        "As": 4.97,
+        "Co": 3.91,
+        "Ca": 3.69,
+        "S": 2.13,
+        "Na": 2.1,
+        "Mg": 2.07,
+        "K": 1.86,
+        "Ti": 0.5,
+        "H": 0.12,
+        "P": 0.0934,
+        "Mn": 0.0846
+      },
+      "formula": "CoAsS",
+      "grade": [
+        "Co"
+      ],
+      "mineral": 0.11
+    },
+    "fundamentals:columbite_dust": {
+      "elements": {
+        "Nb": 43.4,
+        "O": 26.38,
+        "Ta": 14.92,
+        "Fe": 12.28,
+        "Mn": 3.02
+      },
+      "formula": "Fe0.8Mn0.2Nb1.7Ta0.3O6"
+    },
+    "fundamentals:columbite_ore": {
+      "elements": {
+        "O": 44.33,
+        "Si": 25.66,
+        "Al": 7.49,
+        "Fe": 6.23,
+        "Nb": 3.91,
+        "Ca": 3.78,
+        "Na": 2.15,
+        "Mg": 2.12,
+        "K": 1.9,
+        "Ta": 1.34,
+        "Ti": 0.51,
+        "Mn": 0.36,
+        "H": 0.13,
+        "P": 0.0955
+      },
+      "formula": "Fe0.8Mn0.2Nb1.7Ta0.3O6",
+      "grade": [
+        "Ta"
+      ],
+      "mineral": 0.09
+    },
+    "fundamentals:converter_matte_dust": {
+      "elements": {
+        "Ni": 44.09,
+        "Cu": 31.82,
+        "S": 24.08
+      },
+      "formula": "Ni3S2·Cu2S"
+    },
+    "fundamentals:cooperite_ore": {
+      "elements": {
+        "O": 43.8,
+        "Si": 26.79,
+        "Al": 7.82,
+        "Fe": 5.35,
+        "Pt": 4.29,
+        "Ca": 3.94,
+        "Na": 2.24,
+        "Mg": 2.21,
+        "K": 1.99,
+        "S": 0.71,
+        "Ti": 0.54,
+        "H": 0.13,
+        "P": 0.0997,
+        "Mn": 0.0902
+      },
+      "formula": "PtS",
+      "grade": [
+        "Pt"
+      ],
+      "mineral": 0.05
+    },
+    "fundamentals:copper_cement": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "fundamentals:copper_matte_dust": {
+      "elements": {
+        "Cu": 51.44,
+        "S": 25.95,
+        "Fe": 22.6
+      },
+      "formula": "Cu2S·FeS"
+    },
+    "fundamentals:covellite_ore": {
+      "elements": {
+        "O": 40.57,
+        "Si": 24.82,
+        "Cu": 7.98,
+        "Al": 7.24,
+        "Fe": 4.95,
+        "S": 4.02,
+        "Ca": 3.65,
+        "Na": 2.08,
+        "Mg": 2.05,
+        "K": 1.84,
+        "Ti": 0.5,
+        "H": 0.12,
+        "P": 0.0924,
+        "Mn": 0.0836
+      },
+      "formula": "CuS",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.12
+    },
+    "fundamentals:cryolite": {
+      "elements": {
+        "F": 54.3,
+        "Na": 32.85,
+        "Al": 12.85
+      },
+      "formula": "Na3AlF6"
+    },
+    "fundamentals:cuprite_ore": {
+      "elements": {
+        "O": 38.42,
+        "Si": 22.0,
+        "Cu": 19.54,
+        "Al": 6.42,
+        "Fe": 4.39,
+        "Ca": 3.24,
+        "Na": 1.84,
+        "Mg": 1.82,
+        "K": 1.63,
+        "Ti": 0.44,
+        "H": 0.11,
+        "P": 0.0819,
+        "Mn": 0.0741
+      },
+      "formula": "Cu2O",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.22
+    },
+    "fundamentals:cyan_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:depleted_uranium_oxide": {
+      "elements": {
+        "U": 84.8,
+        "O": 15.2
+      },
+      "formula": "U3O8"
+    },
+    "fundamentals:dichlorodiammine_palladium": {
+      "elements": {
+        "Pd": 50.34,
+        "Cl": 33.54,
+        "N": 13.25,
+        "H": 2.86
+      },
+      "formula": "Pd(NH3)2Cl2"
+    },
+    "fundamentals:didymium_fluoride": {
+      "elements": {
+        "Nd": 53.98,
+        "F": 28.44,
+        "Pr": 17.58
+      },
+      "formula": "Pr0.25Nd0.75F3"
+    },
+    "fundamentals:didymium_ingot": {
+      "elements": {
+        "Nd": 75.44,
+        "Pr": 24.56
+      },
+      "formula": "Pr0.25Nd0.75"
+    },
+    "fundamentals:didymium_oxalate": {
+      "elements": {
+        "O": 48.15,
+        "Nd": 29.6,
+        "C": 9.86,
+        "Pr": 9.64,
+        "H": 2.76
+      },
+      "formula": "Pr0.5Nd1.5(C2O4)3·10H2O"
+    },
+    "fundamentals:didymium_oxide": {
+      "elements": {
+        "Nd": 64.62,
+        "Pr": 21.04,
+        "O": 14.34
+      },
+      "formula": "Pr0.5Nd1.5O3"
+    },
+    "fundamentals:dysprosium_block": {
+      "elements": {
+        "Dy": 100.0
+      }
+    },
+    "fundamentals:dysprosium_fluoride": {
+      "elements": {
+        "Dy": 74.03,
+        "F": 25.97
+      },
+      "formula": "DyF3"
+    },
+    "fundamentals:dysprosium_ingot": {
+      "elements": {
+        "Dy": 100.0
+      }
+    },
+    "fundamentals:dysprosium_neodymium_iron_boron_block": {
+      "elements": {
+        "Fe": 72.01,
+        "Nd": 23.25,
+        "Dy": 3.74,
+        "B": 1.0
+      },
+      "formula": "Nd1.75Dy0.25Fe14B"
+    },
+    "fundamentals:dysprosium_neodymium_iron_boron_ingot": {
+      "elements": {
+        "Fe": 72.01,
+        "Nd": 23.25,
+        "Dy": 3.74,
+        "B": 1.0
+      },
+      "formula": "Nd1.75Dy0.25Fe14B"
+    },
+    "fundamentals:dysprosium_neodymium_iron_boron_nugget": {
+      "elements": {
+        "Fe": 72.01,
+        "Nd": 23.25,
+        "Dy": 3.74,
+        "B": 1.0
+      },
+      "formula": "Nd1.75Dy0.25Fe14B"
+    },
+    "fundamentals:dysprosium_neodymium_iron_boron_plate": {
+      "elements": {
+        "Fe": 72.01,
+        "Nd": 23.25,
+        "Dy": 3.74,
+        "B": 1.0
+      },
+      "formula": "Nd1.75Dy0.25Fe14B"
+    },
+    "fundamentals:dysprosium_nugget": {
+      "elements": {
+        "Dy": 100.0
+      }
+    },
+    "fundamentals:dysprosium_oxalate": {
+      "elements": {
+        "O": 45.76,
+        "Dy": 42.25,
+        "C": 9.37,
+        "H": 2.62
+      },
+      "formula": "Dy2(C2O4)3·10H2O"
+    },
+    "fundamentals:dysprosium_oxide": {
+      "elements": {
+        "Dy": 87.13,
+        "O": 12.87
+      },
+      "formula": "Dy2O3"
+    },
+    "fundamentals:electrum_ingot": {
+      "elements": {
+        "Au": 77.8,
+        "Ag": 22.2
+      }
+    },
+    "fundamentals:electrum_nugget": {
+      "elements": {
+        "Au": 77.8,
+        "Ag": 22.2
+      }
+    },
+    "fundamentals:emery_dust": {
+      "elements": {
+        "O": 39.3,
+        "Al": 31.76,
+        "Fe": 28.94
+      }
+    },
+    "fundamentals:emery_ore": {
+      "elements": {
+        "O": 44.94,
+        "Si": 23.41,
+        "Al": 12.23,
+        "Fe": 9.59,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "mineral": 0.17
+    },
+    "fundamentals:erbium_oxalate": {
+      "elements": {
+        "O": 45.2,
+        "Er": 42.96,
+        "C": 9.25,
+        "H": 2.59
+      },
+      "formula": "Er2(C2O4)3·10H2O"
+    },
+    "fundamentals:erbium_oxide": {
+      "elements": {
+        "Er": 87.45,
+        "O": 12.55
+      },
+      "formula": "Er2O3"
+    },
+    "fundamentals:ethylene_carbonate": {
+      "elements": {
+        "O": 54.5,
+        "C": 40.92,
+        "H": 4.58
+      },
+      "formula": "C3H4O3"
+    },
+    "fundamentals:europium_oxalate": {
+      "elements": {
+        "O": 47.05,
+        "Eu": 40.62,
+        "C": 9.63,
+        "H": 2.69
+      },
+      "formula": "Eu2(C2O4)3·10H2O"
+    },
+    "fundamentals:europium_oxide": {
+      "elements": {
+        "Eu": 86.36,
+        "O": 13.64
+      },
+      "formula": "Eu2O3"
+    },
+    "fundamentals:europium_sulfate": {
+      "elements": {
+        "Eu": 61.27,
+        "O": 25.8,
+        "S": 12.93
+      },
+      "formula": "EuSO4"
+    },
+    "fundamentals:euxenite_dust": {
+      "elements": {
+        "Nb": 28.53,
+        "O": 24.57,
+        "Y": 13.65,
+        "Ta": 9.26,
+        "Ti": 7.35,
+        "U": 6.09,
+        "Th": 5.94,
+        "Ce": 3.59,
+        "Ca": 1.03
+      },
+      "formula": "Y0.6Ca0.1Ce0.1U0.1Th0.1Nb1.2Ti0.6Ta0.2O6"
+    },
+    "fundamentals:euxenite_ore": {
+      "elements": {
+        "O": 43.3,
+        "Si": 24.53,
+        "Al": 7.16,
+        "Fe": 4.9,
+        "Ca": 3.74,
+        "Nb": 3.71,
+        "Na": 2.05,
+        "Mg": 2.03,
+        "K": 1.82,
+        "Y": 1.77,
+        "Ti": 1.45,
+        "Ta": 1.2,
+        "U": 0.79,
+        "Th": 0.77,
+        "Ce": 0.47,
+        "H": 0.12,
+        "P": 0.0914,
+        "Mn": 0.0827
+      },
+      "formula": "Y0.6Ca0.1Ce0.1U0.1Th0.1Nb1.2Ti0.6Ta0.2O6",
+      "grade": [
+        "Y",
+        "Ce"
+      ],
+      "mineral": 0.13
+    },
+    "fundamentals:ferroboron": {
+      "elements": {
+        "Fe": 83.78,
+        "B": 16.22
+      },
+      "formula": "FeB"
+    },
+    "fundamentals:ferrochrome_ingot": {
+      "elements": {
+        "Cr": 65,
+        "Fe": 28,
+        "C": 7
+      }
+    },
+    "fundamentals:ferromanganese_ingot": {
+      "elements": {
+        "Mn": 78,
+        "Fe": 15,
+        "C": 7
+      }
+    },
+    "fundamentals:ferronickel_ingot": {
+      "elements": {
+        "Fe": 75,
+        "Ni": 25
+      }
+    },
+    "fundamentals:ferroniobium_ingot": {
+      "elements": {
+        "Nb": 66,
+        "Fe": 34
+      }
+    },
+    "fundamentals:ferroniobium_nugget": {
+      "elements": {
+        "Nb": 66,
+        "Fe": 34
+      }
+    },
+    "fundamentals:fluorite_ore": {
+      "elements": {
+        "O": 40.11,
+        "Si": 24.53,
+        "Ca": 10.28,
+        "Al": 7.16,
+        "F": 6.33,
+        "Fe": 4.9,
+        "Na": 2.05,
+        "Mg": 2.03,
+        "K": 1.82,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0914,
+        "Mn": 0.0827
+      },
+      "formula": "CaF2",
+      "grade": [
+        "F"
+      ],
+      "mineral": 0.13
+    },
+    "fundamentals:gadolinium_fluoride": {
+      "elements": {
+        "Gd": 73.4,
+        "F": 26.6
+      },
+      "formula": "GdF3"
+    },
+    "fundamentals:gadolinium_ingot": {
+      "elements": {
+        "Gd": 100.0
+      }
+    },
+    "fundamentals:gadolinium_oxalate": {
+      "elements": {
+        "O": 46.39,
+        "Gd": 41.45,
+        "C": 9.5,
+        "H": 2.66
+      },
+      "formula": "Gd2(C2O4)3·10H2O"
+    },
+    "fundamentals:gadolinium_oxide": {
+      "elements": {
+        "Gd": 86.76,
+        "O": 13.24
+      },
+      "formula": "Gd2O3"
+    },
+    "fundamentals:galena_ore": {
+      "elements": {
+        "O": 37.8,
+        "Si": 23.12,
+        "Pb": 15.57,
+        "Al": 6.75,
+        "Fe": 4.62,
+        "Ca": 3.4,
+        "S": 2.41,
+        "Na": 1.94,
+        "Mg": 1.91,
+        "K": 1.71,
+        "Ti": 0.46,
+        "H": 0.11,
+        "P": 0.0861,
+        "Mn": 0.0779,
+        "Ag": 0.018
+      },
+      "formula": "PbS",
+      "grade": [
+        "Pb"
+      ],
+      "mineral": 0.18
+    },
+    "fundamentals:gallium_ingot": {
+      "elements": {
+        "Ga": 100.0
+      }
+    },
+    "fundamentals:gallium_nugget": {
+      "elements": {
+        "Ga": 100.0
+      }
+    },
+    "fundamentals:garnet_dust": {
+      "elements": {
+        "O": 38.57,
+        "Fe": 33.66,
+        "Si": 16.93,
+        "Al": 10.84
+      },
+      "formula": "Fe3Al2(SiO4)3"
+    },
+    "fundamentals:garnet_ore": {
+      "elements": {
+        "O": 44.74,
+        "Si": 26.17,
+        "Fe": 10.68,
+        "Al": 8.7,
+        "Ca": 3.4,
+        "Na": 1.94,
+        "Mg": 1.91,
+        "K": 1.71,
+        "Ti": 0.46,
+        "H": 0.11,
+        "P": 0.0861,
+        "Mn": 0.0779
+      },
+      "formula": "Fe3Al2(SiO4)3",
+      "mineral": 0.18
+    },
+    "fundamentals:germanium_ingot": {
+      "elements": {
+        "Ge": 100.0
+      }
+    },
+    "fundamentals:germanium_nugget": {
+      "elements": {
+        "Ge": 100.0
+      }
+    },
+    "fundamentals:germanium_oxide": {
+      "elements": {
+        "Ge": 69.42,
+        "O": 30.58
+      },
+      "formula": "GeO2"
+    },
+    "fundamentals:goethite_ore": {
+      "elements": {
+        "Fe": 62.85,
+        "O": 36.01,
+        "H": 1.13
+      },
+      "formula": "FeO(OH)",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 1.0
+    },
+    "fundamentals:graphite": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "fundamentals:graphite_concentrate": {
+      "elements": {
+        "C": 100.0
+      },
+      "formula": "C"
+    },
+    "fundamentals:graphite_ore": {
+      "elements": {
+        "O": 39.65,
+        "Si": 24.25,
+        "C": 14.0,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0903,
+        "Mn": 0.0817
+      },
+      "formula": "C",
+      "grade": [
+        "C"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:gray_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:green_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:hafnium_ingot": {
+      "elements": {
+        "Hf": 100.0
+      }
+    },
+    "fundamentals:hafnium_nugget": {
+      "elements": {
+        "Hf": 100.0
+      }
+    },
+    "fundamentals:hafnium_sponge": {
+      "elements": {
+        "Hf": 100.0
+      }
+    },
+    "fundamentals:hafnium_tetrachloride": {
+      "elements": {
+        "Hf": 55.73,
+        "Cl": 44.27
+      },
+      "formula": "HfCl4"
+    },
+    "fundamentals:halite_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Cl": 9.1,
+        "Na": 7.91,
+        "Al": 7.0,
+        "Fe": 4.79,
+        "Ca": 3.53,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "NaCl",
+      "grade": [
+        "Na"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:heavy_rare_earth_concentrate": {
+      "elements": {
+        "Y": 32.84,
+        "O": 31.52,
+        "P": 15.26,
+        "Dy": 5.6,
+        "Yb": 5.11,
+        "Er": 4.94,
+        "Gd": 3.1,
+        "Ho": 1.62
+      },
+      "formula": "Y0.75Dy0.07Er0.06Yb0.06Gd0.04Ho0.02PO4"
+    },
+    "fundamentals:hematite_ore": {
+      "elements": {
+        "O": 43.37,
+        "Si": 23.41,
+        "Fe": 16.56,
+        "Al": 6.83,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:hemimorphite_ore": {
+      "elements": {
+        "O": 44.3,
+        "Si": 25.88,
+        "Zn": 7.6,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "Ti": 0.49,
+        "H": 0.24,
+        "P": 0.0903,
+        "Mn": 0.0817
+      },
+      "formula": "Zn4Si2O7(OH)2·H2O",
+      "grade": [
+        "Zn"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:holmium_oxalate": {
+      "elements": {
+        "O": 45.47,
+        "Ho": 42.61,
+        "C": 9.31,
+        "H": 2.6
+      },
+      "formula": "Ho2(C2O4)3·10H2O"
+    },
+    "fundamentals:holmium_oxide": {
+      "elements": {
+        "Ho": 87.3,
+        "O": 12.7
+      },
+      "formula": "Ho2O3"
+    },
+    "fundamentals:hsla_steel_ingot": {
+      "elements": {
+        "Fe": 98.42,
+        "Mn": 1.3,
+        "Si": 0.1,
+        "Nb": 0.1,
+        "C": 0.08
+      }
+    },
+    "fundamentals:ilmenite_ore": {
+      "elements": {
+        "O": 42.34,
+        "Si": 20.87,
+        "Fe": 13.74,
+        "Ti": 8.62,
+        "Al": 6.09,
+        "Ca": 3.07,
+        "Na": 1.75,
+        "Mg": 1.72,
+        "K": 1.55,
+        "H": 0.1,
+        "P": 0.0777,
+        "Mn": 0.0703
+      },
+      "formula": "FeTiO3",
+      "grade": [
+        "Ti"
+      ],
+      "mineral": 0.26
+    },
+    "fundamentals:indium_ingot": {
+      "elements": {
+        "In": 100.0
+      }
+    },
+    "fundamentals:indium_nugget": {
+      "elements": {
+        "In": 100.0
+      }
+    },
+    "fundamentals:indium_sponge": {
+      "elements": {
+        "In": 100.0
+      }
+    },
+    "fundamentals:inert_storage_drum": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "fundamentals:ion_adsorption_clay_ore": {
+      "elements": {
+        "O": 55.72,
+        "Si": 21.74,
+        "Al": 20.88,
+        "H": 1.56,
+        "Y": 0.05,
+        "La": 0.02,
+        "Nd": 0.02,
+        "Ce": 0.01,
+        "Dy": 0.005
+      },
+      "grade": [
+        "Y",
+        "La",
+        "Ce",
+        "Nd",
+        "Dy"
+      ],
+      "mineral": 1.0
+    },
+    "fundamentals:iridium_ingot": {
+      "elements": {
+        "Ir": 100.0
+      }
+    },
+    "fundamentals:iridium_nugget": {
+      "elements": {
+        "Ir": 100.0
+      }
+    },
+    "fundamentals:iridium_sponge": {
+      "elements": {
+        "Ir": 100.0
+      }
+    },
+    "fundamentals:iron_phosphate": {
+      "elements": {
+        "O": 42.43,
+        "Fe": 37.03,
+        "P": 20.54
+      },
+      "formula": "FePO4"
+    },
+    "fundamentals:lanthanum_fluoride": {
+      "elements": {
+        "La": 70.91,
+        "F": 29.09
+      },
+      "formula": "LaF3"
+    },
+    "fundamentals:lanthanum_ingot": {
+      "elements": {
+        "La": 100.0
+      }
+    },
+    "fundamentals:lanthanum_oxalate": {
+      "elements": {
+        "O": 48.75,
+        "La": 38.48,
+        "C": 9.98,
+        "H": 2.79
+      },
+      "formula": "La2(C2O4)3·10H2O"
+    },
+    "fundamentals:lanthanum_oxide": {
+      "elements": {
+        "La": 85.27,
+        "O": 14.73
+      },
+      "formula": "La2O3"
+    },
+    "fundamentals:lead_paste": {
+      "elements": {
+        "Pb": 83.64,
+        "O": 12.92,
+        "S": 3.24,
+        "H": 0.2
+      },
+      "formula": "3PbO·PbSO4·H2O"
+    },
+    "fundamentals:light_blue_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:light_gray_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:light_rare_earth_concentrate": {
+      "elements": {
+        "O": 26.47,
+        "Ce": 26.08,
+        "P": 12.81,
+        "La": 12.64,
+        "Nd": 10.14,
+        "Th": 5.76,
+        "Pr": 2.91,
+        "Sm": 1.87,
+        "Gd": 1.3
+      },
+      "formula": "Ce0.45La0.22Nd0.17Pr0.05Sm0.03Gd0.02Th0.06PO4"
+    },
+    "fundamentals:lime_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:litharge": {
+      "elements": {
+        "Pb": 92.83,
+        "O": 7.17
+      },
+      "formula": "PbO"
+    },
+    "fundamentals:lithium_carbonate": {
+      "elements": {
+        "O": 64.96,
+        "Li": 18.79,
+        "C": 16.26
+      },
+      "formula": "Li2CO3"
+    },
+    "fundamentals:lithium_chloride": {
+      "elements": {
+        "Cl": 83.63,
+        "Li": 16.37
+      },
+      "formula": "LiCl"
+    },
+    "fundamentals:lithium_fluoride": {
+      "elements": {
+        "F": 73.24,
+        "Li": 26.76
+      },
+      "formula": "LiF"
+    },
+    "fundamentals:lithium_hexafluorophosphate": {
+      "elements": {
+        "F": 75.04,
+        "P": 20.39,
+        "Li": 4.57
+      },
+      "formula": "LiPF6"
+    },
+    "fundamentals:loparite_dust": {
+      "elements": {
+        "O": 27.85,
+        "Ti": 22.22,
+        "Ce": 19.51,
+        "Nb": 9.7,
+        "La": 9.67,
+        "Na": 8.0,
+        "Ta": 2.1,
+        "Ca": 0.93
+      },
+      "formula": "Na0.6Ce0.24La0.12Ca0.04Ti0.8Nb0.18Ta0.02O3"
+    },
+    "fundamentals:loparite_ore": {
+      "elements": {
+        "O": 43.18,
+        "Si": 23.69,
+        "Al": 6.91,
+        "Fe": 4.73,
+        "Ti": 4.03,
+        "Ca": 3.63,
+        "Na": 3.26,
+        "Ce": 3.12,
+        "Mg": 1.96,
+        "K": 1.76,
+        "Nb": 1.55,
+        "La": 1.55,
+        "Ta": 0.34,
+        "H": 0.12,
+        "P": 0.0882,
+        "Mn": 0.0798
+      },
+      "formula": "Na0.6Ce0.24La0.12Ca0.04Ti0.8Nb0.18Ta0.02O3",
+      "grade": [
+        "La",
+        "Ce"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:lutetium_oxalate": {
+      "elements": {
+        "O": 44.32,
+        "Lu": 44.07,
+        "C": 9.07,
+        "H": 2.54
+      },
+      "formula": "Lu2(C2O4)3·10H2O"
+    },
+    "fundamentals:lutetium_oxide": {
+      "elements": {
+        "Lu": 87.94,
+        "O": 12.06
+      },
+      "formula": "Lu2O3"
+    },
+    "fundamentals:magenta_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:magnesium_chloride": {
+      "elements": {
+        "Cl": 74.47,
+        "Mg": 25.53
+      },
+      "formula": "MgCl2"
+    },
+    "fundamentals:magnesium_ingot": {
+      "elements": {
+        "Mg": 100.0
+      }
+    },
+    "fundamentals:magnetite_ore": {
+      "elements": {
+        "O": 41.28,
+        "Fe": 22.92,
+        "Si": 20.87,
+        "Al": 6.09,
+        "Ca": 3.07,
+        "Na": 1.75,
+        "Mg": 1.72,
+        "K": 1.55,
+        "Ti": 0.42,
+        "H": 0.1,
+        "V": 0.078,
+        "P": 0.0777,
+        "Mn": 0.0703
+      },
+      "formula": "Fe3O4",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 0.26
+    },
+    "fundamentals:malachite_ore": {
+      "elements": {
+        "O": 44.41,
+        "Si": 23.41,
+        "Cu": 9.77,
+        "Al": 6.83,
+        "Fe": 4.67,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "C": 0.92,
+        "Ti": 0.47,
+        "H": 0.27,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "Cu2CO3(OH)2",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:manganese_steel_ingot": {
+      "elements": {
+        "Fe": 86.3,
+        "Mn": 12.5,
+        "C": 1.2
+      }
+    },
+    "fundamentals:manganese_sulfate": {
+      "elements": {
+        "O": 42.38,
+        "Mn": 36.38,
+        "S": 21.23
+      },
+      "formula": "MnSO4"
+    },
+    "fundamentals:mercury": {
+      "elements": {
+        "Hg": 100.0
+      }
+    },
+    "fundamentals:molybdenite_ore": {
+      "elements": {
+        "O": 39.65,
+        "Si": 24.25,
+        "Mo": 8.39,
+        "Al": 7.08,
+        "S": 5.61,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0903,
+        "Mn": 0.0817,
+        "Re": 0.007
+      },
+      "formula": "MoS2",
+      "grade": [
+        "Mo"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:molybdenum_ingot": {
+      "elements": {
+        "Mo": 100.0
+      }
+    },
+    "fundamentals:molybdenum_oxide": {
+      "elements": {
+        "Mo": 66.66,
+        "O": 33.34
+      },
+      "formula": "MoO3"
+    },
+    "fundamentals:monazite_ore": {
+      "elements": {
+        "O": 42.17,
+        "Si": 22.56,
+        "Al": 6.58,
+        "Ce": 5.22,
+        "Fe": 4.5,
+        "Ca": 3.32,
+        "P": 2.65,
+        "La": 2.53,
+        "Nd": 2.03,
+        "Na": 1.89,
+        "Mg": 1.86,
+        "K": 1.67,
+        "Th": 1.15,
+        "Pr": 0.58,
+        "Ti": 0.45,
+        "Sm": 0.37,
+        "Gd": 0.26,
+        "H": 0.11,
+        "Mn": 0.076
+      },
+      "formula": "Ce0.45La0.22Nd0.17Pr0.05Sm0.03Gd0.02Th0.06PO4",
+      "grade": [
+        "La",
+        "Ce",
+        "Pr",
+        "Nd",
+        "Sm",
+        "Gd"
+      ],
+      "mineral": 0.2
+    },
+    "fundamentals:monazite_residue_block": {
+      "elements": {
+        "Th": 87.88,
+        "O": 12.12
+      },
+      "formula": "ThO2"
+    },
+    "fundamentals:monazite_residue_dust": {
+      "elements": {
+        "Th": 87.88,
+        "O": 12.12
+      },
+      "formula": "ThO2"
+    },
+    "fundamentals:native_bismuth_ore": {
+      "elements": {
+        "O": 41.95,
+        "Si": 25.66,
+        "Bi": 9.0,
+        "Al": 7.49,
+        "Fe": 5.12,
+        "Ca": 3.78,
+        "Na": 2.15,
+        "Mg": 2.12,
+        "K": 1.9,
+        "Ti": 0.51,
+        "H": 0.13,
+        "P": 0.0955,
+        "Mn": 0.0864
+      },
+      "formula": "Bi",
+      "grade": [
+        "Bi"
+      ],
+      "mineral": 0.09
+    },
+    "fundamentals:native_copper_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Cu": 7.0,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883,
+        "Ag": 0.0035
+      },
+      "formula": "Cu",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.07
+    },
+    "fundamentals:native_gold_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Au": 6.16,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ag": 0.84,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883
+      },
+      "grade": [
+        "Au"
+      ],
+      "mineral": 0.07
+    },
+    "fundamentals:native_silver_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Ag": 15.0,
+        "Al": 7.0,
+        "Fe": 4.79,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "Ag",
+      "grade": [
+        "Ag"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:native_sulfur_ore": {
+      "elements": {
+        "S": 100.0
+      },
+      "formula": "S",
+      "grade": [
+        "S"
+      ],
+      "mineral": 1.0
+    },
+    "fundamentals:neodymium_block": {
+      "elements": {
+        "Nd": 100.0
+      }
+    },
+    "fundamentals:neodymium_fluoride": {
+      "elements": {
+        "Nd": 71.68,
+        "F": 28.32
+      },
+      "formula": "NdF3"
+    },
+    "fundamentals:neodymium_ingot": {
+      "elements": {
+        "Nd": 100.0
+      }
+    },
+    "fundamentals:neodymium_iron_boron_block": {
+      "elements": {
+        "Fe": 72.32,
+        "Nd": 26.68,
+        "B": 1.0
+      },
+      "formula": "Nd2Fe14B"
+    },
+    "fundamentals:neodymium_iron_boron_ingot": {
+      "elements": {
+        "Fe": 72.32,
+        "Nd": 26.68,
+        "B": 1.0
+      },
+      "formula": "Nd2Fe14B"
+    },
+    "fundamentals:neodymium_iron_boron_nugget": {
+      "elements": {
+        "Fe": 72.32,
+        "Nd": 26.68,
+        "B": 1.0
+      },
+      "formula": "Nd2Fe14B"
+    },
+    "fundamentals:neodymium_iron_boron_plate": {
+      "elements": {
+        "Fe": 72.32,
+        "Nd": 26.68,
+        "B": 1.0
+      },
+      "formula": "Nd2Fe14B"
+    },
+    "fundamentals:neodymium_nugget": {
+      "elements": {
+        "Nd": 100.0
+      }
+    },
+    "fundamentals:neodymium_oxalate": {
+      "elements": {
+        "O": 48.04,
+        "Nd": 39.37,
+        "C": 9.84,
+        "H": 2.75
+      },
+      "formula": "Nd2(C2O4)3·10H2O"
+    },
+    "fundamentals:neodymium_oxide": {
+      "elements": {
+        "Nd": 85.74,
+        "O": 14.26
+      },
+      "formula": "Nd2O3"
+    },
+    "fundamentals:nickel_hydroxide": {
+      "elements": {
+        "Ni": 63.31,
+        "O": 34.52,
+        "H": 2.17
+      },
+      "formula": "Ni(OH)2"
+    },
+    "fundamentals:nickel_laterite_ore": {
+      "elements": {
+        "Fe": 60.91,
+        "O": 35.98,
+        "Ni": 1.98,
+        "H": 1.13
+      },
+      "formula": "Fe0.97Ni0.03O(OH)",
+      "grade": [
+        "Ni"
+      ],
+      "mineral": 1.0
+    },
+    "fundamentals:nickel_matte_dust": {
+      "elements": {
+        "Ni": 36.14,
+        "S": 26.32,
+        "Cu": 26.08,
+        "Fe": 11.46
+      },
+      "formula": "Ni3S2·Cu2S·FeS"
+    },
+    "fundamentals:nickel_oxide": {
+      "elements": {
+        "Ni": 78.58,
+        "O": 21.42
+      },
+      "formula": "NiO"
+    },
+    "fundamentals:nickel_pellets": {
+      "elements": {
+        "Ni": 100.0
+      }
+    },
+    "fundamentals:niobium_oxide": {
+      "elements": {
+        "Nb": 69.9,
+        "O": 30.1
+      },
+      "formula": "Nb2O5"
+    },
+    "fundamentals:orange_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:osmium_filament": {
+      "elements": {
+        "Os": 100.0
+      }
+    },
+    "fundamentals:osmium_ingot": {
+      "elements": {
+        "Os": 100.0
+      }
+    },
+    "fundamentals:osmium_nugget": {
+      "elements": {
+        "Os": 100.0
+      }
+    },
+    "fundamentals:osmium_sponge": {
+      "elements": {
+        "Os": 100.0
+      }
+    },
+    "fundamentals:oxalic_acid": {
+      "elements": {
+        "O": 71.08,
+        "C": 26.68,
+        "H": 2.24
+      },
+      "formula": "H2C2O4"
+    },
+    "fundamentals:palladium_ingot": {
+      "elements": {
+        "Pd": 100.0
+      }
+    },
+    "fundamentals:palladium_nugget": {
+      "elements": {
+        "Pd": 100.0
+      }
+    },
+    "fundamentals:palladium_sponge": {
+      "elements": {
+        "Pd": 100.0
+      }
+    },
+    "fundamentals:pentlandite_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Fe": 9.64,
+        "Al": 7.0,
+        "Ni": 5.11,
+        "S": 4.96,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808,
+        "Co": 0.075
+      },
+      "formula": "Fe4.5Ni4.5S8",
+      "grade": [
+        "Ni"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:photovoltaic_panel": {
+      "elements": {
+        "Si": 100.0
+      }
+    },
+    "fundamentals:pink_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:platinum_ingot": {
+      "elements": {
+        "Pt": 100.0
+      }
+    },
+    "fundamentals:platinum_nugget": {
+      "elements": {
+        "Pt": 100.0
+      }
+    },
+    "fundamentals:platinum_sponge": {
+      "elements": {
+        "Pt": 100.0
+      }
+    },
+    "fundamentals:polysilicon": {
+      "elements": {
+        "Si": 100.0
+      }
+    },
+    "fundamentals:potash": {
+      "elements": {
+        "K": 52.45,
+        "Cl": 47.55
+      },
+      "formula": "KCl"
+    },
+    "fundamentals:potassium_bifluoride": {
+      "elements": {
+        "K": 50.06,
+        "F": 48.65,
+        "H": 1.29
+      },
+      "formula": "KHF2"
+    },
+    "fundamentals:potassium_fluorotantalate": {
+      "elements": {
+        "Ta": 46.15,
+        "F": 33.91,
+        "K": 19.94
+      },
+      "formula": "K2TaF7"
+    },
+    "fundamentals:praseodymium_block": {
+      "elements": {
+        "Pr": 100.0
+      }
+    },
+    "fundamentals:praseodymium_fluoride": {
+      "elements": {
+        "Pr": 71.2,
+        "F": 28.8
+      },
+      "formula": "PrF3"
+    },
+    "fundamentals:praseodymium_ingot": {
+      "elements": {
+        "Pr": 100.0
+      }
+    },
+    "fundamentals:praseodymium_nugget": {
+      "elements": {
+        "Pr": 100.0
+      }
+    },
+    "fundamentals:praseodymium_oxalate": {
+      "elements": {
+        "O": 48.48,
+        "Pr": 38.82,
+        "C": 9.93,
+        "H": 2.78
+      },
+      "formula": "Pr2(C2O4)3·10H2O"
+    },
+    "fundamentals:praseodymium_oxide": {
+      "elements": {
+        "Pr": 82.77,
+        "O": 17.23
+      },
+      "formula": "Pr6O11"
+    },
+    "fundamentals:purple_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:pvc_resin": {
+      "elements": {
+        "Cl": 56.72,
+        "C": 38.44,
+        "H": 4.84
+      },
+      "formula": "C2H3Cl"
+    },
+    "fundamentals:pvc_sheet": {
+      "elements": {
+        "Cl": 56.72,
+        "C": 38.44,
+        "H": 4.84
+      },
+      "formula": "C2H3Cl"
+    },
+    "fundamentals:pyrite_ore": {
+      "elements": {
+        "O": 39.19,
+        "Si": 23.97,
+        "Fe": 11.77,
+        "S": 8.02,
+        "Al": 7.0,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "FeS2",
+      "grade": [
+        "S"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:pyrochlore_concentrate": {
+      "elements": {
+        "Nb": 51.07,
+        "O": 26.38,
+        "Ca": 11.01,
+        "Na": 6.32,
+        "F": 5.22
+      },
+      "formula": "NaCaNb2O6F"
+    },
+    "fundamentals:pyrochlore_ore": {
+      "elements": {
+        "O": 42.95,
+        "Si": 23.69,
+        "Nb": 8.17,
+        "Al": 6.91,
+        "Ca": 5.25,
+        "Fe": 4.73,
+        "Na": 2.99,
+        "Mg": 1.96,
+        "K": 1.76,
+        "F": 0.84,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0882,
+        "Mn": 0.0798
+      },
+      "formula": "NaCaNb2O6F",
+      "grade": [
+        "Nb"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:pyrolusite_ore": {
+      "elements": {
+        "O": 44.71,
+        "Si": 23.97,
+        "Mn": 9.56,
+        "Al": 7.0,
+        "Fe": 4.79,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "H": 0.12,
+        "P": 0.0892
+      },
+      "formula": "MnO2",
+      "grade": [
+        "Mn"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:raw_argentite": {
+      "elements": {
+        "Ag": 87.06,
+        "S": 12.94
+      },
+      "formula": "Ag2S",
+      "grade": [
+        "Ag"
+      ]
+    },
+    "fundamentals:raw_azurite": {
+      "elements": {
+        "Cu": 55.31,
+        "O": 37.13,
+        "C": 6.97,
+        "H": 0.58
+      },
+      "formula": "Cu3(CO3)2(OH)2",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_bastnasite": {
+      "elements": {
+        "Ce": 31.94,
+        "O": 21.88,
+        "La": 20.9,
+        "F": 8.66,
+        "Nd": 7.89,
+        "C": 5.48,
+        "Pr": 2.57,
+        "Sm": 0.69
+      },
+      "formula": "Ce0.50La0.33Nd0.12Pr0.04Sm0.01CO3F",
+      "grade": [
+        "La",
+        "Ce",
+        "Pr",
+        "Nd",
+        "Sm"
+      ]
+    },
+    "fundamentals:raw_bauxite": {
+      "elements": {
+        "O": 53.37,
+        "Al": 26.71,
+        "Fe": 13.99,
+        "H": 2.6,
+        "Ti": 1.8,
+        "Si": 1.52,
+        "Ga": 0.005
+      },
+      "grade": [
+        "Al"
+      ]
+    },
+    "fundamentals:raw_bertrandite": {
+      "elements": {
+        "O": 60.44,
+        "Si": 23.58,
+        "Be": 15.13,
+        "H": 0.85
+      },
+      "formula": "Be4Si2O7(OH)2",
+      "grade": [
+        "Be"
+      ]
+    },
+    "fundamentals:raw_beryl": {
+      "elements": {
+        "O": 53.58,
+        "Si": 31.35,
+        "Al": 10.04,
+        "Be": 5.03
+      },
+      "formula": "Be3Al2Si6O18",
+      "grade": [
+        "Be"
+      ]
+    },
+    "fundamentals:raw_bismuthinite": {
+      "elements": {
+        "Bi": 81.29,
+        "S": 18.71
+      },
+      "formula": "Bi2S3",
+      "grade": [
+        "Bi"
+      ]
+    },
+    "fundamentals:raw_borax": {
+      "elements": {
+        "O": 71.32,
+        "Na": 12.06,
+        "B": 11.34,
+        "H": 5.29
+      },
+      "formula": "Na2B4O7·10H2O",
+      "grade": [
+        "B"
+      ]
+    },
+    "fundamentals:raw_bornite": {
+      "elements": {
+        "Cu": 63.32,
+        "S": 25.56,
+        "Fe": 11.13
+      },
+      "formula": "Cu5FeS4",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_braggite": {
+      "elements": {
+        "Pt": 62.62,
+        "S": 17.15,
+        "Pd": 17.08,
+        "Ni": 3.14
+      },
+      "formula": "Pt0.6Pd0.3Ni0.1S",
+      "grade": [
+        "Pt",
+        "Pd"
+      ]
+    },
+    "fundamentals:raw_cassiterite": {
+      "elements": {
+        "Sn": 78.53,
+        "O": 21.17,
+        "Fe": 0.3
+      },
+      "formula": "SnO2",
+      "grade": [
+        "Sn"
+      ]
+    },
+    "fundamentals:raw_chalcocite": {
+      "elements": {
+        "Cu": 79.86,
+        "S": 20.14
+      },
+      "formula": "Cu2S",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_chalcopyrite": {
+      "elements": {
+        "S": 34.94,
+        "Cu": 34.63,
+        "Fe": 30.43,
+        "Au": 0.0005
+      },
+      "formula": "CuFeS2",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_chromite": {
+      "elements": {
+        "Cr": 46.46,
+        "O": 28.59,
+        "Fe": 24.95
+      },
+      "formula": "FeCr2O4",
+      "grade": [
+        "Cr"
+      ]
+    },
+    "fundamentals:raw_cinnabar": {
+      "elements": {
+        "Hg": 86.22,
+        "S": 13.78
+      },
+      "formula": "HgS",
+      "grade": [
+        "Hg"
+      ]
+    },
+    "fundamentals:raw_cobaltite": {
+      "elements": {
+        "As": 45.16,
+        "Co": 35.52,
+        "S": 19.32
+      },
+      "formula": "CoAsS",
+      "grade": [
+        "Co"
+      ]
+    },
+    "fundamentals:raw_columbite": {
+      "elements": {
+        "Nb": 43.4,
+        "O": 26.38,
+        "Ta": 14.92,
+        "Fe": 12.28,
+        "Mn": 3.02
+      },
+      "formula": "Fe0.8Mn0.2Nb1.7Ta0.3O6",
+      "grade": [
+        "Ta"
+      ]
+    },
+    "fundamentals:raw_cooperite": {
+      "elements": {
+        "Pt": 85.89,
+        "S": 14.11
+      },
+      "formula": "PtS",
+      "grade": [
+        "Pt"
+      ]
+    },
+    "fundamentals:raw_covellite": {
+      "elements": {
+        "Cu": 66.47,
+        "S": 33.53
+      },
+      "formula": "CuS",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_cuprite": {
+      "elements": {
+        "Cu": 88.82,
+        "O": 11.18
+      },
+      "formula": "Cu2O",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_emery": {
+      "elements": {
+        "O": 39.3,
+        "Al": 31.76,
+        "Fe": 28.94
+      }
+    },
+    "fundamentals:raw_euxenite": {
+      "elements": {
+        "Nb": 28.53,
+        "O": 24.57,
+        "Y": 13.65,
+        "Ta": 9.26,
+        "Ti": 7.35,
+        "U": 6.09,
+        "Th": 5.94,
+        "Ce": 3.59,
+        "Ca": 1.03
+      },
+      "formula": "Y0.6Ca0.1Ce0.1U0.1Th0.1Nb1.2Ti0.6Ta0.2O6",
+      "grade": [
+        "Y",
+        "Ce"
+      ]
+    },
+    "fundamentals:raw_fluorite": {
+      "elements": {
+        "Ca": 51.33,
+        "F": 48.67
+      },
+      "formula": "CaF2",
+      "grade": [
+        "F"
+      ]
+    },
+    "fundamentals:raw_galena": {
+      "elements": {
+        "Pb": 86.51,
+        "S": 13.39,
+        "Ag": 0.1
+      },
+      "formula": "PbS",
+      "grade": [
+        "Pb"
+      ]
+    },
+    "fundamentals:raw_garnet": {
+      "elements": {
+        "O": 38.57,
+        "Fe": 33.66,
+        "Si": 16.93,
+        "Al": 10.84
+      },
+      "formula": "Fe3Al2(SiO4)3"
+    },
+    "fundamentals:raw_goethite": {
+      "elements": {
+        "Fe": 62.85,
+        "O": 36.01,
+        "H": 1.13
+      },
+      "formula": "FeO(OH)",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "fundamentals:raw_graphite": {
+      "elements": {
+        "C": 100.0
+      },
+      "formula": "C",
+      "grade": [
+        "C"
+      ]
+    },
+    "fundamentals:raw_halite": {
+      "elements": {
+        "Cl": 60.66,
+        "Na": 39.34
+      },
+      "formula": "NaCl",
+      "grade": [
+        "Na"
+      ]
+    },
+    "fundamentals:raw_hematite": {
+      "elements": {
+        "Fe": 69.94,
+        "O": 30.06
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "fundamentals:raw_hemimorphite": {
+      "elements": {
+        "Zn": 54.29,
+        "O": 33.21,
+        "Si": 11.66,
+        "H": 0.84
+      },
+      "formula": "Zn4Si2O7(OH)2·H2O",
+      "grade": [
+        "Zn"
+      ]
+    },
+    "fundamentals:raw_ilmenite": {
+      "elements": {
+        "Fe": 36.81,
+        "O": 31.64,
+        "Ti": 31.55
+      },
+      "formula": "FeTiO3",
+      "grade": [
+        "Ti"
+      ]
+    },
+    "fundamentals:raw_ion_adsorption_clay": {
+      "elements": {
+        "O": 55.72,
+        "Si": 21.74,
+        "Al": 20.88,
+        "H": 1.56,
+        "Y": 0.05,
+        "La": 0.02,
+        "Nd": 0.02,
+        "Ce": 0.01,
+        "Dy": 0.005
+      },
+      "grade": [
+        "Y",
+        "La",
+        "Ce",
+        "Nd",
+        "Dy"
+      ]
+    },
+    "fundamentals:raw_loparite": {
+      "elements": {
+        "O": 27.85,
+        "Ti": 22.22,
+        "Ce": 19.51,
+        "Nb": 9.7,
+        "La": 9.67,
+        "Na": 8.0,
+        "Ta": 2.1,
+        "Ca": 0.93
+      },
+      "formula": "Na0.6Ce0.24La0.12Ca0.04Ti0.8Nb0.18Ta0.02O3",
+      "grade": [
+        "La",
+        "Ce"
+      ]
+    },
+    "fundamentals:raw_magnetite": {
+      "elements": {
+        "Fe": 72.14,
+        "O": 27.56,
+        "V": 0.3
+      },
+      "formula": "Fe3O4",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "fundamentals:raw_malachite": {
+      "elements": {
+        "Cu": 57.48,
+        "O": 36.18,
+        "C": 5.43,
+        "H": 0.91
+      },
+      "formula": "Cu2CO3(OH)2",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_molybdenite": {
+      "elements": {
+        "Mo": 59.91,
+        "S": 40.04,
+        "Re": 0.05
+      },
+      "formula": "MoS2",
+      "grade": [
+        "Mo"
+      ]
+    },
+    "fundamentals:raw_monazite": {
+      "elements": {
+        "O": 26.47,
+        "Ce": 26.08,
+        "P": 12.81,
+        "La": 12.64,
+        "Nd": 10.14,
+        "Th": 5.76,
+        "Pr": 2.91,
+        "Sm": 1.87,
+        "Gd": 1.3
+      },
+      "formula": "Ce0.45La0.22Nd0.17Pr0.05Sm0.03Gd0.02Th0.06PO4",
+      "grade": [
+        "La",
+        "Ce",
+        "Pr",
+        "Nd",
+        "Sm",
+        "Gd"
+      ]
+    },
+    "fundamentals:raw_native_bismuth": {
+      "elements": {
+        "Bi": 100.0
+      },
+      "formula": "Bi",
+      "grade": [
+        "Bi"
+      ]
+    },
+    "fundamentals:raw_native_silver": {
+      "elements": {
+        "Ag": 100.0
+      },
+      "formula": "Ag",
+      "grade": [
+        "Ag"
+      ]
+    },
+    "fundamentals:raw_native_sulfur": {
+      "elements": {
+        "S": 100.0
+      },
+      "formula": "S",
+      "grade": [
+        "S"
+      ]
+    },
+    "fundamentals:raw_nickel_laterite": {
+      "elements": {
+        "Fe": 60.91,
+        "O": 35.98,
+        "Ni": 1.98,
+        "H": 1.13
+      },
+      "formula": "Fe0.97Ni0.03O(OH)",
+      "grade": [
+        "Ni"
+      ]
+    },
+    "fundamentals:raw_pentlandite": {
+      "elements": {
+        "Ni": 34.05,
+        "S": 33.06,
+        "Fe": 32.39,
+        "Co": 0.5
+      },
+      "formula": "Fe4.5Ni4.5S8",
+      "grade": [
+        "Ni"
+      ]
+    },
+    "fundamentals:raw_pyrite": {
+      "elements": {
+        "S": 53.45,
+        "Fe": 46.55
+      },
+      "formula": "FeS2",
+      "grade": [
+        "S"
+      ]
+    },
+    "fundamentals:raw_pyrochlore": {
+      "elements": {
+        "Nb": 51.07,
+        "O": 26.38,
+        "Ca": 11.01,
+        "Na": 6.32,
+        "F": 5.22
+      },
+      "formula": "NaCaNb2O6F",
+      "grade": [
+        "Nb"
+      ]
+    },
+    "fundamentals:raw_pyrolusite": {
+      "elements": {
+        "Mn": 63.19,
+        "O": 36.81
+      },
+      "formula": "MnO2",
+      "grade": [
+        "Mn"
+      ]
+    },
+    "fundamentals:raw_ruby": {
+      "elements": {
+        "Al": 52.66,
+        "O": 46.84,
+        "Cr": 0.5
+      }
+    },
+    "fundamentals:raw_rutile": {
+      "elements": {
+        "Ti": 59.93,
+        "O": 40.07
+      },
+      "formula": "TiO2",
+      "grade": [
+        "Ti"
+      ]
+    },
+    "fundamentals:raw_sapphire": {
+      "elements": {
+        "Al": 52.79,
+        "O": 46.96,
+        "Fe": 0.2,
+        "Ti": 0.05
+      }
+    },
+    "fundamentals:raw_scheelite": {
+      "elements": {
+        "W": 63.85,
+        "O": 22.23,
+        "Ca": 13.92
+      },
+      "formula": "CaWO4",
+      "grade": [
+        "W"
+      ]
+    },
+    "fundamentals:raw_siderite": {
+      "elements": {
+        "Fe": 48.2,
+        "O": 41.43,
+        "C": 10.37
+      },
+      "formula": "FeCO3",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "fundamentals:raw_smithsonite": {
+      "elements": {
+        "Zn": 52.14,
+        "O": 38.28,
+        "C": 9.58
+      },
+      "formula": "ZnCO3",
+      "grade": [
+        "Zn"
+      ]
+    },
+    "fundamentals:raw_sperrylite": {
+      "elements": {
+        "Pt": 56.56,
+        "As": 43.44
+      },
+      "formula": "PtAs2",
+      "grade": [
+        "Pt"
+      ]
+    },
+    "fundamentals:raw_sphalerite": {
+      "elements": {
+        "Zn": 62.02,
+        "S": 33.06,
+        "Fe": 4.61,
+        "Cd": 0.3,
+        "Ge": 0.005,
+        "In": 0.005
+      },
+      "formula": "Zn0.92Fe0.08S",
+      "grade": [
+        "Zn"
+      ]
+    },
+    "fundamentals:raw_spodumene": {
+      "elements": {
+        "O": 51.59,
+        "Si": 30.18,
+        "Al": 14.5,
+        "Li": 3.73
+      },
+      "formula": "LiAlSi2O6",
+      "grade": [
+        "Li"
+      ]
+    },
+    "fundamentals:raw_stibnite": {
+      "elements": {
+        "Sb": 71.69,
+        "S": 28.31
+      },
+      "formula": "Sb2S3",
+      "grade": [
+        "Sb"
+      ]
+    },
+    "fundamentals:raw_sylvite": {
+      "elements": {
+        "K": 52.45,
+        "Cl": 47.55
+      },
+      "formula": "KCl",
+      "grade": [
+        "K"
+      ]
+    },
+    "fundamentals:raw_tenorite": {
+      "elements": {
+        "Cu": 79.89,
+        "O": 20.11
+      },
+      "formula": "CuO",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "fundamentals:raw_thortveitite": {
+      "elements": {
+        "O": 40.63,
+        "Sc": 26.09,
+        "Si": 20.38,
+        "Y": 12.9
+      },
+      "formula": "Sc1.6Y0.4Si2O7",
+      "grade": [
+        "Sc",
+        "Y"
+      ]
+    },
+    "fundamentals:raw_topaz": {
+      "elements": {
+        "O": 39.33,
+        "Al": 29.48,
+        "F": 15.57,
+        "Si": 15.34,
+        "H": 0.28
+      },
+      "formula": "Al2SiO4F1.5(OH)0.5"
+    },
+    "fundamentals:raw_tourmaline": {
+      "elements": {
+        "O": 47.08,
+        "Si": 16.0,
+        "Fe": 15.9,
+        "Al": 15.37,
+        "B": 3.08,
+        "Na": 2.18,
+        "H": 0.38
+      },
+      "formula": "NaFe3Al6(BO3)3Si6O18(OH)4"
+    },
+    "fundamentals:raw_trona": {
+      "elements": {
+        "O": 56.63,
+        "Na": 30.51,
+        "C": 10.63,
+        "H": 2.23
+      },
+      "formula": "Na3H(CO3)2·2H2O",
+      "grade": [
+        "Na"
+      ]
+    },
+    "fundamentals:raw_uraninite": {
+      "elements": {
+        "U": 85.51,
+        "O": 11.49,
+        "Pb": 2.0,
+        "Th": 1.0
+      },
+      "formula": "UO2",
+      "grade": [
+        "U"
+      ]
+    },
+    "fundamentals:raw_wolframite": {
+      "elements": {
+        "W": 60.63,
+        "O": 21.1,
+        "Fe": 9.21,
+        "Mn": 9.06
+      },
+      "formula": "Fe0.5Mn0.5WO4",
+      "grade": [
+        "W"
+      ]
+    },
+    "fundamentals:raw_xenotime": {
+      "elements": {
+        "Y": 32.84,
+        "O": 31.52,
+        "P": 15.26,
+        "Dy": 5.6,
+        "Yb": 5.11,
+        "Er": 4.94,
+        "Gd": 3.1,
+        "Ho": 1.62
+      },
+      "formula": "Y0.75Dy0.07Er0.06Yb0.06Gd0.04Ho0.02PO4",
+      "grade": [
+        "Y",
+        "Gd",
+        "Dy",
+        "Ho",
+        "Er",
+        "Yb"
+      ]
+    },
+    "fundamentals:raw_zircon": {
+      "elements": {
+        "Zr": 49.27,
+        "O": 34.56,
+        "Si": 15.17,
+        "Hf": 1.0
+      },
+      "formula": "ZrSiO4",
+      "grade": [
+        "Zr"
+      ]
+    },
+    "fundamentals:red_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:rhenium_flue_dust": {
+      "elements": {
+        "Re": 76.88,
+        "O": 23.12
+      },
+      "formula": "Re2O7"
+    },
+    "fundamentals:rhenium_ingot": {
+      "elements": {
+        "Re": 100.0
+      }
+    },
+    "fundamentals:rhenium_nugget": {
+      "elements": {
+        "Re": 100.0
+      }
+    },
+    "fundamentals:rhodium_ingot": {
+      "elements": {
+        "Rh": 100.0
+      }
+    },
+    "fundamentals:rhodium_nugget": {
+      "elements": {
+        "Rh": 100.0
+      }
+    },
+    "fundamentals:rhodium_sponge": {
+      "elements": {
+        "Rh": 100.0
+      }
+    },
+    "fundamentals:roasted_cobaltite": {
+      "elements": {
+        "Co": 73.42,
+        "O": 26.58
+      },
+      "formula": "Co3O4"
+    },
+    "fundamentals:roasted_galena": {
+      "elements": {
+        "Pb": 92.83,
+        "O": 7.17
+      },
+      "formula": "PbO"
+    },
+    "fundamentals:ruby_ore": {
+      "elements": {
+        "O": 46.16,
+        "Si": 25.94,
+        "Al": 11.78,
+        "Fe": 5.18,
+        "Ca": 3.82,
+        "Na": 2.17,
+        "Mg": 2.14,
+        "K": 1.92,
+        "Ti": 0.52,
+        "H": 0.13,
+        "P": 0.0966,
+        "Mn": 0.0874,
+        "Cr": 0.04
+      },
+      "mineral": 0.08
+    },
+    "fundamentals:ruthenium_ingot": {
+      "elements": {
+        "Ru": 100.0
+      }
+    },
+    "fundamentals:ruthenium_nugget": {
+      "elements": {
+        "Ru": 100.0
+      }
+    },
+    "fundamentals:ruthenium_sponge": {
+      "elements": {
+        "Ru": 100.0
+      }
+    },
+    "fundamentals:rutile_ore": {
+      "elements": {
+        "O": 45.13,
+        "Si": 23.69,
+        "Ti": 10.06,
+        "Al": 6.91,
+        "Fe": 4.73,
+        "Ca": 3.49,
+        "Na": 1.98,
+        "Mg": 1.96,
+        "K": 1.76,
+        "H": 0.12,
+        "P": 0.0882,
+        "Mn": 0.0798
+      },
+      "formula": "TiO2",
+      "grade": [
+        "Ti"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:salt": {
+      "elements": {
+        "Cl": 60.66,
+        "Na": 39.34
+      },
+      "formula": "NaCl"
+    },
+    "fundamentals:salt_cake": {
+      "elements": {
+        "O": 45.06,
+        "Na": 32.37,
+        "S": 22.57
+      },
+      "formula": "Na2SO4"
+    },
+    "fundamentals:samarium_block": {
+      "elements": {
+        "Sm": 100.0
+      }
+    },
+    "fundamentals:samarium_cobalt_block": {
+      "elements": {
+        "Co": 66.21,
+        "Sm": 33.79
+      },
+      "formula": "SmCo5"
+    },
+    "fundamentals:samarium_cobalt_ingot": {
+      "elements": {
+        "Co": 66.21,
+        "Sm": 33.79
+      },
+      "formula": "SmCo5"
+    },
+    "fundamentals:samarium_cobalt_nugget": {
+      "elements": {
+        "Co": 66.21,
+        "Sm": 33.79
+      },
+      "formula": "SmCo5"
+    },
+    "fundamentals:samarium_cobalt_plate": {
+      "elements": {
+        "Co": 66.21,
+        "Sm": 33.79
+      },
+      "formula": "SmCo5"
+    },
+    "fundamentals:samarium_ingot": {
+      "elements": {
+        "Sm": 100.0
+      }
+    },
+    "fundamentals:samarium_nugget": {
+      "elements": {
+        "Sm": 100.0
+      }
+    },
+    "fundamentals:samarium_oxalate": {
+      "elements": {
+        "O": 47.25,
+        "Sm": 40.37,
+        "C": 9.67,
+        "H": 2.71
+      },
+      "formula": "Sm2(C2O4)3·10H2O"
+    },
+    "fundamentals:samarium_oxide": {
+      "elements": {
+        "Sm": 86.24,
+        "O": 13.76
+      },
+      "formula": "Sm2O3"
+    },
+    "fundamentals:sapphire_ore": {
+      "elements": {
+        "O": 46.19,
+        "Si": 25.38,
+        "Al": 12.69,
+        "Fe": 5.09,
+        "Ca": 3.74,
+        "Na": 2.12,
+        "Mg": 2.1,
+        "K": 1.88,
+        "Ti": 0.51,
+        "H": 0.13,
+        "P": 0.0945,
+        "Mn": 0.0855
+      },
+      "mineral": 0.1
+    },
+    "fundamentals:scandium_fluoride": {
+      "elements": {
+        "F": 55.9,
+        "Sc": 44.1
+      },
+      "formula": "ScF3"
+    },
+    "fundamentals:scandium_ingot": {
+      "elements": {
+        "Sc": 100.0
+      }
+    },
+    "fundamentals:scandium_nugget": {
+      "elements": {
+        "Sc": 100.0
+      }
+    },
+    "fundamentals:scandium_oxalate": {
+      "elements": {
+        "O": 62.33,
+        "Sc": 19.46,
+        "C": 15.6,
+        "H": 2.62
+      },
+      "formula": "Sc2(C2O4)3·6H2O"
+    },
+    "fundamentals:scandium_oxide": {
+      "elements": {
+        "Sc": 65.2,
+        "O": 34.8
+      },
+      "formula": "Sc2O3"
+    },
+    "fundamentals:scheelite_concentrate": {
+      "elements": {
+        "W": 63.85,
+        "O": 22.23,
+        "Ca": 13.92
+      },
+      "formula": "CaWO4"
+    },
+    "fundamentals:scheelite_ore": {
+      "elements": {
+        "O": 42.04,
+        "Si": 23.41,
+        "W": 10.85,
+        "Al": 6.83,
+        "Ca": 5.81,
+        "Fe": 4.67,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "CaWO4",
+      "grade": [
+        "W"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:siderite_ore": {
+      "elements": {
+        "O": 45.31,
+        "Si": 23.41,
+        "Fe": 12.87,
+        "Al": 6.83,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "C": 1.76,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "FeCO3",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:silicon_boule": {
+      "elements": {
+        "Si": 100.0
+      }
+    },
+    "fundamentals:silicon_wafer": {
+      "elements": {
+        "Si": 100.0
+      }
+    },
+    "fundamentals:silver_block": {
+      "elements": {
+        "Ag": 100.0
+      }
+    },
+    "fundamentals:silver_ingot": {
+      "elements": {
+        "Ag": 100.0
+      }
+    },
+    "fundamentals:silver_nugget": {
+      "elements": {
+        "Ag": 100.0
+      }
+    },
+    "fundamentals:silver_plate": {
+      "elements": {
+        "Ag": 100.0
+      }
+    },
+    "fundamentals:smithsonite_ore": {
+      "elements": {
+        "O": 45.01,
+        "Si": 24.25,
+        "Zn": 7.3,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Ca": 3.57,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "C": 1.34,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0903,
+        "Mn": 0.0817
+      },
+      "formula": "ZnCO3",
+      "grade": [
+        "Zn"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:soda_ash": {
+      "elements": {
+        "O": 45.29,
+        "Na": 43.38,
+        "C": 11.33
+      },
+      "formula": "Na2CO3"
+    },
+    "fundamentals:sodium_chromate": {
+      "elements": {
+        "O": 39.51,
+        "Cr": 32.1,
+        "Na": 28.39
+      },
+      "formula": "Na2CrO4"
+    },
+    "fundamentals:sodium_dichromate": {
+      "elements": {
+        "O": 42.75,
+        "Cr": 39.7,
+        "Na": 17.55
+      },
+      "formula": "Na2Cr2O7"
+    },
+    "fundamentals:sodium_ingot": {
+      "elements": {
+        "Na": 100.0
+      }
+    },
+    "fundamentals:solder": {
+      "elements": {
+        "Sn": 60,
+        "Pb": 40
+      }
+    },
+    "fundamentals:sperrylite_ore": {
+      "elements": {
+        "O": 42.41,
+        "Si": 25.94,
+        "Al": 7.57,
+        "Fe": 5.18,
+        "Pt": 4.52,
+        "Ca": 3.82,
+        "As": 3.48,
+        "Na": 2.17,
+        "Mg": 2.14,
+        "K": 1.92,
+        "Ti": 0.52,
+        "H": 0.13,
+        "P": 0.0966,
+        "Mn": 0.0874
+      },
+      "formula": "PtAs2",
+      "grade": [
+        "Pt"
+      ],
+      "mineral": 0.08
+    },
+    "fundamentals:sphalerite_ore": {
+      "elements": {
+        "O": 38.72,
+        "Si": 23.69,
+        "Zn": 9.92,
+        "Al": 6.91,
+        "Fe": 5.47,
+        "S": 5.29,
+        "Ca": 3.49,
+        "Na": 1.98,
+        "Mg": 1.96,
+        "K": 1.76,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0882,
+        "Mn": 0.0798,
+        "Cd": 0.048,
+        "Ge": 0.0008,
+        "In": 0.0008
+      },
+      "formula": "Zn0.92Fe0.08S",
+      "grade": [
+        "Zn"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:spodumene_ore": {
+      "elements": {
+        "O": 47.03,
+        "Si": 28.54,
+        "Al": 9.3,
+        "Fe": 4.67,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Li": 0.63,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "LiAlSi2O6",
+      "grade": [
+        "Li"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:sponge_lead_plate": {
+      "elements": {
+        "Pb": 100.0
+      }
+    },
+    "fundamentals:stainless_steel_ingot": {
+      "elements": {
+        "Fe": 72,
+        "Cr": 18,
+        "Ni": 8,
+        "Mn": 1.5,
+        "Si": 0.5
+      }
+    },
+    "fundamentals:stainless_steel_plate": {
+      "elements": {
+        "Fe": 72,
+        "Cr": 18,
+        "Ni": 8,
+        "Mn": 1.5,
+        "Si": 0.5
+      }
+    },
+    "fundamentals:stibnite_ore": {
+      "elements": {
+        "O": 36.88,
+        "Si": 22.56,
+        "Sb": 14.34,
+        "Al": 6.58,
+        "S": 5.66,
+        "Fe": 4.5,
+        "Ca": 3.32,
+        "Na": 1.89,
+        "Mg": 1.86,
+        "K": 1.67,
+        "Ti": 0.45,
+        "H": 0.11,
+        "P": 0.084,
+        "Mn": 0.076
+      },
+      "formula": "Sb2S3",
+      "grade": [
+        "Sb"
+      ],
+      "mineral": 0.2
+    },
+    "fundamentals:superalloy_ingot": {
+      "elements": {
+        "Ni": 61.7,
+        "Co": 9,
+        "Cr": 6.5,
+        "Ta": 6.5,
+        "W": 6,
+        "Al": 5.6,
+        "Re": 3,
+        "Ti": 1,
+        "Mo": 0.6,
+        "Hf": 0.1
+      }
+    },
+    "fundamentals:superalloy_plate": {
+      "elements": {
+        "Ni": 61.7,
+        "Co": 9,
+        "Cr": 6.5,
+        "Ta": 6.5,
+        "W": 6,
+        "Al": 5.6,
+        "Re": 3,
+        "Ti": 1,
+        "Mo": 0.6,
+        "Hf": 0.1
+      }
+    },
+    "fundamentals:sylvite_ore": {
+      "elements": {
+        "O": 38.26,
+        "Si": 23.41,
+        "K": 10.65,
+        "Cl": 8.08,
+        "Al": 6.83,
+        "Fe": 4.67,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "KCl",
+      "grade": [
+        "K"
+      ],
+      "mineral": 0.17
+    },
+    "fundamentals:tantalum_ingot": {
+      "elements": {
+        "Ta": 100.0
+      }
+    },
+    "fundamentals:tantalum_nugget": {
+      "elements": {
+        "Ta": 100.0
+      }
+    },
+    "fundamentals:tenorite_ore": {
+      "elements": {
+        "O": 43.5,
+        "Si": 25.38,
+        "Cu": 7.99,
+        "Al": 7.41,
+        "Fe": 5.07,
+        "Ca": 3.74,
+        "Na": 2.12,
+        "Mg": 2.1,
+        "K": 1.88,
+        "Ti": 0.51,
+        "H": 0.13,
+        "P": 0.0945,
+        "Mn": 0.0855
+      },
+      "formula": "CuO",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.1
+    },
+    "fundamentals:terbium_block": {
+      "elements": {
+        "Tb": 100.0
+      }
+    },
+    "fundamentals:terbium_fluoride": {
+      "elements": {
+        "Tb": 73.6,
+        "F": 26.4
+      },
+      "formula": "TbF3"
+    },
+    "fundamentals:terbium_ingot": {
+      "elements": {
+        "Tb": 100.0
+      }
+    },
+    "fundamentals:terbium_nugget": {
+      "elements": {
+        "Tb": 100.0
+      }
+    },
+    "fundamentals:terbium_oxalate": {
+      "elements": {
+        "O": 46.19,
+        "Tb": 41.71,
+        "C": 9.46,
+        "H": 2.65
+      },
+      "formula": "Tb2(C2O4)3·10H2O"
+    },
+    "fundamentals:terbium_oxide": {
+      "elements": {
+        "Tb": 85.02,
+        "O": 14.98
+      },
+      "formula": "Tb4O7"
+    },
+    "fundamentals:thorium_dioxide": {
+      "elements": {
+        "Th": 87.88,
+        "O": 12.12
+      },
+      "formula": "ThO2"
+    },
+    "fundamentals:thorium_nitrate": {
+      "elements": {
+        "Th": 48.34,
+        "O": 39.99,
+        "N": 11.67
+      },
+      "formula": "Th(NO3)4"
+    },
+    "fundamentals:thortveitite_dust": {
+      "elements": {
+        "O": 40.63,
+        "Sc": 26.09,
+        "Si": 20.38,
+        "Y": 12.9
+      },
+      "formula": "Sc1.6Y0.4Si2O7"
+    },
+    "fundamentals:thortveitite_ore": {
+      "elements": {
+        "O": 45.5,
+        "Si": 27.34,
+        "Al": 7.32,
+        "Fe": 5.01,
+        "Ca": 3.69,
+        "Sc": 2.87,
+        "Na": 2.1,
+        "Mg": 2.07,
+        "K": 1.86,
+        "Y": 1.42,
+        "Ti": 0.5,
+        "H": 0.12,
+        "P": 0.0934,
+        "Mn": 0.0846
+      },
+      "formula": "Sc1.6Y0.4Si2O7",
+      "grade": [
+        "Sc",
+        "Y"
+      ],
+      "mineral": 0.11
+    },
+    "fundamentals:thulium_oxalate": {
+      "elements": {
+        "O": 45.01,
+        "Tm": 43.2,
+        "C": 9.21,
+        "H": 2.58
+      },
+      "formula": "Tm2(C2O4)3·10H2O"
+    },
+    "fundamentals:thulium_oxide": {
+      "elements": {
+        "Tm": 87.56,
+        "O": 12.44
+      },
+      "formula": "Tm2O3"
+    },
+    "fundamentals:tin_block": {
+      "elements": {
+        "Sn": 100.0
+      }
+    },
+    "fundamentals:tin_concentrate": {
+      "elements": {
+        "Sn": 78.77,
+        "O": 21.23
+      },
+      "formula": "SnO2"
+    },
+    "fundamentals:tin_ingot": {
+      "elements": {
+        "Sn": 100.0
+      }
+    },
+    "fundamentals:tin_nugget": {
+      "elements": {
+        "Sn": 100.0
+      }
+    },
+    "fundamentals:titanium_fluid_tank": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_fluid_valve": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_ingot": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_mechanical_pump": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_oxide": {
+      "elements": {
+        "Ti": 59.93,
+        "O": 40.07
+      },
+      "formula": "TiO2"
+    },
+    "fundamentals:titanium_pipe": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_plate": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:titanium_sponge": {
+      "elements": {
+        "Ti": 100.0
+      }
+    },
+    "fundamentals:topaz_ore": {
+      "elements": {
+        "O": 45.42,
+        "Si": 26.91,
+        "Al": 10.36,
+        "Fe": 5.07,
+        "Ca": 3.74,
+        "Na": 2.12,
+        "Mg": 2.1,
+        "K": 1.88,
+        "F": 1.56,
+        "Ti": 0.51,
+        "H": 0.15,
+        "P": 0.0945,
+        "Mn": 0.0855
+      },
+      "formula": "Al2SiO4F1.5(OH)0.5",
+      "mineral": 0.1
+    },
+    "fundamentals:tourmaline_ore": {
+      "elements": {
+        "O": 46.25,
+        "Si": 26.37,
+        "Al": 9.3,
+        "Fe": 7.17,
+        "Ca": 3.53,
+        "Na": 2.33,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "B": 0.46,
+        "H": 0.18,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "NaFe3Al6(BO3)3Si6O18(OH)4",
+      "mineral": 0.15
+    },
+    "fundamentals:trona_ore": {
+      "elements": {
+        "O": 47.36,
+        "Si": 24.82,
+        "Al": 7.24,
+        "Na": 5.74,
+        "Fe": 4.95,
+        "Ca": 3.65,
+        "Mg": 2.05,
+        "K": 1.84,
+        "C": 1.28,
+        "Ti": 0.5,
+        "H": 0.39,
+        "P": 0.0924,
+        "Mn": 0.0836
+      },
+      "formula": "Na3H(CO3)2·2H2O",
+      "grade": [
+        "Na"
+      ],
+      "mineral": 0.12
+    },
+    "fundamentals:tungsten_carbide": {
+      "elements": {
+        "W": 93.87,
+        "C": 6.13
+      },
+      "formula": "WC"
+    },
+    "fundamentals:tungsten_filament": {
+      "elements": {
+        "W": 100.0
+      }
+    },
+    "fundamentals:tungsten_ingot": {
+      "elements": {
+        "W": 100.0
+      }
+    },
+    "fundamentals:tungsten_oxide": {
+      "elements": {
+        "W": 79.3,
+        "O": 20.7
+      },
+      "formula": "WO3"
+    },
+    "fundamentals:tungstic_acid": {
+      "elements": {
+        "W": 73.58,
+        "O": 25.61,
+        "H": 0.81
+      },
+      "formula": "H2WO4"
+    },
+    "fundamentals:uraninite_dust": {
+      "elements": {
+        "U": 85.51,
+        "O": 11.49,
+        "Pb": 2.0,
+        "Th": 1.0
+      },
+      "formula": "UO2"
+    },
+    "fundamentals:uraninite_ore": {
+      "elements": {
+        "O": 40.91,
+        "Si": 23.97,
+        "U": 12.83,
+        "Al": 7.0,
+        "Fe": 4.79,
+        "Ca": 3.53,
+        "Na": 2.01,
+        "Mg": 1.98,
+        "K": 1.78,
+        "Ti": 0.48,
+        "Pb": 0.3,
+        "Th": 0.15,
+        "H": 0.12,
+        "P": 0.0892,
+        "Mn": 0.0808
+      },
+      "formula": "UO2",
+      "grade": [
+        "U"
+      ],
+      "mineral": 0.15
+    },
+    "fundamentals:uranium_dioxide": {
+      "elements": {
+        "U": 88.15,
+        "O": 11.85
+      },
+      "formula": "UO2"
+    },
+    "fundamentals:uranium_fuel_pellet": {
+      "elements": {
+        "U": 88.15,
+        "O": 11.85
+      },
+      "formula": "UO2"
+    },
+    "fundamentals:uranium_tetrafluoride": {
+      "elements": {
+        "U": 75.8,
+        "F": 24.2
+      },
+      "formula": "UF4"
+    },
+    "fundamentals:urea": {
+      "elements": {
+        "N": 46.65,
+        "O": 26.64,
+        "C": 20.0,
+        "H": 6.71
+      },
+      "formula": "CO(NH2)2"
+    },
+    "fundamentals:vanadium_pentoxide": {
+      "elements": {
+        "V": 56.02,
+        "O": 43.98
+      },
+      "formula": "V2O5"
+    },
+    "fundamentals:white_phosphorus": {
+      "elements": {
+        "P": 100.0
+      }
+    },
+    "fundamentals:white_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:wolframite_concentrate": {
+      "elements": {
+        "W": 60.63,
+        "O": 21.1,
+        "Fe": 9.21,
+        "Mn": 9.06
+      },
+      "formula": "Fe0.5Mn0.5WO4"
+    },
+    "fundamentals:wolframite_ore": {
+      "elements": {
+        "O": 42.85,
+        "Si": 24.53,
+        "W": 7.88,
+        "Al": 7.16,
+        "Fe": 6.1,
+        "Ca": 3.61,
+        "Na": 2.05,
+        "Mg": 2.03,
+        "K": 1.82,
+        "Mn": 1.26,
+        "Ti": 0.49,
+        "H": 0.12,
+        "P": 0.0914
+      },
+      "formula": "Fe0.5Mn0.5WO4",
+      "grade": [
+        "W"
+      ],
+      "mineral": 0.13
+    },
+    "fundamentals:xenotime_dust": {
+      "elements": {
+        "Y": 32.84,
+        "O": 31.52,
+        "P": 15.26,
+        "Dy": 5.6,
+        "Yb": 5.11,
+        "Er": 4.94,
+        "Gd": 3.1,
+        "Ho": 1.62
+      },
+      "formula": "Y0.75Dy0.07Er0.06Yb0.06Gd0.04Ho0.02PO4"
+    },
+    "fundamentals:xenotime_ore": {
+      "elements": {
+        "O": 44.06,
+        "Si": 24.25,
+        "Al": 7.08,
+        "Fe": 4.84,
+        "Y": 4.6,
+        "Ca": 3.57,
+        "P": 2.23,
+        "Na": 2.03,
+        "Mg": 2.0,
+        "K": 1.8,
+        "Dy": 0.78,
+        "Yb": 0.72,
+        "Er": 0.69,
+        "Ti": 0.49,
+        "Gd": 0.43,
+        "Ho": 0.23,
+        "H": 0.12,
+        "Mn": 0.0817
+      },
+      "formula": "Y0.75Dy0.07Er0.06Yb0.06Gd0.04Ho0.02PO4",
+      "grade": [
+        "Y",
+        "Gd",
+        "Dy",
+        "Ho",
+        "Er",
+        "Yb"
+      ],
+      "mineral": 0.14
+    },
+    "fundamentals:yellow_plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "fundamentals:yellowcake": {
+      "elements": {
+        "U": 76.28,
+        "O": 17.94,
+        "N": 4.49,
+        "H": 1.29
+      },
+      "formula": "(NH4)2U2O7"
+    },
+    "fundamentals:ytterbium_oxalate": {
+      "elements": {
+        "O": 44.54,
+        "Yb": 43.79,
+        "C": 9.12,
+        "H": 2.55
+      },
+      "formula": "Yb2(C2O4)3·10H2O"
+    },
+    "fundamentals:ytterbium_oxide": {
+      "elements": {
+        "Yb": 87.82,
+        "O": 12.18
+      },
+      "formula": "Yb2O3"
+    },
+    "fundamentals:yttrium_fluoride": {
+      "elements": {
+        "Y": 60.94,
+        "F": 39.06
+      },
+      "formula": "YF3"
+    },
+    "fundamentals:yttrium_ingot": {
+      "elements": {
+        "Y": 100.0
+      }
+    },
+    "fundamentals:yttrium_nugget": {
+      "elements": {
+        "Y": 100.0
+      }
+    },
+    "fundamentals:yttrium_oxalate": {
+      "elements": {
+        "O": 56.59,
+        "Y": 28.59,
+        "C": 11.59,
+        "H": 3.24
+      },
+      "formula": "Y2(C2O4)3·10H2O"
+    },
+    "fundamentals:yttrium_oxide": {
+      "elements": {
+        "Y": 78.74,
+        "O": 21.26
+      },
+      "formula": "Y2O3"
+    },
+    "fundamentals:zinc_oxide": {
+      "elements": {
+        "Zn": 80.34,
+        "O": 19.66
+      },
+      "formula": "ZnO"
+    },
+    "fundamentals:zircaloy_ingot": {
+      "elements": {
+        "Zr": 98.2,
+        "Sn": 1.5,
+        "Fe": 0.2,
+        "Cr": 0.1
+      }
+    },
+    "fundamentals:zircaloy_plate": {
+      "elements": {
+        "Zr": 98.2,
+        "Sn": 1.5,
+        "Fe": 0.2,
+        "Cr": 0.1
+      }
+    },
+    "fundamentals:zircon_concentrate": {
+      "elements": {
+        "Zr": 49.27,
+        "O": 34.56,
+        "Si": 15.17,
+        "Hf": 1.0
+      },
+      "formula": "ZrSiO4"
+    },
+    "fundamentals:zircon_ore": {
+      "elements": {
+        "O": 44.25,
+        "Si": 26.11,
+        "Zr": 7.88,
+        "Al": 6.91,
+        "Fe": 4.73,
+        "Ca": 3.49,
+        "Na": 1.98,
+        "Mg": 1.96,
+        "K": 1.76,
+        "Ti": 0.47,
+        "Hf": 0.16,
+        "H": 0.12,
+        "P": 0.0882,
+        "Mn": 0.0798
+      },
+      "formula": "ZrSiO4",
+      "grade": [
+        "Zr"
+      ],
+      "mineral": 0.16
+    },
+    "fundamentals:zirconium_ingot": {
+      "elements": {
+        "Zr": 100.0
+      }
+    },
+    "fundamentals:zirconium_nugget": {
+      "elements": {
+        "Zr": 100.0
+      }
+    },
+    "fundamentals:zirconium_oxide": {
+      "elements": {
+        "Zr": 74.03,
+        "O": 25.97
+      },
+      "formula": "ZrO2"
+    },
+    "fundamentals:zirconium_plate": {
+      "elements": {
+        "Zr": 100.0
+      }
+    },
+    "fundamentals:zirconium_sponge": {
+      "elements": {
+        "Zr": 100.0
+      }
+    },
+    "fundamentals:zirconium_tetrachloride": {
+      "elements": {
+        "Cl": 60.85,
+        "Zr": 39.15
+      },
+      "formula": "ZrCl4"
+    },
+    "minecraft:amethyst_shard": {
+      "elements": {
+        "O": 53.25,
+        "Si": 46.74,
+        "Fe": 0.01
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:bone": {
+      "elements": {
+        "O": 41.41,
+        "Ca": 39.89,
+        "P": 18.5,
+        "H": 0.2
+      },
+      "formula": "Ca5(PO4)3OH"
+    },
+    "minecraft:bone_block": {
+      "elements": {
+        "O": 41.41,
+        "Ca": 39.89,
+        "P": 18.5,
+        "H": 0.2
+      },
+      "formula": "Ca5(PO4)3OH"
+    },
+    "minecraft:bone_meal": {
+      "elements": {
+        "O": 41.41,
+        "Ca": 39.89,
+        "P": 18.5,
+        "H": 0.2
+      },
+      "formula": "Ca5(PO4)3OH"
+    },
+    "minecraft:calcite": {
+      "elements": {
+        "O": 47.96,
+        "Ca": 40.04,
+        "C": 12.0
+      },
+      "formula": "CaCO3"
+    },
+    "minecraft:charcoal": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "minecraft:clay": {
+      "elements": {
+        "O": 55.78,
+        "Si": 21.76,
+        "Al": 20.9,
+        "H": 1.56
+      },
+      "formula": "Al2Si2O5(OH)4"
+    },
+    "minecraft:clay_ball": {
+      "elements": {
+        "O": 55.78,
+        "Si": 21.76,
+        "Al": 20.9,
+        "H": 1.56
+      },
+      "formula": "Al2Si2O5(OH)4"
+    },
+    "minecraft:coal": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "minecraft:coal_block": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "minecraft:copper_block": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "minecraft:copper_ingot": {
+      "elements": {
+        "Cu": 100.0
+      }
+    },
+    "minecraft:copper_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Cu": 7.0,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883,
+        "Ag": 0.0035
+      },
+      "formula": "Cu",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.07
+    },
+    "minecraft:deepslate_copper_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Cu": 7.0,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883,
+        "Ag": 0.0035
+      },
+      "formula": "Cu",
+      "grade": [
+        "Cu"
+      ],
+      "mineral": 0.07
+    },
+    "minecraft:deepslate_emerald_ore": {
+      "elements": {
+        "O": 53.58,
+        "Si": 31.35,
+        "Al": 10.04,
+        "Be": 5.03
+      },
+      "formula": "Be3Al2Si6O18"
+    },
+    "minecraft:deepslate_gold_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Au": 6.16,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ag": 0.84,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883
+      },
+      "grade": [
+        "Au"
+      ],
+      "mineral": 0.07
+    },
+    "minecraft:deepslate_iron_ore": {
+      "elements": {
+        "O": 43.37,
+        "Si": 23.41,
+        "Fe": 16.56,
+        "Al": 6.83,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 0.17
+    },
+    "minecraft:diamond": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "minecraft:diamond_block": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "minecraft:dripstone_block": {
+      "elements": {
+        "O": 47.96,
+        "Ca": 40.04,
+        "C": 12.0
+      },
+      "formula": "CaCO3"
+    },
+    "minecraft:emerald": {
+      "elements": {
+        "O": 53.47,
+        "Si": 31.29,
+        "Al": 10.02,
+        "Be": 5.02,
+        "Cr": 0.2
+      },
+      "formula": "Be3Al2Si6O18"
+    },
+    "minecraft:emerald_block": {
+      "elements": {
+        "O": 53.58,
+        "Si": 31.35,
+        "Al": 10.04,
+        "Be": 5.03
+      },
+      "formula": "Be3Al2Si6O18"
+    },
+    "minecraft:emerald_ore": {
+      "elements": {
+        "O": 53.58,
+        "Si": 31.35,
+        "Al": 10.04,
+        "Be": 5.03
+      },
+      "formula": "Be3Al2Si6O18"
+    },
+    "minecraft:flint": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:gold_block": {
+      "elements": {
+        "Au": 100.0
+      }
+    },
+    "minecraft:gold_ingot": {
+      "elements": {
+        "Au": 100.0
+      }
+    },
+    "minecraft:gold_nugget": {
+      "elements": {
+        "Au": 100.0
+      }
+    },
+    "minecraft:gold_ore": {
+      "elements": {
+        "O": 42.87,
+        "Si": 26.23,
+        "Al": 7.65,
+        "Au": 6.16,
+        "Fe": 5.24,
+        "Ca": 3.86,
+        "Na": 2.19,
+        "Mg": 2.17,
+        "K": 1.94,
+        "Ag": 0.84,
+        "Ti": 0.53,
+        "H": 0.13,
+        "P": 0.0976,
+        "Mn": 0.0883
+      },
+      "grade": [
+        "Au"
+      ],
+      "mineral": 0.07
+    },
+    "minecraft:ice": {
+      "elements": {
+        "O": 88.81,
+        "H": 11.19
+      },
+      "formula": "H2O"
+    },
+    "minecraft:iron_block": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "minecraft:iron_ingot": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "minecraft:iron_nugget": {
+      "elements": {
+        "Fe": 100.0
+      }
+    },
+    "minecraft:iron_ore": {
+      "elements": {
+        "O": 43.37,
+        "Si": 23.41,
+        "Fe": 16.56,
+        "Al": 6.83,
+        "Ca": 3.44,
+        "Na": 1.96,
+        "Mg": 1.93,
+        "K": 1.73,
+        "Ti": 0.47,
+        "H": 0.12,
+        "P": 0.0871,
+        "Mn": 0.0789
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ],
+      "mineral": 0.17
+    },
+    "minecraft:nether_quartz_ore": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:pointed_dripstone": {
+      "elements": {
+        "O": 47.96,
+        "Ca": 40.04,
+        "C": 12.0
+      },
+      "formula": "CaCO3"
+    },
+    "minecraft:quartz": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:quartz_block": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:raw_copper": {
+      "elements": {
+        "Cu": 99.95,
+        "Ag": 0.05
+      },
+      "formula": "Cu",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "minecraft:raw_copper_block": {
+      "elements": {
+        "Cu": 99.95,
+        "Ag": 0.05
+      },
+      "formula": "Cu",
+      "grade": [
+        "Cu"
+      ]
+    },
+    "minecraft:raw_gold": {
+      "elements": {
+        "Au": 88.0,
+        "Ag": 12.0
+      },
+      "grade": [
+        "Au"
+      ]
+    },
+    "minecraft:raw_gold_block": {
+      "elements": {
+        "Au": 88.0,
+        "Ag": 12.0
+      },
+      "grade": [
+        "Au"
+      ]
+    },
+    "minecraft:raw_iron": {
+      "elements": {
+        "Fe": 69.94,
+        "O": 30.06
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "minecraft:raw_iron_block": {
+      "elements": {
+        "Fe": 69.94,
+        "O": 30.06
+      },
+      "formula": "Fe2O3",
+      "grade": [
+        "Fe"
+      ]
+    },
+    "minecraft:sand": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "minecraft:snowball": {
+      "elements": {
+        "O": 88.81,
+        "H": 11.19
+      },
+      "formula": "H2O"
+    },
+    "tfmg:aluminum_block": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "tfmg:aluminum_ingot": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "tfmg:aluminum_nugget": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "tfmg:aluminum_sheet": {
+      "elements": {
+        "Al": 100.0
+      }
+    },
+    "tfmg:bauxite": {
+      "elements": {
+        "O": 61.53,
+        "Al": 34.59,
+        "H": 3.88,
+        "Ga": 0.005
+      },
+      "formula": "Al(OH)3"
+    },
+    "tfmg:bauxite_powder": {
+      "elements": {
+        "O": 61.53,
+        "Al": 34.59,
+        "H": 3.88
+      },
+      "formula": "Al(OH)3"
+    },
+    "tfmg:cast_iron_block": {
+      "elements": {
+        "Fe": 94.0,
+        "C": 3.5,
+        "Si": 2.5
+      }
+    },
+    "tfmg:cast_iron_ingot": {
+      "elements": {
+        "Fe": 94.0,
+        "C": 3.5,
+        "Si": 2.5
+      }
+    },
+    "tfmg:cast_iron_nugget": {
+      "elements": {
+        "Fe": 94.0,
+        "C": 3.5,
+        "Si": 2.5
+      }
+    },
+    "tfmg:cast_iron_sheet": {
+      "elements": {
+        "Fe": 94.0,
+        "C": 3.5,
+        "Si": 2.5
+      }
+    },
+    "tfmg:coal_coke": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "tfmg:coal_coke_block": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "tfmg:coal_coke_dust": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "tfmg:constantan_block": {
+      "elements": {
+        "Cu": 55.0,
+        "Ni": 45.0
+      }
+    },
+    "tfmg:constantan_ingot": {
+      "elements": {
+        "Cu": 55.0,
+        "Ni": 45.0
+      }
+    },
+    "tfmg:constantan_nugget": {
+      "elements": {
+        "Cu": 55.0,
+        "Ni": 45.0
+      }
+    },
+    "tfmg:copper_sulfate": {
+      "elements": {
+        "O": 40.1,
+        "Cu": 39.82,
+        "S": 20.09
+      },
+      "formula": "CuSO4"
+    },
+    "tfmg:crushed_raw_lithium": {
+      "elements": {
+        "O": 51.59,
+        "Si": 30.18,
+        "Al": 14.5,
+        "Li": 3.73
+      },
+      "formula": "LiAlSi2O6",
+      "grade": [
+        "Li"
+      ]
+    },
+    "tfmg:galena": {
+      "elements": {
+        "Pb": 86.51,
+        "S": 13.39,
+        "Ag": 0.1
+      },
+      "formula": "PbS"
+    },
+    "tfmg:graphite_electrode": {
+      "elements": {
+        "C": 100.0
+      }
+    },
+    "tfmg:lead_block": {
+      "elements": {
+        "Pb": 100.0
+      }
+    },
+    "tfmg:lead_ingot": {
+      "elements": {
+        "Pb": 100.0
+      }
+    },
+    "tfmg:lead_nugget": {
+      "elements": {
+        "Pb": 100.0
+      }
+    },
+    "tfmg:lead_sheet": {
+      "elements": {
+        "Pb": 100.0
+      }
+    },
+    "tfmg:lithium_block": {
+      "elements": {
+        "Li": 100.0
+      }
+    },
+    "tfmg:lithium_ingot": {
+      "elements": {
+        "Li": 100.0
+      }
+    },
+    "tfmg:lithium_nugget": {
+      "elements": {
+        "Li": 100.0
+      }
+    },
+    "tfmg:nickel_block": {
+      "elements": {
+        "Ni": 100.0
+      }
+    },
+    "tfmg:nickel_ingot": {
+      "elements": {
+        "Ni": 100.0
+      }
+    },
+    "tfmg:nickel_nugget": {
+      "elements": {
+        "Ni": 100.0
+      }
+    },
+    "tfmg:nickel_sheet": {
+      "elements": {
+        "Ni": 100.0
+      }
+    },
+    "tfmg:nitrate_dust": {
+      "elements": {
+        "O": 47.47,
+        "K": 38.67,
+        "N": 13.85
+      },
+      "formula": "KNO3"
+    },
+    "tfmg:plastic_block": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "tfmg:plastic_sheet": {
+      "elements": {
+        "C": 85.63,
+        "H": 14.37
+      },
+      "formula": "C2H4"
+    },
+    "tfmg:raw_lead": {
+      "elements": {
+        "Pb": 86.51,
+        "S": 13.39,
+        "Ag": 0.1
+      },
+      "formula": "PbS",
+      "grade": [
+        "Pb"
+      ]
+    },
+    "tfmg:raw_lithium": {
+      "elements": {
+        "O": 51.59,
+        "Si": 30.18,
+        "Al": 14.5,
+        "Li": 3.73
+      },
+      "formula": "LiAlSi2O6",
+      "grade": [
+        "Li"
+      ]
+    },
+    "tfmg:raw_nickel": {
+      "elements": {
+        "Ni": 34.05,
+        "S": 33.06,
+        "Fe": 32.39,
+        "Co": 0.5
+      },
+      "formula": "Fe4.5Ni4.5S8",
+      "grade": [
+        "Ni"
+      ]
+    },
+    "tfmg:silicon_ingot": {
+      "elements": {
+        "Si": 100.0
+      }
+    },
+    "tfmg:slag": {
+      "elements": {
+        "Fe": 54.81,
+        "O": 31.41,
+        "Si": 13.78
+      },
+      "formula": "Fe2SiO4"
+    },
+    "tfmg:steel_block": {
+      "elements": {
+        "Fe": 99.05,
+        "Mn": 0.75,
+        "C": 0.2
+      }
+    },
+    "tfmg:steel_ingot": {
+      "elements": {
+        "Fe": 99.05,
+        "Mn": 0.75,
+        "C": 0.2
+      }
+    },
+    "tfmg:steel_nugget": {
+      "elements": {
+        "Fe": 99.05,
+        "Mn": 0.75,
+        "C": 0.2
+      }
+    },
+    "tfmg:sulfur": {
+      "elements": {
+        "S": 100.0
+      }
+    },
+    "tfmg:sulfur_dust": {
+      "elements": {
+        "S": 100.0
+      }
+    }
+  }
+}

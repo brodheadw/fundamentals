@@ -5,6 +5,9 @@ import ai.gsmc.fundamentals.bombs.Fallout;
 import ai.gsmc.fundamentals.heat.ThermometerBlock;
 import ai.gsmc.fundamentals.registry.OreBlock;
 import ai.gsmc.fundamentals.survey.AerialCameraItem;
+import ai.gsmc.fundamentals.survey.Assay;
+import ai.gsmc.fundamentals.survey.OscilloscopeBlockEntity;
+import ai.gsmc.fundamentals.survey.SpectrometerBlockEntity;
 import ai.gsmc.fundamentals.survey.Disturbances;
 import ai.gsmc.fundamentals.survey.GeigerCounterItem;
 import ai.gsmc.fundamentals.survey.GroundStationBlockEntity;
@@ -256,5 +259,51 @@ public class SurveyTests {
         helper.assertTrue(maps == 1 && paper == 0, "the frame goes in the chest and its paper is used: " + maps + " maps, " + paper + " paper");
         helper.assertTrue(!station.record(helper.getLevel()) && station.interval() == 0, "out of paper, recording stops");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "survey", timeoutTicks = 120)
+    public void theSpectrometerAssaysGalenaAndGold(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Survey.spectrometer().defaultBlockState());
+        SpectrometerBlockEntity spectrometer = helper.getBlockEntity(at);
+        helper.assertTrue(spectrometer.insert(new ItemStack(BuiltInRegistries.ITEM.get(Fundamentals.id("raw_galena"))), null), "galena goes into the arc");
+        helper.succeedWhen(() -> {
+            Assay galena = Assay.of(spectrometer.assayed());
+            helper.assertTrue(galena != null && !spectrometer.burning(), "the arc burns the galena through");
+            helper.assertTrue(Math.abs(galena.percent("Pb") - 86.6) < 0.2 && Math.abs(galena.percent("S") - 13.4) < 0.1 && galena.percent("Ag") > 0,
+                    "galena is PbS, 86.6 % lead and 13.4 % sulfur, with a trace of silver: " + galena.elements());
+            helper.assertTrue(spectrometer.signal() == 13 && spectrometer.sample().isEmpty(), "the comparator reads its grade, and the lump is gone");
+            Assay gold = Assay.of(new ItemStack(Items.GOLD_INGOT)), ore = Assay.of(new ItemStack(Items.GOLD_ORE));
+            helper.assertTrue(gold.percent("Au") == 100 && ore.percent("Au") > 0 && ore.percent("Au") < 20 && ore.percent("Si") > 10,
+                    "a gold ingot is gold; gold ore is native gold in rock: " + ore.elements());
+        });
+    }
+
+    @GameTest(template = "empty", batch = "survey")
+    public void theOscilloscopeTracesARedstoneSignal(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Survey.oscilloscope().defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        OscilloscopeBlockEntity scope = helper.getBlockEntity(at);
+        scope.sample(helper.getLevel());
+        helper.setBlock(at.south(), Blocks.REDSTONE_BLOCK);
+        scope.sample(helper.getLevel());
+        helper.assertTrue(scope.source() == OscilloscopeBlockEntity.Source.REDSTONE && scope.count() == 2 && scope.ch1(0) == 15 && scope.ch1(1) == 0,
+                "the trace steps from nothing to a full signal: " + scope.ch1(1) + " to " + scope.ch1(0));
+        helper.assertTrue(scope.signal() == 15, "and the comparator follows it");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "survey", timeoutTicks = 100)
+    public void theOscilloscopeReadsTheVoltageOnACircuit(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Survey.oscilloscope().defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        helper.setBlock(at.south(), ai.gsmc.fundamentals.power.Electricity.lightBulb());
+        helper.setBlock(at.south().east(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tfmg:creative_generator")));
+        OscilloscopeBlockEntity scope = helper.getBlockEntity(at);
+        helper.succeedWhen(() -> {
+            scope.sample(helper.getLevel());
+            helper.assertTrue(scope.source() == OscilloscopeBlockEntity.Source.ELECTRIC && scope.ch1(0) > 0 && scope.ch2(0) > 0,
+                    "the probe on the bulb reads its voltage and current: " + scope.ch1(0) + " V, " + scope.ch2(0) + " A");
+        });
     }
 }

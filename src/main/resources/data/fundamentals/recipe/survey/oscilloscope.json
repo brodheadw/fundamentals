@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "WGW",
+    "TBT"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "F": {
+      "item": "fundamentals:phosphor"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "fundamentals:oscilloscope",
+    "count": 1
+  }
+}

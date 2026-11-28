@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/oscilloscope"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/oscilloscope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/oscilloscope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/oscilloscope",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fundamentals:block/oscilloscope"
+    },
+    "facing=down": {
+      "model": "fundamentals:block/oscilloscope"
+    }
+  }
+}
