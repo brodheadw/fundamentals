@@ -64,45 +64,64 @@ def smithing_hammer():
     return img
 
 
+# polished stone, the bowl and its pestle alike: a dark interior with the ground powder in it, a bright front lip
+MORTAR = {"K": (34, 34, 38), "D": (78, 80, 86), "M": (118, 121, 127), "L": (156, 159, 164), "H": (196, 199, 203), "W": (226, 228, 230),
+          "I": (42, 38, 36), "J": (66, 60, 54), "p": (214, 202, 172), "q": (178, 164, 132),
+          "a": (92, 94, 100), "b": (140, 143, 148), "c": (184, 187, 191), "d": (222, 224, 226)}
+
+
 def mortar_and_pestle():
     img = Image.new("RGBA", (16, 16), CLEAR)
-    rows(img, [
+    art = [
         "................",
-        "................",
-        "................",
-        "................",
-        ".....ssssss.....",
-        "...slhhhhhhlo...",
-        "..slooooooolmo..",
-        "..slloooooolmo..",
-        "..shlllllllmmo..",
-        "..shllllllmmmo..",
-        "...shlllllmmo...",
-        "....osllmmso....",
-        ".....oooooo.....",
-        "................",
-        "................",
-        "................",
-    ])
-    rows(img, ["13320"], 5, 7)
-    for i, y in enumerate(range(6, 0, -1)):
-        x = 13 - y
-        put(img, x, y, S_LEFT)
-        put(img, x + 1, y, S_LIGHT if i % 2 == 0 else S_MID)
-        if y > 1:
-            put(img, x + 2, y, S_DARK)
+        "............KK..",
+        "...........KdcK.",
+        "...........KcbK.",
+        "..........KdbaK.",
+        "..........KcaK..",
+        "..KKKKKKKKcbaKK.",
+        ".KHHHHHHKcbaKDDK",
+        ".KDIIJpqKbaKJIDK",
+        ".KLIJpppqKKqpJLK",
+        ".KWWWWWWWWHHHMDK",
+        "..KHLLLLLLLMMDK.",
+        "..KLLLLLLMMMDDK.",
+        "...KLLMMMMMDDK..",
+        "....KKDDDDDKK...",
+        ".....KKKKKK.....",
+    ]
+    for y, row in enumerate(art):
+        for x, ch in enumerate(row):
+            if ch in MORTAR:
+                img.putpixel((x, y), MORTAR[ch] + (255,))
     return img
 
 
 def pestle_sprite():
+    """The pestle alone for the grinding animation: the same polished stone as the bowl, a club with its broad head down."""
     img = Image.new("RGBA", (16, 16), CLEAR)
-    rows(img, ["13320", ".1320"], 2, 12)
-    for i, y in enumerate(range(11, 2, -1)):
-        x = 14 - y
-        put(img, x, y, S_LEFT)
-        put(img, x + 1, y, S_LIGHT if i % 2 == 0 else S_MID)
-        if y > 3:
-            put(img, x + 2, y, S_DARK)
+    art = [
+        "................",
+        "..............K.",
+        ".............KdK",
+        "............KdbK",
+        "...........KcbK.",
+        "..........KcbK..",
+        ".........KcbaK..",
+        "........KcbaK...",
+        ".......KcbaK....",
+        "......KdcbaK....",
+        ".....KdccbaK....",
+        "....KdccbaaK....",
+        "...KdcbbaaK.....",
+        "...KcbaaaK......",
+        "....KaaaK.......",
+        ".....KKK........",
+    ]
+    for y, row in enumerate(art):
+        for x, ch in enumerate(row):
+            if ch in MORTAR:
+                img.putpixel((x, y), MORTAR[ch] + (255,))
     return img
 
 
