@@ -83,6 +83,7 @@ public class Fundamentals {
                 OreBlocks.registerBlocks(helper::register);
                 IronWorking.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlocks(helper::register);
                 MaterialItems.registerBlocks(helper::register);
                 Electricity.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlocks(helper::register);
@@ -107,6 +108,7 @@ public class Fundamentals {
             event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
                 IronWorking.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlockEntities(helper::register);
+                ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlockEntities(helper::register);
                 Electricity.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlockEntities(helper::register);
                 Separation.registerBlockEntities(helper::register);
@@ -160,6 +162,7 @@ public class Fundamentals {
                 OreBlocks.registerItems(helper::register);
                 IronWorking.registerItems(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerItems(helper::register);
+                ai.gsmc.fundamentals.arm.ProgrammableArm.registerItems(helper::register);
                 ai.gsmc.fundamentals.anchor.Anchor.registerItems(helper::register);
                 HandTools.registerItems(helper::register);
                 MaterialItems.registerItems(helper::register);
@@ -225,6 +228,8 @@ public class Fundamentals {
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.air.FaradayCage::onJoin);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.air.FaradayCage::onStruck);
         NeoForge.EVENT_BUS.addListener(Plastics::onRightClick);
+        NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.arm.ProgrammableArmItem::onLeftClick);
+        modBus.addListener(ai.gsmc.fundamentals.arm.ProgrammableArm::registerPayloads);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.content.nuclear.SpentFuel::onEntityTick);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.content.nuclear.SpentFuel::onTooltip);
         NeoForge.EVENT_BUS.addListener(Oxidation::onOpen);
@@ -260,6 +265,7 @@ public class Fundamentals {
             Titanium.commonSetup();
             ai.gsmc.fundamentals.building.Building.commonSetup();
             ai.gsmc.fundamentals.kiln.Kiln.commonSetup();
+            ai.gsmc.fundamentals.arm.ProgrammableArm.commonSetup();
             Separation.adoptCastIron();
             if (ModList.get().isLoaded("createnuclear")) {
                 Radiation.register();
@@ -275,6 +281,7 @@ public class Fundamentals {
             TitaniumClient.register(modBus);
             ai.gsmc.fundamentals.client.WoodenMillClient.register(modBus);
             ai.gsmc.fundamentals.client.KilnClient.register(modBus);
+            ai.gsmc.fundamentals.client.ArmClient.register(modBus);
             OxidationClient.register(modBus);
             ThermometerRenderer.register(modBus);
             ComputeClient.register(modBus);
@@ -295,6 +302,7 @@ public class Fundamentals {
                 .displayItems((parameters, output) -> {
                     IronWorking.items().forEach(output::accept);
                     ai.gsmc.fundamentals.kiln.Kiln.items().forEach(output::accept);
+                    output.accept(ai.gsmc.fundamentals.arm.ProgrammableArm.item());
                     ai.gsmc.fundamentals.anchor.Anchor.items().forEach(output::accept);
                     Separation.items().forEach(output::accept);
                     Uses.items().forEach(output::accept);

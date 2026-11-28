@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:mechanical_arm"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "fundamentals:microcontroller"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "result": {
+    "id": "fundamentals:programmable_arm"
+  }
+}

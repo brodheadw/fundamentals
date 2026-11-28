@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "ceiling=false": {
+      "model": "fundamentals:block/programmable_arm/block"
+    },
+    "ceiling=true": {
+      "model": "fundamentals:block/programmable_arm/block",
+      "x": 180
+    }
+  }
+}
