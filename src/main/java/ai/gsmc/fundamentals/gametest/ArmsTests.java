@@ -59,4 +59,18 @@ public class ArmsTests {
         step(helper, powder, "fundamentals:nitrocellulose", "fundamentals:smokeless_powder");
         helper.succeed();
     }
+
+    /** One bronze in the pack: Fundamentals' copper and tin; Big Cannons' castings come out as it, and nothing makes Big Cannons' own. */
+    @GameTest(template = "empty")
+    public void oneBronzeAndItIsMadeFromCopperAndTin(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var recipes = helper.getLevel().getRecipeManager().getRecipes();
+        ItemStack theirs = stack("createbigcannons:bronze_ingot"), ours = stack("fundamentals:bronze_ingot");
+        boolean madeTheirs = recipes.stream().anyMatch(h -> h.value().getResultItem(access).is(theirs.getItem())
+                || h.value() instanceof ProcessingRecipe<?, ?> p && p.getRollableResults().stream().anyMatch(r -> r.getStack().is(theirs.getItem())));
+        helper.assertFalse(!ModList.get().isLoaded("createbigcannons") ? false : madeTheirs, "nothing makes Big Cannons' own bronze ingot");
+        helper.assertTrue(processing(helper, "fundamentals:uses/bronze_ingot").getRollableResults().stream().anyMatch(r -> r.getStack().is(ours.getItem())),
+                "bronze is mixed from copper and tin");
+        helper.succeed();
+    }
 }
