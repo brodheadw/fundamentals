@@ -1,0 +1,11 @@
+newmtl fission_crdm
+map_Kd fundamentals:block/fission_crdm
+
+newmtl fission_insulation
+map_Kd fundamentals:block/fission_insulation
+
+newmtl fission_pump
+map_Kd fundamentals:block/fission_pump
+
+newmtl fission_structural
+map_Kd fundamentals:block/fission_structural

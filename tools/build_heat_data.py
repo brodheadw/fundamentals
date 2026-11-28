@@ -53,6 +53,8 @@ OURS = {
     "oxygen": (1.33, 0.0204, -218.8, -183.0, None, None, None, set(), "NIST", "gas"),
     "phosgene": (4.04, 0.0118, -118, 8.3, None, None, None, {"toxic"}, "NIST", "gas, four times as heavy as air; it smells of new-mown hay, and killed more men in the First World War than any other gas"),
     "chlorine": (2.99, 0.0134, -101.5, -34.0, None, None, None, {"toxic"}, "NIST", "gas, two and a half times as heavy as air"),
+    "steam": (0.59, 0.0123, 0, 100, None, None, None, set(), "NIST",
+              "dry steam at 100 °C and 1 atm; a pressurised-water reactor's main steam is saturated at 64 bar and 280 °C, 33 kg/m³"),
     "water_gas": (0.66, 0.0145, -205, -191.5, -191.5, 500, None, {"toxic"}, "NIST", "carbon monoxide and hydrogen, half and half; flammable gas"),
     "ammonia": (0.72, 0.0099, -77.7, -33.3, None, None, None, {"toxic"}, "NIST", "gas"),
     "osmium_tetroxide": (5100, None, 40.6, 129.7, None, None, None, {"toxic"}, "CRC", "a solid at room temperature that sublimes; the vapour blinds"),

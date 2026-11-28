@@ -1,0 +1,26 @@
+newmtl fission_actuator
+map_Kd fundamentals:block/fission_actuator
+
+newmtl fission_concrete
+map_Kd fundamentals:block/fission_concrete
+
+newmtl fission_condenser
+map_Kd fundamentals:block/fission_condenser
+
+newmtl fission_flange
+map_Kd fundamentals:block/fission_flange
+
+newmtl fission_generator
+map_Kd fundamentals:block/fission_generator
+
+newmtl fission_insulation
+map_Kd fundamentals:block/fission_insulation
+
+newmtl fission_porcelain
+map_Kd fundamentals:block/fission_porcelain
+
+newmtl fission_structural
+map_Kd fundamentals:block/fission_structural
+
+newmtl fission_turbine_casing
+map_Kd fundamentals:block/fission_turbine_casing

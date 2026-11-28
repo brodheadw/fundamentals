@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "MMMMM",
+    "SVNVS",
+    "SVCVS",
+    "SVNVS",
+    "SPXPS"
+  ],
+  "key": {
+    "M": {
+      "item": "tfmg:electric_motor"
+    },
+    "S": {
+      "tag": "c:storage_blocks/steel"
+    },
+    "V": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "N": {
+      "tag": "c:ingots/nickel"
+    },
+    "C": {
+      "tag": "c:ingots/chromium"
+    },
+    "P": {
+      "item": "tfmg:steel_mechanical_pump"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "fundamentals:pressurised_water_reactor"
+  }
+}

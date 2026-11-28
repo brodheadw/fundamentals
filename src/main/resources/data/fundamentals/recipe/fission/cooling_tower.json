@@ -1,0 +1,27 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "RRRRR",
+    "RPPPR",
+    "RTTTR",
+    "RPPPR",
+    "RRRRR"
+  ],
+  "key": {
+    "R": {
+      "item": "tfmg:rebar_concrete"
+    },
+    "P": {
+      "tag": "c:plates/pvc"
+    },
+    "T": {
+      "item": "tfmg:steel_pipe"
+    }
+  },
+  "result": {
+    "id": "fundamentals:cooling_tower"
+  }
+}

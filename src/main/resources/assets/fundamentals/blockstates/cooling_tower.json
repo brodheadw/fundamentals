@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/cooling_tower"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/cooling_tower"
+    },
+    "facing=south": {
+      "model": "fundamentals:block/cooling_tower"
+    },
+    "facing=west": {
+      "model": "fundamentals:block/cooling_tower"
+    }
+  }
+}

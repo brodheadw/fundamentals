@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "SBS",
+    "SBS",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "B": {
+      "item": "fundamentals:boron_carbide"
+    }
+  },
+  "result": {
+    "id": "fundamentals:boron_carbide_control_rod"
+  }
+}

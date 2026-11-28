@@ -234,6 +234,12 @@
     "fundamentals:geophone",
     "fundamentals:seismograph",
     "fundamentals:holotable",
-    "fundamentals:strike_plate"
+    "fundamentals:strike_plate",
+    "fundamentals:pressurised_water_reactor",
+    "fundamentals:steam_turbine",
+    "fundamentals:cooling_tower",
+    "fundamentals:plant_part",
+    "fundamentals:plant_shell",
+    "fundamentals:corium"
   ]
 }

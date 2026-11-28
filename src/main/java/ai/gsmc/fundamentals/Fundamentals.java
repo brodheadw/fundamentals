@@ -86,6 +86,7 @@ public class Fundamentals {
                 MaterialItems.registerBlocks(helper::register);
                 Electricity.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.fission.Fission.registerBlocks(helper::register);
                 Separation.registerBlocks(helper::register);
                 Uses.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.bombs.Bombs.registerBlocks(helper::register);
@@ -109,6 +110,7 @@ public class Fundamentals {
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlockEntities(helper::register);
                 Electricity.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlockEntities(helper::register);
+                ai.gsmc.fundamentals.fission.Fission.registerBlockEntities(helper::register);
                 Separation.registerBlockEntities(helper::register);
                 Plastics.registerBlockEntities(helper::register);
                 Titanium.registerBlockEntities(helper::register);
@@ -165,6 +167,7 @@ public class Fundamentals {
                 MaterialItems.registerItems(helper::register);
                 Electricity.registerItems(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerItems(helper::register);
+                ai.gsmc.fundamentals.fission.Fission.registerItems(helper::register);
                 Separation.registerItems(helper::register);
                 Uses.registerItems(helper::register);
                 ai.gsmc.fundamentals.uses.Arms.registerItems(helper::register);
@@ -194,6 +197,7 @@ public class Fundamentals {
                 Oxidation.registerComponents(helper::register);
                 Magnets.registerComponents(helper::register);
                 ai.gsmc.fundamentals.survey.Survey.registerComponents(helper::register);
+                ai.gsmc.fundamentals.fission.Fission.registerComponents(helper::register);
             });
             event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, helper -> {
                 Oxidation.registerAttachments(helper::register);
@@ -250,6 +254,7 @@ public class Fundamentals {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Oxidation.drumEntity(), (drum, side) -> new InvWrapper(drum));
             event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), Separation.seawaterBucket());
             Titanium.registerCapabilities(event);
+            ai.gsmc.fundamentals.fission.Fission.registerCapabilities(event);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ai.gsmc.fundamentals.kiln.Kiln.drumEntity(), ai.gsmc.fundamentals.kiln.KilnDrumBlockEntity::handler);
         });
         modBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, ai.gsmc.fundamentals.building.Building::adoptDoors);
@@ -284,6 +289,7 @@ public class Fundamentals {
             ai.gsmc.fundamentals.client.InstrumentClient.register(modBus);
             ai.gsmc.fundamentals.client.SubsurfaceClient.register(modBus);
             ai.gsmc.fundamentals.client.StorageClient.register(modBus);
+            ai.gsmc.fundamentals.client.FissionClient.register(modBus);
             modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers.class,
                     event -> event.registerEntityRenderer(ai.gsmc.fundamentals.bombs.Bombs.charge(), net.minecraft.client.renderer.entity.TntRenderer::new));
         }
@@ -308,6 +314,7 @@ public class Fundamentals {
                     HandTools.items().forEach(output::accept);
                     Electricity.items().forEach(output::accept);
                     ai.gsmc.fundamentals.storage.Storage.items().forEach(output::accept);
+                    ai.gsmc.fundamentals.fission.Fission.items().forEach(output::accept);
                     Thermometers.items().forEach(output::accept);
                     ai.gsmc.fundamentals.air.Barometers.items().forEach(output::accept);
                     output.accept(ai.gsmc.fundamentals.air.FieldMill.item());

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/pressurised_water_reactor"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/pressurised_water_reactor"
+    },
+    "facing=south": {
+      "model": "fundamentals:block/pressurised_water_reactor"
+    },
+    "facing=west": {
+      "model": "fundamentals:block/pressurised_water_reactor"
+    }
+  }
+}

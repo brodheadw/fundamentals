@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "show_notification": true,
+  "pattern": [
+    "SSS",
+    "TPT",
+    "ZZZ",
+    "TPT",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "T": {
+      "item": "fundamentals:zircaloy_tube"
+    },
+    "P": {
+      "item": "fundamentals:uranium_fuel_pellet"
+    },
+    "Z": {
+      "tag": "c:plates/zircaloy"
+    }
+  },
+  "result": {
+    "id": "fundamentals:fuel_assembly"
+  }
+}
