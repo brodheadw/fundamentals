@@ -45,71 +45,92 @@ class Face:
 # ---- the cell banks -------------------------------------------------------------------------------------------------------------
 
 BANKS = {
-    # graphite cabinet, dark modules with a cobalt-blue label
-    "nmc": {"cabinet": (46, 50, 58), "module": (82, 88, 98), "label": (44, 86, 176), "led": (70, 230, 110)},
-    # Megapack white, light modules with a teal label
-    "lfp": {"cabinet": (208, 212, 210), "module": (176, 182, 184), "label": (30, 150, 138), "led": (70, 230, 110)},
-    # an OPzS rack: clear jars on a grey steel stand
-    "lead_acid": {"cabinet": (112, 118, 122), "module": (226, 220, 196), "label": (198, 48, 40), "led": None},
-    # a supercapacitor cabinet: blue-grey, finned aluminium modules
-    "supercapacitor": {"cabinet": (58, 74, 98), "module": (172, 178, 186), "label": (40, 110, 200), "led": (90, 200, 255)},
+    # a grid battery cabinet, Megapack and Gridstack: off-white powder-coated steel, its trim the chemistry's, NMC blue and LFP green
+    "nmc": {"frame": (214, 218, 222), "trim": (46, 92, 170)},
+    "lfp": {"frame": (222, 220, 210), "trim": (44, 140, 92)},
+    # a telecom battery room: black monoblocs on open grey steel racking
+    "lead_acid": {"frame": (146, 152, 158)},
+    # ultracapacitor modules: silver cans in blue sleeves on a black frame
+    "supercapacitor": {"frame": (44, 46, 52)},
 }
+CASE, CASE_LID, LABEL, BACK = (38, 40, 44), (70, 72, 78), (196, 198, 200), (76, 80, 84)
+RED_POST, BLACK_POST, COPPER = (204, 48, 40), (30, 30, 34), (190, 120, 72)
+YELLOW, BOLT = (246, 200, 40), (28, 28, 30)
+CAN, SLEEVE, INTERIOR = (196, 200, 206), (36, 82, 168), (16, 17, 20)
 
 
-def module_face(f, spec, chem, y0):
-    """One racked module, seven pixels tall from y0, across the face between the rack's posts."""
-    m, label = spec["module"], spec["label"]
-    f.rect(2, y0, 14, y0 + 7, m)
-    f.rect(2, y0, 14, y0 + 1, shade(m, 1.25))
-    f.rect(2, y0 + 6, 14, y0 + 7, shade(m, 0.7))
-    if chem == "supercapacitor":
-        for y in range(y0 + 1, y0 + 6, 2):
-            f.rect(3, y, 13, y + 1, shade(m, 0.82))
-        f.rect(3, y0 + 2, 6, y0 + 4, label)
-    else:
-        # carry handles at each end, the label, a vent and the module's status light
-        f.rect(2, y0 + 2, 3, y0 + 5, shade(m, 0.55))
-        f.rect(13, y0 + 2, 14, y0 + 5, shade(m, 0.55))
-        f.rect(4, y0 + 2, 8, y0 + 4, label)
-        f.rect(4, y0 + 4, 8, y0 + 5, shade(label, 0.7))
-        for x in range(9, 12, 2):
-            f.rect(x, y0 + 2, x + 1, y0 + 5, shade(m, 0.6))
-        f.dot(12, y0 + 2, spec["led"])
+def louvre(f, x0, y0, x1, y1, base):
+    """A recessed louvred grille: its top and left lip in shadow, its slats lit on top and dark beneath."""
+    f.rect(x0, y0, x1, y1, shade(base, 0.62))
+    for y in range(y0 + 1, y1 - 1, 2):
+        f.rect(x0 + 1, y, x1, y + 1, shade(base, 1.04)).rect(x0 + 1, y + 1, x1, y + 2, shade(base, 0.5))
+    f.rect(x0, y1 - 1, x1, y1, shade(base, 1.08)).rect(x1 - 1, y0 + 1, x1, y1, shade(base, 1.08))
 
 
-def jars_face(f, spec, y0):
-    """A tier of three flooded cells seen through their clear jars: the plates, brown and grey in turn, below the acid's level."""
-    jar = spec["module"]
+HV_LABEL = ["YYYYYY", "YYYKKY", "YYKKYY", "YKKKKY", "YYKKYY", "YKKYYY", "YYYYYY"]
+
+
+def cabinet_side(f, spec, top, bottom):
+    """A door of the cabinet, a block wide, seamless up its height: hinges and the trim stripe and upper louvre on the top row, the
+    high-voltage label, the plinth and the space for the status panel on the bottom row."""
+    w, trim = spec["frame"], spec["trim"]
+    f.rect(0, 0, 1, 16, shade(w, 0.62)).rect(1, 0, 2, 16, shade(w, 1.06)).rect(15, 0, 16, 16, shade(w, 0.86))
+    if top:
+        f.rect(0, 2, 16, 3, trim).rect(0, 3, 16, 4, shade(trim, 0.7))
+        louvre(f, 3, 5, 12, 10, w)
+        f.rect(13, 5, 14, 9, shade(w, 0.45)).rect(14, 5, 15, 9, shade(w, 1.08))  # the flush handle
+        f.rect(1, 5, 2, 8, shade(w, 0.5)).dot(1, 5, shade(w, 1.15))  # a hinge
+    if bottom:
+        for dy, row in enumerate(HV_LABEL):
+            for dx, c in enumerate(row):
+                f.dot(2 + dx, 5 + dy, YELLOW if c == "Y" else BOLT)
+        f.rect(3, 12, 9, 13, shade(w, 0.6)).rect(8, 6, 9, 12, shade(w, 0.6))
+        f.rect(1, 9, 2, 12, shade(w, 0.5)).dot(1, 9, shade(w, 1.15))
+        f.rect(0, 13, 16, 16, (78, 82, 88)).rect(0, 13, 16, 14, (110, 114, 120)).rect(0, 15, 16, 16, (54, 56, 60))
+
+
+def monoblocs(f, spec):
+    """A shelf of two black monoblocs, lid lit and case shaded, red and black posts up and a bus-bar link across, between the open rack's
+    grey steel posts and on its beam."""
+    rack = spec["frame"]
+    f.rect(0, 0, 16, 16, BACK)
+    for x0 in (2, 9):
+        f.rect(x0, 5, x0 + 6, 14, CASE).rect(x0, 5, x0 + 1, 14, shade(CASE, 1.3)).rect(x0 + 5, 5, x0 + 6, 14, shade(CASE, 0.7))
+        f.rect(x0, 4, x0 + 6, 6, CASE_LID).rect(x0, 4, x0 + 6, 5, shade(CASE_LID, 1.3)).rect(x0, 6, x0 + 6, 7, shade(CASE, 0.6))
+        f.rect(x0 + 1, 9, x0 + 5, 11, LABEL).rect(x0 + 1, 9, x0 + 5, 10, shade(RED_POST, 1.0))
+        f.rect(x0, 2, x0 + 2, 4, RED_POST).dot(x0, 2, shade(RED_POST, 1.3))
+        f.rect(x0 + 4, 2, x0 + 6, 4, BLACK_POST).dot(x0 + 4, 2, (110, 110, 116))
+    f.rect(6, 2, 11, 3, shade(COPPER, 1.2)).rect(6, 3, 11, 4, shade(COPPER, 0.7))  # the first bloc's negative to the second's positive
+    f.rect(0, 14, 16, 15, shade(rack, 1.2)).rect(0, 15, 16, 16, shade(rack, 0.7))
+    f.rect(0, 0, 1, 16, shade(rack, 1.15)).rect(1, 0, 2, 15, shade(rack, 0.6)).rect(15, 0, 16, 16, shade(rack, 0.85))
+
+
+def cans(f, spec):
+    """A module of three ultracapacitor cans, silver above and below their blue sleeves, studs up and a bus bar across their tops."""
+    fr = spec["frame"]
+    f.rect(0, 0, 16, 16, INTERIOR)
     for x0 in (1, 6, 11):
-        f.rect(x0, y0, x0 + 4, y0 + 7, shade(jar, 0.9))
-        f.rect(x0, y0, x0 + 4, y0 + 1, (240, 238, 228))  # the white lid
-        f.rect(x0, y0 + 1, x0 + 4, y0 + 2, shade(jar, 1.02))  # the head space above the acid
-        for i, x in enumerate(range(x0, x0 + 4)):
-            f.rect(x, y0 + 2, x + 1, y0 + 6, (96, 58, 40) if i % 2 == 0 else (110, 114, 120))
-        f.rect(x0, y0 + 6, x0 + 4, y0 + 7, shade(jar, 0.75))  # the mud space at the foot
-    f.rect(0, y0 + 7, 16, y0 + 8, spec["cabinet"])
+        for dx, by in enumerate((0.78, 1.22, 1.0, 0.66)):
+            f.rect(x0 + dx, 3, x0 + dx + 1, 14, shade(CAN, by))
+            f.rect(x0 + dx, 6, x0 + dx + 1, 12, shade(SLEEVE, by))
+            f.rect(x0 + dx, 9, x0 + dx + 1, 10, shade((236, 238, 240), by))
+        f.rect(x0, 3, x0 + 4, 4, shade(CAN, 1.3))
+        f.rect(x0 + 1, 2, x0 + 3, 3, shade(CAN, 0.8))
+    f.rect(1, 1, 15, 2, COPPER).rect(1, 2, 15, 3, shade(COPPER, 0.6))
+    f.rect(0, 14, 16, 15, shade(fr, 1.5)).rect(0, 15, 16, 16, shade(fr, 0.8))
+    f.rect(0, 0, 1, 16, shade(fr, 1.2)).rect(15, 0, 16, 16, shade(fr, 0.8))
 
 
 def bank_side(chem, left, right, top, bottom):
     spec = BANKS[chem]
-    cab = spec["cabinet"]
-    f = Face(cab)
+    f = Face(spec["frame"])
     if chem == "lead_acid":
-        jars_face(f, spec, 0)
-        jars_face(f, spec, 8)
-        f.rect(0, 7, 16, 8, shade(cab, 0.8))
-        f.rect(0, 15, 16, 16, shade(cab, 0.8))
+        monoblocs(f, spec)
+    elif chem == "supercapacitor":
+        cans(f, spec)
     else:
-        module_face(f, spec, chem, 0)
-        module_face(f, spec, chem, 8)
-        f.rect(0, 7, 16, 8, shade(cab, 0.7))
-        f.rect(0, 15, 16, 16, shade(cab, 0.7))
-        # the rack's posts at each side of the block
-        f.rect(0, 0, 2, 16, cab)
-        f.rect(14, 0, 16, 16, cab)
-        f.rect(1, 0, 2, 16, shade(cab, 0.8))
-        f.rect(14, 0, 15, 16, shade(cab, 1.15))
-    frame(f, cab, left, right, top, bottom)
+        cabinet_side(f, spec, top, bottom)
+    frame(f, spec["frame"], left, right, top, bottom and chem not in ("nmc", "lfp"))
     return f.img
 
 
@@ -130,39 +151,46 @@ def frame(f, cab, left, right, top, bottom):
 
 
 def bank_top(chem, left, right, top, bottom):
-    """From above. Lead-acid shows its cells' lids, each with its red positive and grey negative post and a vent cap between; the
-    others a cabinet roof with its air-conditioner's fan grille and the cable glands."""
+    """From above. The cabinets carry their cooling unit, a condenser coil behind its grille beside the unit's access cover; the lead-acid
+    rack shows its blocs' lids, posts and links; the ultracapacitors their cans' tops on bus bars."""
     spec = BANKS[chem]
-    cab = spec["cabinet"]
+    cab = spec["frame"]
     f = Face(shade(cab, 0.95))
     if chem == "lead_acid":
-        for x0 in (1, 6, 11):
-            for y0 in (1, 9):
-                f.rect(x0, y0, x0 + 4, y0 + 6, (236, 234, 224))
-                f.rect(x0, y0 + 5, x0 + 4, y0 + 6, (204, 200, 186))
-                f.rect(x0 + 1, y0 + 1, x0 + 2, y0 + 2, (204, 52, 40))
-                f.rect(x0 + 2, y0 + 4, x0 + 3, y0 + 5, (70, 72, 78))
-                f.dot(x0 + 2, y0 + 2, (150, 150, 146))
-        # the bus bars linking the posts, cell to cell
-        f.rect(0, 3, 16, 4, (184, 120, 70))
-        f.rect(0, 11, 16, 12, (184, 120, 70))
+        f.rect(0, 0, 16, 16, shade(BACK, 0.8))
+        for y0 in (1, 9):
+            for x0 in (2, 9):
+                f.rect(x0, y0, x0 + 6, y0 + 6, CASE_LID).rect(x0, y0, x0 + 6, y0 + 1, shade(CASE_LID, 1.3))
+                f.rect(x0, y0, x0 + 1, y0 + 6, shade(CASE_LID, 1.15)).rect(x0, y0 + 5, x0 + 6, y0 + 6, shade(CASE_LID, 0.65))
+                f.rect(x0, y0 + 2, x0 + 2, y0 + 4, RED_POST).dot(x0, y0 + 2, shade(RED_POST, 1.3))
+                f.rect(x0 + 4, y0 + 2, x0 + 6, y0 + 4, BLACK_POST).dot(x0 + 4, y0 + 2, (110, 110, 116))
+                f.dot(x0 + 3, y0 + 1, (150, 150, 146))  # the vent cap
+            f.rect(6, y0 + 2, 11, y0 + 3, shade(COPPER, 1.2)).rect(6, y0 + 3, 11, y0 + 4, shade(COPPER, 0.7))
+    elif chem == "supercapacitor":
+        f.rect(0, 0, 16, 16, INTERIOR)
+        for y0 in (1, 6, 11):
+            for x0 in (1, 6, 11):
+                f.rect(x0 + 1, y0, x0 + 3, y0 + 4, CAN).rect(x0, y0 + 1, x0 + 4, y0 + 3, CAN)
+                f.dot(x0 + 1, y0, shade(CAN, 1.25)).dot(x0, y0 + 1, shade(CAN, 1.25))
+                f.dot(x0 + 2, y0 + 3, shade(CAN, 0.7)).dot(x0 + 3, y0 + 2, shade(CAN, 0.7))
+            f.rect(2, y0 + 1, 14, y0 + 2, shade(COPPER, 1.1)).rect(2, y0 + 2, 14, y0 + 3, shade(COPPER, 0.7))
+            for x0 in (1, 6, 11):
+                f.dot(x0 + 1, y0 + 1, (230, 232, 236))
     else:
-        c = (8, 8)
-        for y in range(16):
-            for x in range(16):
-                d = math.hypot(x + 0.5 - c[0], y + 0.5 - c[1])
-                if d < 5.2:
-                    f.dot(x, y, shade(cab, 0.45) if (x + y) % 2 == 0 or d > 4.4 else shade(cab, 0.7))
-        f.rect(7, 7, 9, 9, shade(cab, 1.2))
-        for x, y in ((2, 13), (13, 2)):
-            f.rect(x, y, x + 2, y + 2, (36, 36, 40)).dot(x, y, (90, 90, 96))
+        f.rect(2, 2, 14, 14, shade(cab, 0.82)).rect(2, 2, 14, 3, shade(cab, 1.08)).rect(2, 2, 3, 14, shade(cab, 1.04))
+        f.rect(2, 13, 14, 14, shade(cab, 0.6)).rect(13, 2, 14, 14, shade(cab, 0.66))
+        for x in range(4, 12):
+            f.rect(x, 4, x + 1, 9, shade(cab, 0.42) if x % 2 == 0 else shade(cab, 0.62))
+        f.rect(4, 4, 12, 5, shade(cab, 0.36))
+        f.rect(4, 10, 12, 12, shade(cab, 0.95)).rect(4, 11, 12, 12, shade(cab, 0.74))
+        f.dot(5, 10, shade(cab, 0.5)).dot(10, 10, shade(cab, 0.5))
     frame(f, cab, left, right, top, bottom)
     return f.img
 
 
 def bank_inner(chem, left, right, top, bottom):
     """The underside: the steel plinth the racks are bolted to."""
-    cab = BANKS[chem]["cabinet"]
+    cab = BANKS[chem]["frame"]
     f = Face(shade(cab, 0.75))
     for i in range(0, 16, 4):
         f.rect(i, 0, i + 1, 16, shade(cab, 0.65))
