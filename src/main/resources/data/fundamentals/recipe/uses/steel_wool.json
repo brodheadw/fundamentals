@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:rods/steel"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "fundamentals:steel_wool",
+      "count": 2
+    }
+  ]
+}

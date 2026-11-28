@@ -32,8 +32,8 @@ public final class Barometers {
 
     public static void registerBlocks(BiConsumer<ResourceLocation, Block> registry) {
         for (Barometer kind : Barometer.values()) {
-            Block block = new BarometerBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(1.0F).sound(SoundType.COPPER).noOcclusion());
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.COPPER).noOcclusion();
+            Block block = kind == Barometer.FORTIN ? new FortinBarometerBlock(properties) : new BarometerBlock(kind, properties);
             BLOCKS.put(kind, block);
             registry.accept(Fundamentals.id(kind.id), block);
         }

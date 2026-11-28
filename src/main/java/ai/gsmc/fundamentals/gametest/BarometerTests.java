@@ -72,4 +72,21 @@ public class BarometerTests {
         helper.assertTrue(fall > 6 && fall < 8.5, "sixty blocks up should read about 7 hPa lower: " + fall);
         helper.succeed();
     }
+
+    @GameTest(template = "battery", batch = "survey")
+    public void theFortinColumnStandsLowerOnTheMountain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos low = new BlockPos(2, 1, 2), high = new BlockPos(2, 101, 2);
+        helper.setBlock(low, Barometers.block(Barometer.FORTIN).defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        helper.setBlock(high, Barometers.block(Barometer.FORTIN).defaultBlockState().setValue(ThermometerBlock.FACING, Direction.NORTH));
+        BarometerBlockEntity below = helper.getBlockEntity(low), above = helper.getBlockEntity(high);
+        below.sample(level);
+        above.sample(level);
+        double fall = below.hectopascals() - above.hectopascals(), climb = above.altitude() - below.altitude();
+        helper.setBlock(high, net.minecraft.world.level.block.Blocks.AIR);
+        helper.assertTrue(fall > 10 && fall < 14, "a hundred metres up the column falls about 12 hPa: " + fall);
+        helper.assertTrue(Math.abs(climb - 100) < 2, "and the altitude it gives climbs a hundred metres: " + climb);
+        helper.assertTrue(below.signal() > above.signal() || below.signal() == above.signal() && fall > 0, "the comparator follows the column");
+        helper.succeed();
+    }
 }

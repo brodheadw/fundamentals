@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=north,standing=false": {
+      "model": "fundamentals:block/fortin_barometer"
+    },
+    "facing=east,standing=false": {
+      "model": "fundamentals:block/fortin_barometer",
+      "y": 90
+    },
+    "facing=south,standing=false": {
+      "model": "fundamentals:block/fortin_barometer",
+      "y": 180
+    },
+    "facing=west,standing=false": {
+      "model": "fundamentals:block/fortin_barometer",
+      "y": 270
+    },
+    "facing=north,standing=true": {
+      "model": "fundamentals:block/fortin_barometer_standing"
+    },
+    "facing=east,standing=true": {
+      "model": "fundamentals:block/fortin_barometer_standing",
+      "y": 90
+    },
+    "facing=south,standing=true": {
+      "model": "fundamentals:block/fortin_barometer_standing",
+      "y": 180
+    },
+    "facing=west,standing=true": {
+      "model": "fundamentals:block/fortin_barometer_standing",
+      "y": 270
+    },
+    "facing=up,standing=false": {
+      "model": "fundamentals:block/fortin_barometer"
+    },
+    "facing=up,standing=true": {
+      "model": "fundamentals:block/fortin_barometer"
+    },
+    "facing=down,standing=false": {
+      "model": "fundamentals:block/fortin_barometer"
+    },
+    "facing=down,standing=true": {
+      "model": "fundamentals:block/fortin_barometer"
+    }
+  }
+}

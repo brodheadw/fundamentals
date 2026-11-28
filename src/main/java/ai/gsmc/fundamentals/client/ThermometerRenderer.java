@@ -1,7 +1,10 @@
 package ai.gsmc.fundamentals.client;
 
 import ai.gsmc.fundamentals.Fundamentals;
+import ai.gsmc.fundamentals.air.Barometer;
+import ai.gsmc.fundamentals.air.BarometerBlockEntity;
 import ai.gsmc.fundamentals.air.Barometers;
+import ai.gsmc.fundamentals.air.FortinBarometerBlock;
 import ai.gsmc.fundamentals.heat.Dial;
 import ai.gsmc.fundamentals.heat.Thermometers;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -18,15 +21,22 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Sweeps the needle of any dial gauge. */
+/** Sweeps the needle of any dial gauge, and raises the Fortin barometer's column. */
 public class ThermometerRenderer<T extends BlockEntity & Dial> implements BlockEntityRenderer<T> {
 
     private static final ModelResourceLocation NEEDLE = ModelResourceLocation.standalone(
             Fundamentals.id("block/thermometer_needle"));
+    private static final ModelResourceLocation MERCURY = ModelResourceLocation.standalone(
+            Fundamentals.id("block/fortin_barometer_mercury"));
     private static final float SWEEP = 240;
+    /** The Fortin's slot, in model pixels: the column's head shows between these heights across the barometer's span. */
+    private static final float SLOT_BOTTOM = 8, SLOT_TOP = 14;
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(ModelEvent.RegisterAdditional.class, event -> event.register(NEEDLE));
+        modBus.addListener(ModelEvent.RegisterAdditional.class, event -> {
+            event.register(NEEDLE);
+            event.register(MERCURY);
+        });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
                 event -> {
                     event.registerBlockEntityRenderer(Thermometers.entity(), context -> new ThermometerRenderer<>());
@@ -49,9 +59,19 @@ public class ThermometerRenderer<T extends BlockEntity & Dial> implements BlockE
             case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(-90));
             default -> {}
         }
-        ms.mulPose(Axis.ZP.rotationDegrees(SWEEP * (gauge.dial(partialTick) - 0.5F)));
+        boolean column = gauge instanceof BarometerBlockEntity barometer && barometer.kind() == Barometer.FORTIN;
+        if (column) {
+            // the mercury stands from the slot's foot to its head, the reading's place on the scale
+            if (gauge.getBlockState().getValue(FortinBarometerBlock.STANDING)) ms.translate(0, 0, -6 / 16F);
+            float head = (SLOT_TOP - SLOT_BOTTOM) * Math.clamp(gauge.dial(partialTick), 0.02F, 1);
+            ms.translate(0, (SLOT_BOTTOM - 8) / 16F, 0);
+            ms.scale(1, head, 1);
+            ms.translate(0, -(SLOT_BOTTOM - 8) / 16F, 0);
+        } else {
+            ms.mulPose(Axis.ZP.rotationDegrees(SWEEP * (gauge.dial(partialTick) - 0.5F)));
+        }
         ms.translate(-0.5, -0.5, -0.5);
-        BakedModel needle = Minecraft.getInstance().getModelManager().getModel(NEEDLE);
+        BakedModel needle = Minecraft.getInstance().getModelManager().getModel(column ? MERCURY : NEEDLE);
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), buffer.getBuffer(RenderType.solid()), null, needle,
                 1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.solid());
         ms.popPose();

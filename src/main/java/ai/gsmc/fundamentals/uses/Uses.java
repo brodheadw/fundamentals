@@ -91,6 +91,8 @@ public final class Uses {
         // Garnet, harder and tougher than quartz sand, and corundum outlast Create's sand paper's 8 uses.
         register(registry, "garnet_paper", abrasive(24));
         register(registry, "emery_cloth", abrasive(40));
+        // A pad of steel wool cuts with its fibres' edges and outlasts any sheet, wearing away rather than shedding grit.
+        register(registry, "steel_wool", abrasive(64));
         for (String id : PLATINUM_IDS) {
             register(registry, id, new Item(new Item.Properties()));
         }

@@ -70,7 +70,8 @@ public class BarometerBlockEntity extends BlockEntity implements IHaveGoggleInfo
     /** One reading: called every {@link #SAMPLE} ticks, and directly by tests. */
     public void sample(Level level) {
         int before = signal();
-        hectopascals = Pressure.at(level, worldPosition);
+        // the atmosphere's model puts sea level at y 63; a dimension's own sea level moves it
+        hectopascals = Pressure.at(level, worldPosition) * Math.exp((level.getSeaLevel() - Pressure.SEA_Y) / Pressure.SCALE_HEIGHT);
         history.addLast(hectopascals);
         while (history.size() > HOUR) history.removeFirst();
         perHour = history.size() < 2 ? 0 : (history.peekLast() - history.peekFirst()) * Pressure.HOUR / (double) ((history.size() - 1) * SAMPLE);
@@ -90,16 +91,26 @@ public class BarometerBlockEntity extends BlockEntity implements IHaveGoggleInfo
         gauge.dial += ((float) Barometer.fraction(gauge.hectopascals) - gauge.dial) * 0.125F;
     }
 
-    @Override
-    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+    /** The altitude the reading gives in the standard atmosphere over a sea-level pressure of 1013.25 hPa, in metres. */
+    public double altitude() {
+        return Pressure.SCALE_HEIGHT * Math.log(Pressure.SEA_LEVEL / hectopascals);
+    }
+
+    /** The reading, the altitude it implies and the trend: what the goggles show and a hand on it is told. */
+    public List<Component> describe() {
         String key = "goggles.fundamentals.barometer.";
-        tooltip.add(indent(getBlockState().getBlock().getName().withStyle(ChatFormatting.GRAY)));
-        tooltip.add(indent(Component.translatable(key + "reading", String.format("%,.1f", hectopascals),
-                String.format("%,.0f", hectopascals * 0.750062))));
         String trend = history.size() < 2 ? "settling" : perHour <= -STORM ? "storm" : perHour <= -FALLING ? "falling"
                 : perHour >= FALLING ? "rising" : "steady";
-        tooltip.add(indent(Component.translatable(key + trend, String.format("%.1f", Math.abs(perHour)))
-                .withStyle(trend.equals("storm") ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY)));
+        return List.of(Component.translatable(key + "reading", String.format("%,.1f", hectopascals), String.format("%,.0f", hectopascals * 0.750062)),
+                Component.translatable(key + "altitude", String.format("%,.0f", altitude())).withStyle(ChatFormatting.GRAY),
+                Component.translatable(key + trend, String.format("%.1f", Math.abs(perHour)))
+                        .withStyle(trend.equals("storm") ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        tooltip.add(indent(getBlockState().getBlock().getName().withStyle(ChatFormatting.GRAY)));
+        describe().forEach(line -> tooltip.add(indent(line)));
         return true;
     }
 

@@ -57,7 +57,7 @@ ITEMS = {"phosphor": "Phosphor", "didymium_glass": "Didymium Glass", "roasted_co
          "jarosite": "Jarosite", "lead_silver_residue": "Lead-Silver Residue", "hydrotreating_catalyst": "Cobalt-Molybdenum Catalyst",
          "spent_fuel_rod": "Spent Fuel Rod", "cooled_spent_fuel": "Cooled Spent Fuel", "vitrified_waste": "Vitrified Waste",
          "hot_steel": "Hot Steel", "hardened_steel": "Hardened Steel", "galvanic_cell": "Copper-Zinc Galvanic Cell",
-         "sapphire_boule": "Sapphire Boule", "sapphire_wafer": "Sapphire Wafer", "garnet_paper": "Garnet Paper", "emery_cloth": "Emery Cloth"}
+         "sapphire_boule": "Sapphire Boule", "sapphire_wafer": "Sapphire Wafer", "garnet_paper": "Garnet Paper", "emery_cloth": "Emery Cloth", "steel_wool": "Steel Wool"}
 # Registered by uses.Uses as uses.Fertiliser, in this order.
 FERTILISERS = {"ammonium_nitrate": "Ammonium Nitrate", "urea": "Urea", "superphosphate": "Superphosphate", "ammonium_phosphate": "Ammonium Phosphate",
                "npk_fertiliser": "NPK Fertiliser"}
@@ -1272,7 +1272,10 @@ def abrasives():
     for paper, grit, backing in (("garnet_paper", "garnet_dust", "minecraft:paper"), ("emery_cloth", "emery_dust", "minecraft:white_carpet")):
         write(USES / f"{paper}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
                                        "ingredients": item(backing) + item(grit, 2), "result": result(paper)})
-    tag_file(DATA.parent / "create/tags/item/sandpaper.json", ["fundamentals:garnet_paper", "fundamentals:emery_cloth"])
+    # Steel wool is shaved from drawn steel wire by serrated knives: the saw shaves a steel rod to it. It polishes, but is no lapping grit.
+    write(USES / "steel_wool.json", {"type": "create:cutting", "ingredients": [{"tag": "c:rods/steel"}], "processing_time": 100,
+                                     "results": [result("steel_wool", 2)]})
+    tag_file(DATA.parent / "create/tags/item/sandpaper.json", ["fundamentals:garnet_paper", "fundamentals:emery_cloth", "fundamentals:steel_wool"])
     tag_file(DATA / "tags/item/lapping_abrasives.json", ["fundamentals:garnet_paper", "fundamentals:emery_cloth"])
 
 

@@ -1,5 +1,7 @@
 package ai.gsmc.fundamentals.client;
 
+import ai.gsmc.fundamentals.Fundamentals;
+import ai.gsmc.fundamentals.survey.DipNeedleBlockEntity;
 import ai.gsmc.fundamentals.survey.OscilloscopeBlockEntity;
 import ai.gsmc.fundamentals.survey.SpectrometerBlockEntity;
 import ai.gsmc.fundamentals.survey.Survey;
@@ -16,9 +18,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** The oscilloscope's trace on its tube, and the sample on the spectrometer's stand. */
+/** The oscilloscope's trace on its tube, the sample on the spectrometer's stand, and the dip needle's needle. */
 public final class InstrumentClient {
 
     private InstrumentClient() {}
@@ -27,7 +34,9 @@ public final class InstrumentClient {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             event.registerBlockEntityRenderer(Survey.oscilloscopeEntity(), context -> new Trace());
             event.registerBlockEntityRenderer(Survey.spectrometerEntity(), context -> new Stand());
+            event.registerBlockEntityRenderer(Survey.dipNeedleEntity(), context -> new Needle());
         });
+        modBus.addListener(ModelEvent.RegisterAdditional.class, event -> event.register(Needle.MODEL));
     }
 
     /** Turns the pose so +z points out of the instrument's front, +x to the viewer's right and +y up, about the block's centre. */
@@ -125,6 +134,29 @@ public final class InstrumentClient {
             ms.translate(-4.0 / 16, 1.6 / 16, 4.5 / 16);
             ms.scale(0.22F, 0.22F, 0.22F);
             Minecraft.getInstance().getItemRenderer().renderStatic(sample, ItemDisplayContext.FIXED, light, overlay, ms, buffer, spectrometer.getLevel(), 0);
+            ms.popPose();
+        }
+    }
+
+    /** The needle turns to the field's bearing and dips toward it, as far as its case lets it. */
+    static final class Needle implements BlockEntityRenderer<DipNeedleBlockEntity> {
+        static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(Fundamentals.id("block/dip_needle_needle"));
+        /** The pivot, in model pixels, and the most the case lets the needle dip before its tip meets the card. */
+        private static final float PIVOT_Y = 3.25F, MAX_DIP = 22;
+
+        @Override
+        public void render(DipNeedleBlockEntity needle, float partialTick, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+            Vec3 field = needle.field();
+            float bearing = (float) Math.toDegrees(Math.atan2(field.x, -field.z));
+            float dip = (float) Math.clamp(Math.toDegrees(Math.atan2(-field.y, Math.hypot(field.x, field.z))), -MAX_DIP, MAX_DIP);
+            ms.pushPose();
+            ms.translate(0.5, PIVOT_Y / 16, 0.5);
+            ms.mulPose(Axis.YP.rotationDegrees(-bearing));
+            ms.mulPose(Axis.XP.rotationDegrees(-dip));
+            ms.translate(-0.5, -PIVOT_Y / 16, -0.5);
+            BakedModel model = Minecraft.getInstance().getModelManager().getModel(MODEL);
+            Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), buffer.getBuffer(RenderType.solid()), null, model,
+                    1, 1, 1, light, overlay, ModelData.EMPTY, RenderType.solid());
             ms.popPose();
         }
     }

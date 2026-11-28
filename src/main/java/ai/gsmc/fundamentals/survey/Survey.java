@@ -19,15 +19,18 @@ import java.util.function.BiConsumer;
  * Instruments for what happens out of sight: the Geiger counter, the seismometer and the radio telescope; and for the weather
  * and the land: the hair hygrometer, the weather radar, the weather balloon, the aerial camera and the magnetometer; and from orbit, the
  * Earth-observation satellite and the ground station that tasks it; and on the bench, the arc spectrometer that assays a sample and
- * the oscilloscope that traces a signal.
+ * the oscilloscope that traces a signal; and for a mountain laboratory, the dip needle, the gravimeter and the transit telescope.
  */
 public final class Survey {
 
     private static final String[] POINTS = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"};
 
-    private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation, spectrometer, oscilloscope;
+    private static Block seismometer, radioTelescope, hygrometer, weatherRadar, groundStation, spectrometer, oscilloscope, dipNeedle, gravimeter, transitTelescope;
     private static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity;
     private static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity;
+    private static BlockEntityType<DipNeedleBlockEntity> dipNeedleEntity;
+    private static BlockEntityType<GravimeterBlockEntity> gravimeterEntity;
+    private static BlockEntityType<TransitTelescopeBlockEntity> transitTelescopeEntity;
     private static BlockEntityType<SeismometerBlockEntity> seismometerEntity;
     private static BlockEntityType<RadioTelescopeBlockEntity> radioTelescopeEntity;
     private static BlockEntityType<HygrometerBlockEntity> hygrometerEntity;
@@ -35,7 +38,7 @@ public final class Survey {
     private static BlockEntityType<GroundStationBlockEntity> groundStationEntity;
     private static EntityType<WeatherBalloon> weatherBalloonEntity;
     private static Item geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
-            satellite, groundStationItem, spectrometerItem, oscilloscopeItem, assaySlip;
+            satellite, groundStationItem, spectrometerItem, oscilloscopeItem, assaySlip, dipNeedleItem, gravimeterItem, transitTelescopeItem;
 
     private Survey() {}
 
@@ -49,6 +52,12 @@ public final class Survey {
     public static BlockEntityType<SpectrometerBlockEntity> spectrometerEntity() { return spectrometerEntity; }
     public static BlockEntityType<OscilloscopeBlockEntity> oscilloscopeEntity() { return oscilloscopeEntity; }
     public static Item assaySlip() { return assaySlip; }
+    public static Block dipNeedle() { return dipNeedle; }
+    public static Block gravimeter() { return gravimeter; }
+    public static Block transitTelescope() { return transitTelescope; }
+    public static BlockEntityType<DipNeedleBlockEntity> dipNeedleEntity() { return dipNeedleEntity; }
+    public static BlockEntityType<GravimeterBlockEntity> gravimeterEntity() { return gravimeterEntity; }
+    public static BlockEntityType<TransitTelescopeBlockEntity> transitTelescopeEntity() { return transitTelescopeEntity; }
     public static BlockEntityType<SeismometerBlockEntity> seismometerEntity() { return seismometerEntity; }
     public static BlockEntityType<RadioTelescopeBlockEntity> radioTelescopeEntity() { return radioTelescopeEntity; }
     public static BlockEntityType<HygrometerBlockEntity> hygrometerEntity() { return hygrometerEntity; }
@@ -59,7 +68,7 @@ public final class Survey {
     public static Item satellite() { return satellite; }
     public static List<Item> items() {
         return List.of(geigerCounter, seismometerItem, radioTelescopeItem, hygrometerItem, weatherRadarItem, weatherBalloon, aerialCamera, magnetometer,
-                satellite, groundStationItem, spectrometerItem, oscilloscopeItem);
+                satellite, groundStationItem, spectrometerItem, oscilloscopeItem, dipNeedleItem, gravimeterItem, transitTelescopeItem);
     }
 
     /** The compass point, of sixteen, from one place toward another: north is toward negative z. */
@@ -87,6 +96,15 @@ public final class Survey {
         oscilloscope = new OscilloscopeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion());
         registry.accept(Fundamentals.id("spectrometer"), spectrometer);
         registry.accept(Fundamentals.id("oscilloscope"), oscilloscope);
+        dipNeedle = new BenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.COPPER).noOcclusion(),
+                Survey::dipNeedleEntity, DipNeedleBlockEntity::new, Block.box(2, 0, 2, 14, 4, 14));
+        gravimeter = new BenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion(),
+                Survey::gravimeterEntity, GravimeterBlockEntity::new, Block.box(2, 0, 2, 14, 12, 14));
+        transitTelescope = new BenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.METAL).noOcclusion(),
+                Survey::transitTelescopeEntity, TransitTelescopeBlockEntity::new, Block.box(3, 0, 3, 13, 16, 13));
+        registry.accept(Fundamentals.id("dip_needle"), dipNeedle);
+        registry.accept(Fundamentals.id("gravimeter"), gravimeter);
+        registry.accept(Fundamentals.id("transit_telescope"), transitTelescope);
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {
@@ -104,6 +122,12 @@ public final class Survey {
         oscilloscopeEntity = BlockEntityType.Builder.of(OscilloscopeBlockEntity::new, oscilloscope).build(null);
         registry.accept(Fundamentals.id("spectrometer"), spectrometerEntity);
         registry.accept(Fundamentals.id("oscilloscope"), oscilloscopeEntity);
+        dipNeedleEntity = BlockEntityType.Builder.of(DipNeedleBlockEntity::new, dipNeedle).build(null);
+        gravimeterEntity = BlockEntityType.Builder.of(GravimeterBlockEntity::new, gravimeter).build(null);
+        transitTelescopeEntity = BlockEntityType.Builder.of(TransitTelescopeBlockEntity::new, transitTelescope).build(null);
+        registry.accept(Fundamentals.id("dip_needle"), dipNeedleEntity);
+        registry.accept(Fundamentals.id("gravimeter"), gravimeterEntity);
+        registry.accept(Fundamentals.id("transit_telescope"), transitTelescopeEntity);
     }
 
     public static void registerEntities(BiConsumer<ResourceLocation, EntityType<?>> registry) {
@@ -126,5 +150,8 @@ public final class Survey {
         registry.accept(Fundamentals.id("spectrometer"), spectrometerItem = new BlockItem(spectrometer, new Item.Properties()));
         registry.accept(Fundamentals.id("oscilloscope"), oscilloscopeItem = new BlockItem(oscilloscope, new Item.Properties()));
         registry.accept(Fundamentals.id("assay_slip"), assaySlip = new Item(new Item.Properties().stacksTo(1)));
+        registry.accept(Fundamentals.id("dip_needle"), dipNeedleItem = new BlockItem(dipNeedle, new Item.Properties()));
+        registry.accept(Fundamentals.id("gravimeter"), gravimeterItem = new BlockItem(gravimeter, new Item.Properties()));
+        registry.accept(Fundamentals.id("transit_telescope"), transitTelescopeItem = new BlockItem(transitTelescope, new Item.Properties()));
     }
 }

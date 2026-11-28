@@ -94,6 +94,7 @@ public class Fundamentals {
                 Thermometers.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.air.Barometers.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.air.FieldMill.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.air.FaradayCage.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.survey.Survey.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.torch.Fixtures.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.building.Building.registerBlocks(helper::register);
@@ -173,6 +174,7 @@ public class Fundamentals {
                 Thermometers.registerItems(helper::register);
                 ai.gsmc.fundamentals.air.Barometers.registerItems(helper::register);
                 ai.gsmc.fundamentals.air.FieldMill.registerItems(helper::register);
+                ai.gsmc.fundamentals.air.FaradayCage.registerItems(helper::register);
                 ai.gsmc.fundamentals.survey.Survey.registerItems(helper::register);
                 ai.gsmc.fundamentals.torch.Fixtures.registerItems(helper::register);
                 ai.gsmc.fundamentals.building.Building.registerItems(helper::register);
@@ -216,6 +218,8 @@ public class Fundamentals {
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.bombs.Fallout::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.survey.Disturbances::onExplosion);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.survey.Disturbances::onJoin);
+        NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.air.FaradayCage::onJoin);
+        NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.air.FaradayCage::onStruck);
         NeoForge.EVENT_BUS.addListener(Plastics::onRightClick);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.content.nuclear.SpentFuel::onEntityTick);
         NeoForge.EVENT_BUS.addListener(ai.gsmc.fundamentals.content.nuclear.SpentFuel::onTooltip);
@@ -300,6 +304,7 @@ public class Fundamentals {
                     Thermometers.items().forEach(output::accept);
                     ai.gsmc.fundamentals.air.Barometers.items().forEach(output::accept);
                     output.accept(ai.gsmc.fundamentals.air.FieldMill.item());
+                    ai.gsmc.fundamentals.air.FaradayCage.items().forEach(output::accept);
                     ai.gsmc.fundamentals.survey.Survey.items().forEach(output::accept);
                     ai.gsmc.fundamentals.torch.Fixtures.items().forEach(output::accept);
                     ai.gsmc.fundamentals.building.Building.items().forEach(output::accept);

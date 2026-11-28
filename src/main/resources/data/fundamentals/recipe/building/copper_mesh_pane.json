@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "fundamentals:copper_mesh"
+    }
+  },
+  "result": {
+    "id": "fundamentals:copper_mesh_pane",
+    "count": 16
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/transit_telescope"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/transit_telescope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/transit_telescope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/transit_telescope",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fundamentals:block/transit_telescope"
+    },
+    "facing=down": {
+      "model": "fundamentals:block/transit_telescope"
+    }
+  }
+}
