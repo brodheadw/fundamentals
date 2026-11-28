@@ -1,0 +1,1 @@
+{"parent": "create:block/mechanical_arm/block", "textures": {"3": "fundamentals:block/programmable_arm", "7": "fundamentals:block/programmable_arm_plate", "particle": "fundamentals:block/programmable_arm_plate"}}
