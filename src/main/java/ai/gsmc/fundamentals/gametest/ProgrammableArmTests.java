@@ -6,6 +6,7 @@ import ai.gsmc.fundamentals.arm.ProgrammableArmBlockEntity;
 import ai.gsmc.fundamentals.arm.ProgrammableArmItem;
 import ai.gsmc.fundamentals.mixin.ArmBlockEntityAccessor;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
@@ -150,6 +151,29 @@ public class ProgrammableArmTests {
             helper.assertTrue(count(helper, goldTo, Items.GOLD_INGOT) == 16, "at signal 1 program 1 moves the gold, " + count(helper, goldTo, Items.GOLD_INGOT) + " so far");
             helper.assertTrue(arm.activeProgram() == 1 && arm.getBlockState().getAnalogOutputSignal(helper.getLevel(), arm.getBlockPos()) == 1,
                     "a comparator reads program 1");
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public void theFilterLetsOnlyItsItemThrough(GameTestHelper helper) {
+        BlockPos ironFrom = new BlockPos(1, 2, 2), goldFrom = new BlockPos(2, 2, 1), target = new BlockPos(3, 2, 3);
+        depot(helper, ironFrom, Items.IRON_INGOT);
+        depot(helper, goldFrom, Items.GOLD_INGOT);
+        depot(helper, target, null);
+        Player player = holdingArm(helper);
+        click(helper, player, goldFrom);
+        click(helper, player, ironFrom);
+        click(helper, player, target);
+        click(helper, player, target);
+        ProgrammableArmBlockEntity arm = place(helper, player);
+        arm.getBehaviour(FilteringBehaviour.TYPE).setFilter(new ItemStack(Items.IRON_INGOT));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(count(helper, target, Items.IRON_INGOT) == 16, "the arm moves the iron its filter names: " + count(helper, target, Items.IRON_INGOT));
+            helper.assertTrue(count(helper, goldFrom, Items.GOLD_INGOT) == 16 && count(helper, target, Items.GOLD_INGOT) == 0, "and leaves the gold where it lies");
+            BlockEntity loaded = BlockEntity.loadStatic(arm.getBlockPos(), arm.getBlockState(), arm.saveWithFullMetadata(helper.getLevel().registryAccess()),
+                    helper.getLevel().registryAccess());
+            helper.assertTrue(loaded instanceof ProgrammableArmBlockEntity copy && copy.getBehaviour(FilteringBehaviour.TYPE).getFilter().is(Items.IRON_INGOT),
+                    "the filter survives a save");
         });
     }
 }
