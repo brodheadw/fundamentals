@@ -13,16 +13,21 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 
 import java.util.List;
+import java.util.function.Supplier;
 
-/** A wound-down automaton you carry; set it on the ground and it's yours. It keeps whatever steam it had. */
+import net.minecraft.world.entity.EntityType;
+
+/** A wound-down golem you carry; set it on the ground and it's yours. It keeps whatever steam it had. */
 public class AutomatonItem extends Item {
+    private final Supplier<? extends EntityType<? extends Automaton>> type;
 
-    public AutomatonItem(Properties properties) {
+    public AutomatonItem(Properties properties, Supplier<? extends EntityType<? extends Automaton>> type) {
         super(properties);
+        this.type = type;
     }
 
     static ItemStack of(Automaton automaton) {
-        ItemStack stack = new ItemStack(Automata.item());
+        ItemStack stack = new ItemStack(automaton.pickupItem());
         CompoundTag tag = new CompoundTag();
         tag.putInt("Steam", automaton.steam());
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
@@ -39,7 +44,7 @@ public class AutomatonItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         BlockPos at = context.getClickedPos().relative(context.getClickedFace());
-        Automaton automaton = Automata.entity().create(level);
+        Automaton automaton = type.get().create(level);
         if (automaton == null) return InteractionResult.FAIL;
         float yaw = context.getPlayer() == null ? 0 : context.getPlayer().getYRot() + 180;
         automaton.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);

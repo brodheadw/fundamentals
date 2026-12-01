@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "fundamentals:cam_drum"
+    },
+    "Q": {
+      "tag": "c:plates/bronze"
+    },
+    "L": {
+      "item": "fundamentals:large_battery_pack"
+    },
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "pattern": [
+    " D ",
+    "QLQ",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fundamentals:bronze_golem"
+  }
+}

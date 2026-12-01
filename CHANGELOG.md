@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.41.0-golems
+
+- The steam automaton is now the Brass Golem, and Wildspell Magic's clockwork automaton has come over as its big sibling, the Bronze Golem: three blocks of brass and patinaed copper that does all the brass golem does (follows, fetches, climbs, reads punched cards, refills at a lit boiler) and also walks up to what threatens its maker and strikes it with a heavy charged blow, leaving creepers alone. An empty hand on either, with no card in its head, tells it to keep its post or follow again.
+- Both golems are built round a battery pack: lead-acid cells wired in series in a brass case, four of them, or twelve in the bronze Large Battery Pack. A pack sets down as a block and takes a fresh cell from your hand into each empty bay, keeps its cells when you pick it up, and can be worn on your back in place of a chestplate, where it tops up your cell-charged gear (the reality anchor now) a quarter for each cell. The brass golem's recipe takes a Battery Pack; the bronze golem's a Large Battery Pack, bronze plate and ingots, a cam drum and a tank.
+- The brass golem's helm is two pixels taller, and its twin exhausts no longer flicker against its pack. The bronze golem's shoulder gears are flat gears again instead of slabs with planks sticking out of them, and a large battery pack on its back replaces the wind-up key.
+
 ## 0.38.0-fission-plant
 
 - A real fission plant, after a small pressurised-water reactor of 75 MW thermal (the NS Savannah's power at today's 155 bar), in three kits each stood up whole where it is used, running away from you: the reactor's primary circuit, the turbine-generator and the cooling tower, joined by Create's or The Factory's pipes and pumps as a real plant's loops are. Every block of each is solid and drawn as one piece, and breaking any of them gives the kit back.

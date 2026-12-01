@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fundamentals:battery_pack",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "fundamentals:battery_pack",
+              "properties": [
+                "cells"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

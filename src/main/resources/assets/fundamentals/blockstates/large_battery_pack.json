@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/large_battery_pack",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "fundamentals:block/large_battery_pack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/large_battery_pack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/large_battery_pack",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "fundamentals:lead_acid_cell"
+    },
+    "B": {
+      "item": "fundamentals:battery_pack"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "CBC",
+    "CQC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fundamentals:large_battery_pack",
+    "components": {
+      "minecraft:block_state": {
+        "cells": "6"
+      }
+    }
+  }
+}

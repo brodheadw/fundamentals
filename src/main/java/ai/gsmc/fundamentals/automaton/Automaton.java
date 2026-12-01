@@ -3,6 +3,8 @@ package ai.gsmc.fundamentals.automaton;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -59,6 +61,8 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
     private ItemStack card = ItemStack.EMPTY;
     private BlockPos aim;
     private boolean descending;
+    /** Told to stay: it keeps its post and stops following its maker. */
+    private boolean holding;
 
     public Automaton(EntityType<? extends Automaton> type, Level level) {
         super(type, level);
@@ -86,6 +90,15 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
 
     public void setSteam(int steam) {
         entityData.set(STEAM, Math.clamp(steam, 0, MAX_STEAM));
+    }
+
+    /** The item it folds into when its maker picks it up. */
+    public Item pickupItem() {
+        return Automata.item();
+    }
+
+    public boolean holding() {
+        return holding;
     }
 
     public SimpleContainer cargo() {
@@ -202,6 +215,16 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
+        if (!player.isSecondaryUseActive() && held.isEmpty()) {
+            // with no card in its head, an empty hand tells it to stay or to follow again
+            if (!level().isClientSide) {
+                holding = !holding;
+                getNavigation().stop();
+                player.displayClientMessage(Component.translatable(holding ? "message.fundamentals.golem.holding" : "message.fundamentals.golem.following", getDisplayName()), true);
+                playSound(SoundEvents.CHISELED_BOOKSHELF_INSERT, 1.0F, holding ? 0.8F : 1.2F);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (!player.isSecondaryUseActive() || !held.isEmpty()) {
             return InteractionResult.PASS;
         }
@@ -234,6 +257,7 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Steam", steam());
+        tag.putBoolean("Holding", holding);
         if (owner != null) tag.putUUID("Owner", owner);
         tag.put("Cargo", cargo.createTag(registryAccess()));
         if (!card.isEmpty()) tag.put("Card", card.save(registryAccess()));
@@ -244,6 +268,7 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Steam")) setSteam(tag.getInt("Steam"));
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        holding = tag.getBoolean("Holding");
         cargo.fromTag(tag.getList("Cargo", 10), registryAccess());
         card = tag.contains("Card") ? ItemStack.parseOptional(registryAccess(), tag.getCompound("Card")) : ItemStack.EMPTY;
     }
@@ -614,12 +639,12 @@ public class Automaton extends PathfinderMob implements OwnableEntity {
 
         @Override
         public boolean canUse() {
-            return steam() > 0 && card.isEmpty() && maker() != null && maker().level() == level() && distanceToSqr(maker()) > 36;
+            return steam() > 0 && !holding && card.isEmpty() && maker() != null && maker().level() == level() && distanceToSqr(maker()) > 36;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return steam() > 0 && maker() != null && maker().level() == level() && distanceToSqr(maker()) > 9;
+            return steam() > 0 && !holding && maker() != null && maker().level() == level() && distanceToSqr(maker()) > 9;
         }
 
         @Override

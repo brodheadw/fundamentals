@@ -104,6 +104,7 @@ public class Fundamentals {
                 Oxidation.registerBlocks(helper::register);
                 Compute.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.glass.Glass.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.automaton.Automata.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.torch.Torches.aliasBlocks(event.getRegistry(Registries.BLOCK));
             });
             event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
