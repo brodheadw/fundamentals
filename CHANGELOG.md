@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.1-golem-packs
+
+- The bronze golem's battery pack is the brass golem's own at twice the size, case, gauge and twin exhausts, and its shoulder gears are solid discs of brass with a hub, spokes and teeth instead of thin cut-outs.
+
 ## 0.41.0-golems
 
 - The steam automaton is now the Brass Golem, and Wildspell Magic's clockwork automaton has come over as its big sibling, the Bronze Golem: three blocks of brass and patinaed copper that does all the brass golem does (follows, fetches, climbs, reads punched cards, refills at a lit boiler) and also walks up to what threatens its maker and strikes it with a heavy charged blow, leaving creepers alone. An empty hand on either, with no card in its head, tells it to keep its post or follow again.

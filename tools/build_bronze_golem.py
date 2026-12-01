@@ -1,8 +1,8 @@
 """Writes BronzeGolemModel.java from the clockwork geo (Blockbench, Bedrock coordinates) and paints its texture: the shoulder gears lose
-their one-pixel edge strips, and the wind-up key on the back gives way to a large battery pack. Run from the repo root."""
+their one-pixel edge strips, and the wind-up key on the back gives way to the brass golem's battery pack at twice the size. Run from the repo root."""
 import json, sys
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image
 
 geo, skin, glow = (Path(a) for a in sys.argv[1:4])
 root = Path(__file__).resolve().parent.parent
@@ -12,10 +12,20 @@ out_glow = root / "src/main/resources/assets/fundamentals/textures/entity/bronze
 
 g = json.loads(geo.read_text())["minecraft:geometry"][0]
 bones = {b["name"]: b for b in g["bones"] if b["name"] != "key"}
-# the large battery pack on the back, where the key was: a 12x12x5 case and two terminals
-bones["body"]["cubes"] += [{"origin": [-6, 23, 5], "size": [12, 12, 5], "uv": [0, 64]},
-                           {"origin": [-4, 35, 6], "size": [2, 1, 2], "uv": [40, 64]},
-                           {"origin": [2, 35, 6], "size": [2, 1, 2], "uv": [40, 64]}]
+# the large battery pack on the back, where the key was: the brass golem's pack and twin exhausts at twice the size
+bones["body"]["cubes"] += [{"origin": [-6, 21, 5], "size": [12, 12, 6], "uv": [0, 64]},
+                           {"origin": [3, 25, 8], "size": [4, 18, 4], "uv": [40, 64]},
+                           {"origin": [-7, 25, 8], "size": [4, 18, 4], "uv": [40, 64]}]
+
+# each shoulder gear was one 1x9x9 slab cut from its face art, which reads as a sliver from the side; it is three solid cubes
+# stacked into an octagonal disc instead, painted brass with a hub, spokes and toothed rims
+GEAR_UV = {(1, 9, 5): (0, 100), (1, 5, 9): (12, 100), (1, 7, 7): (32, 100)}
+for arm, x0 in (("right_arm", -13), ("left_arm", 12)):
+    cubes = [c for c in bones[arm]["cubes"] if c["size"] != [1, 9, 9]]
+    for (w, h, d), uv in GEAR_UV.items():
+        cubes.append({"origin": [x0, 31.5 - h / 2, -d / 2], "size": [w, h, d], "uv": list(uv)})
+    bones[arm]["cubes"] = cubes
+
 
 def java_pivot(name):
     px, py, pz = bones[name].get("pivot", [0, 0, 0])
@@ -113,28 +123,32 @@ for u, v in ((52, 0), (72, 0)):
         for x in range(x0, x0 + w):
             for y in range(y0, y0 + h):
                 px[x, y] = (0, 0, 0, 0)
-# the large battery pack: box UV at (0,64) for 12x12x5, terminals at (40,64)
-d = ImageDraw.Draw(im)
-bronze, dark, shade, cell, cap, copper = (176, 120, 58, 255), (58, 40, 24, 255), (132, 86, 40, 255), (44, 46, 52, 255), (190, 196, 204, 255), (196, 110, 70, 255)
-U, V, W, H, D = 0, 64, 12, 12, 5
-d.rectangle([U, V, U + 2 * D + 2 * W - 1, V + D + H - 1], fill=bronze)
-d.rectangle([U + D, V, U + D + W - 1, V + D - 1], fill=dark)                       # top
-for i in range(3):
-    d.rectangle([U + D + 1 + i * 4, V + 1, U + D + 2 + i * 4, V + 3], fill=cap)     # cell caps along the top
-back = U + 2 * D + W
-d.rectangle([back, V + D, back + W - 1, V + D + H - 1], fill=bronze)              # the face you see from behind
-d.rectangle([back, V + D, back + W - 1, V + D + H - 1], outline=shade)
-for row in range(2):
-    for col in range(3):
-        x0, y0 = back + 1 + col * 4 - (1 if col == 2 else 0), V + D + 1 + row * 6
-        d.rectangle([x0, y0, x0 + 2, y0 + 4], fill=cell)
-        d.point((x0 + 1, y0), fill=cap)
-for side in (U, U + D + W):
-    d.rectangle([side, V + D, side + D - 1, V + D + H - 1], fill=shade)
-    d.line([side, V + D + 3, side + D - 1, V + D + 3], fill=copper)
-    d.line([side, V + D + 8, side + D - 1, V + D + 8], fill=copper)
-d.rectangle([40, 64, 47, 66], fill=copper)                                         # terminals
-d.point((42, 64), fill=cap); d.point((44, 64), fill=cap)
+# the pack and exhausts are the brass golem's own, their texture nets scaled up twice to match the doubled boxes
+brass = Image.open(root / "src/main/resources/assets/fundamentals/textures/entity/automaton.png").convert("RGBA")
+for (u, v, w, h), at in (((32, 24, 18, 9), (0, 64)), ((52, 24, 8, 11), (40, 64))):
+    im.paste(brass.crop((u, v, u + w, v + h)).resize((w * 2, h * 2), Image.NEAREST), at)
+gear_light, gear, gear_dark, hub = (236, 196, 100, 255), (204, 158, 62, 255), (150, 108, 36, 255), (92, 64, 22, 255)
+for (w, h, d), (u, v) in GEAR_UV.items():
+    for x in range(u, u + 2 * d + 2 * w):
+        for y in range(v, v + d + h):
+            im.putpixel((x, y), gear)
+    for face_u in (u, u + d + w):                                   # the two flat faces
+        cx, cy = face_u + d // 2, v + d + h // 2
+        for y in range(v + d, v + d + h):
+            for x in range(face_u, face_u + d):
+                if x == cx or y == cy:
+                    im.putpixel((x, y), gear_dark)                  # spokes
+                if abs(x - cx) <= 0 and abs(y - cy) <= 0:
+                    im.putpixel((x, y), hub)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if abs(dx) + abs(dy) == 1:
+                    im.putpixel((cx + dx, cy + dy), hub)            # the hub
+    for x in range(u, u + 2 * d + 2 * w):                           # teeth along every rim
+        for y in range(v, v + d + h):
+            on_face = (u <= x < u + d or u + d + w <= x < u + 2 * d + w) and y >= v + d
+            if not on_face and (x + y) % 2 == 0:
+                im.putpixel((x, y), gear_light if y % 2 else gear_dark)
 im.save(out_tex)
 Image.open(glow).convert("RGBA").save(out_glow)
 print("wrote", out_model.name, out_tex.name, out_glow.name)

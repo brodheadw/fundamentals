@@ -52,9 +52,9 @@ public class BronzeGolemModel extends HierarchicalModel<Automaton> {
                 .texOffs(248, 23).addBox(-6.5F, -25.5F, 2.5F, 2, 7, 2)
                 .texOffs(0, 35).addBox(4.5F, -25.5F, 2.5F, 2, 7, 2)
                 .texOffs(208, 35).addBox(-1.5F, -21, -1.5F, 3, 1, 3)
-                .texOffs(0, 64).addBox(-6, -19, 5, 12, 12, 5)
-                .texOffs(40, 64).addBox(2, -20, 6, 2, 1, 2)
-                .texOffs(40, 64).addBox(-4, -20, 6, 2, 1, 2), PartPose.offset(0, 8, 0));
+                .texOffs(0, 64).addBox(-6, -17, 5, 12, 12, 6)
+                .texOffs(40, 64).addBox(-7, -27, 8, 4, 18, 4)
+                .texOffs(40, 64).addBox(3, -27, 8, 4, 18, 4), PartPose.offset(0, 8, 0));
         PartDefinition hands = body.addOrReplaceChild("hands", CubeListBuilder.create()
                 .texOffs(160, 35).addBox(-0.5F, -4.5F, -1, 1, 5, 1)
                 .texOffs(28, 44).addBox(-3.5F, -0.5F, -1, 3, 1, 1), PartPose.offset(0, -13, -6));
@@ -68,7 +68,6 @@ public class BronzeGolemModel extends HierarchicalModel<Automaton> {
                 .texOffs(220, 35).addBox(-1, -11, -1, 2, 2, 2), PartPose.offset(0, -21, 0));
         PartDefinition rightarm = body.addOrReplaceChild("right_arm", CubeListBuilder.create()
                 .texOffs(160, 23).addBox(-2, -2.5F, -2.5F, 4, 5, 5)
-                .texOffs(52, 0).addBox(2, -4.5F, -4.5F, 1, 9, 9)
                 .texOffs(8, 35).addBox(-1, 2.5F, -1, 2, 7, 2)
                 .texOffs(24, 35).addBox(-1.5F, 3.5F, -1.5F, 3, 5, 3)
                 .texOffs(136, 35).addBox(-1.5F, 9.5F, -1.5F, 3, 3, 3)
@@ -77,10 +76,12 @@ public class BronzeGolemModel extends HierarchicalModel<Automaton> {
                 .texOffs(92, 35).addBox(-2, 22.5F, -2, 4, 3, 4)
                 .texOffs(0, 44).addBox(-2, 25.5F, -2, 1, 3, 1)
                 .texOffs(4, 44).addBox(1, 25.5F, -2, 1, 3, 1)
-                .texOffs(8, 44).addBox(-0.5F, 25.5F, 1, 1, 3, 1), PartPose.offset(10, -15.5F, 0));
+                .texOffs(8, 44).addBox(-0.5F, 25.5F, 1, 1, 3, 1)
+                .texOffs(0, 100).addBox(2, -4.5F, -2.5F, 1, 9, 5)
+                .texOffs(12, 100).addBox(2, -2.5F, -4.5F, 1, 5, 9)
+                .texOffs(32, 100).addBox(2, -3.5F, -3.5F, 1, 7, 7), PartPose.offset(10, -15.5F, 0));
         PartDefinition leftarm = body.addOrReplaceChild("left_arm", CubeListBuilder.create()
                 .texOffs(178, 23).addBox(-2, -2.5F, -2.5F, 4, 5, 5)
-                .texOffs(72, 0).addBox(-3, -4.5F, -4.5F, 1, 9, 9)
                 .texOffs(16, 35).addBox(-1, 2.5F, -1, 2, 7, 2)
                 .texOffs(36, 35).addBox(-1.5F, 3.5F, -1.5F, 3, 5, 3)
                 .texOffs(148, 35).addBox(-1.5F, 9.5F, -1.5F, 3, 3, 3)
@@ -89,7 +90,10 @@ public class BronzeGolemModel extends HierarchicalModel<Automaton> {
                 .texOffs(108, 35).addBox(-2, 22.5F, -2, 4, 3, 4)
                 .texOffs(12, 44).addBox(1, 25.5F, -2, 1, 3, 1)
                 .texOffs(16, 44).addBox(-2, 25.5F, -2, 1, 3, 1)
-                .texOffs(20, 44).addBox(-0.5F, 25.5F, 1, 1, 3, 1), PartPose.offset(-10, -15.5F, 0));
+                .texOffs(20, 44).addBox(-0.5F, 25.5F, 1, 1, 3, 1)
+                .texOffs(0, 100).addBox(-3, -4.5F, -2.5F, 1, 9, 5)
+                .texOffs(12, 100).addBox(-3, -2.5F, -4.5F, 1, 5, 9)
+                .texOffs(32, 100).addBox(-3, -3.5F, -3.5F, 1, 7, 7), PartPose.offset(-10, -15.5F, 0));
         return LayerDefinition.create(mesh, 256, 256);
     }
 
