@@ -3,6 +3,7 @@ their one-pixel edge strips, and the wind-up key on the back gives way to the br
 import json, sys
 from pathlib import Path
 from PIL import Image
+from golem_metals import remap, BRONZE
 
 geo, skin, glow = (Path(a) for a in sys.argv[1:4])
 root = Path(__file__).resolve().parent.parent
@@ -149,6 +150,8 @@ for (w, h, d), (u, v) in GEAR_UV.items():
             on_face = (u <= x < u + d or u + d + w <= x < u + 2 * d + w) and y >= v + d
             if not on_face and (x + y) % 2 == 0:
                 im.putpixel((x, y), gear_light if y % 2 else gear_dark)
+# bronze, not brass: the yellow metal goes to a redder brown, its copper, patina, iron and glow stay
+remap(im, 32, 60, BRONZE)
 im.save(out_tex)
 Image.open(glow).convert("RGBA").save(out_glow)
 print("wrote", out_model.name, out_tex.name, out_glow.name)

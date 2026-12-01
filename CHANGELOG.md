@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.2-golem-metals
+
+- The golems are the metals they are named for: the brass golem yellow brass, the bronze golem a redder bronze. Their copper, patina, iron and glow are as they were.
+
 ## 0.41.1-golem-packs
 
 - The bronze golem's battery pack is the brass golem's own at twice the size, case, gauge and twin exhausts, and its shoulder gears are solid discs of brass with a hub, spokes and teeth instead of thin cut-outs.
