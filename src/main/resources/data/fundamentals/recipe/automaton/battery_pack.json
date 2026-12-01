@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "fundamentals:lead_acid_cell"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "CPC",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fundamentals:battery_pack",
+    "components": {
+      "minecraft:block_state": {
+        "cells": "4"
+      }
+    }
+  }
+}
