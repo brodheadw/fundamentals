@@ -150,8 +150,12 @@ for (w, h, d), (u, v) in GEAR_UV.items():
             on_face = (u <= x < u + d or u + d + w <= x < u + 2 * d + w) and y >= v + d
             if not on_face and (x + y) % 2 == 0:
                 im.putpixel((x, y), gear_light if y % 2 else gear_dark)
-# bronze, not brass: the yellow metal goes to a redder brown, its copper, patina, iron and glow stay
-remap(im, 32, 60, BRONZE)
+# bronze, not brass or copper: the yellow brass and the salmon copper both go to bronze; verdigris, iron and glow stay
+PACK = [(0, 64, 36, 18), (40, 64, 16, 22)]                          # the pack stays exactly the brass golem's, only bigger
+kept = [(im.crop((u, v, u + w, v + h)), (u, v)) for u, v, w, h in PACK]
+remap(im, 5, 60, BRONZE)
+for piece, at in kept:
+    im.paste(piece, at)
 im.save(out_tex)
 Image.open(glow).convert("RGBA").save(out_glow)
 print("wrote", out_model.name, out_tex.name, out_glow.name)
