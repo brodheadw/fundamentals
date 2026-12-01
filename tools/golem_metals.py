@@ -3,12 +3,13 @@ pixels in a hue band onto a ramp, leaving copper patina, iron, gauges and glass 
 import colorsys
 
 BRASS = ((112, 80, 22), (252, 224, 134))
-BRONZE = ((82, 46, 20), (214, 146, 84))
+# bronze: a deep shadow, a rich golden-brown middle and a warm highlight, so it reads as metal rather than wood
+BRONZE = ((70, 40, 14), (176, 112, 40), (246, 196, 112))
 
 
 def remap(im, hue_lo, hue_hi, ramp, min_sat=0.25):
-    (r0, g0, b0), (r1, g1, b1) = ramp
     px = im.load()
+    stops = len(ramp) - 1
     for x in range(im.width):
         for y in range(im.height):
             r, g, b, a = px[x, y]
@@ -17,6 +18,9 @@ def remap(im, hue_lo, hue_hi, ramp, min_sat=0.25):
             h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
             if s < min_sat or not hue_lo <= h * 360 <= hue_hi:
                 continue
-            t = min(1.0, max(0.0, (l - 0.12) / 0.78))
-            px[x, y] = (round(r0 + (r1 - r0) * t), round(g0 + (g1 - g0) * t), round(b0 + (b1 - b0) * t), a)
+            t = min(1.0, max(0.0, (l - 0.12) / 0.72)) * stops
+            i = min(int(t), stops - 1)
+            f = t - i
+            c0, c1 = ramp[i], ramp[i + 1]
+            px[x, y] = tuple(round(c0[k] + (c1[k] - c0[k]) * f) for k in range(3)) + (a,)
     return im
