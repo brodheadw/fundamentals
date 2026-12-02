@@ -87,7 +87,7 @@ def recipes():
                                                   "ingredients": item("tempered_glass_pane", 2) + item("polycarbonate_sheet"),
                                                   "results": [result("laminated_glass_pane", 2)]})
     shaped("sapphire_window", [" P ", "PBP", " P "], {"P": {"tag": "c:plates/steel"}, "B": {"item": "fundamentals:sapphire_boule"}}, result("sapphire_window"))
-    # tungsten carbide over tungsten, no viewport (Will, 2026-11-28)
+    # tungsten carbide over tungsten, no viewport
     shaped("blast_door", ["CWC", "WMW", "CWC"], {"C": {"item": "fundamentals:tungsten_carbide"}, "W": {"item": "fundamentals:tungsten_ingot"},
                                                  "M": {"item": "tfmg:electric_motor"}}, result("blast_door"))
     # an electron tube in a brass ceiling cap, blinking while a blast door nearby runs

@@ -1,11 +1,11 @@
-"""Audits Will's recipes against the whole Wildspell pack: overlaps, dupe loops and shaped-pattern symmetry.
+"""Audits our recipes against the whole Wildspell pack: overlaps, dupe loops and shaped-pattern symmetry.
 
-Loads every recipe and item/fluid tag from vanilla, NeoForge and the pack's mod jars, with Will's mods read
+Loads every recipe and item/fluid tag from vanilla, NeoForge and the pack's mod jars, with our mods read
 from their source trees instead of their jars, then reports:
-  - overlaps: a grid (or machine input) that one of Will's recipes and another recipe both match;
+  - overlaps: a grid (or machine input) that one of our recipes and another recipe both match;
   - dupe loops: conversions that come back to the item they started from with more of it;
-  - asymmetric shaped patterns in Will's mods.
-Exits 1 when any overlap or dupe loop involves Will's recipes.
+  - asymmetric shaped patterns in our mods.
+Exits 1 when any overlap or dupe loop involves our recipes.
 
     python3 tools/audit_recipes.py [--fundamentals DIR] [--magic DIR] [--mobs DIR] [--principles DIR]
 """
@@ -562,7 +562,7 @@ def main():
     pack = Pack(load_sources(args))
     model = Model(pack)
     will = [r for r in pack.recipes.values() if r.will]
-    print(f"{len(pack.recipes)} recipes in the pack, {len(will)} of them Will's "
+    print(f"{len(pack.recipes)} recipes in the pack, {len(will)} of them ours "
           f"({len([r for r in will if r.id in model.grid])} crafting-grid, {len([r for r in will if r.id in model.machine])} machine)")
     for kind, ids in sorted(model.unparsed.items()):
         if any(pack.recipes[i].will for i in ids):
@@ -570,7 +570,7 @@ def main():
 
     every = overlaps(pack, model)
     found = [o for o in every if not same_results(pack, o[1], o[2])]
-    print(f"\n{len(found)} overlaps involving Will's recipes")
+    print(f"\n{len(found)} overlaps involving our recipes")
     for kind, a, b in sorted(found):
         print(f"- [{kind}]\n    {describe(pack, a)}\n    {describe(pack, b)}")
     benign = [o for o in every if o not in found]
@@ -579,14 +579,14 @@ def main():
         print(f"- [{kind}] {a} / {b}")
 
     loops = dupe_loops(pack, model)
-    print(f"\n{len(loops)} dupe loops involving Will's recipes")
+    print(f"\n{len(loops)} dupe loops involving our recipes")
     for total, step in sorted(loops, key=lambda x: -x[0]):
         chain = " -> ".join(f"{s[0]} ({s[3].id} x{float(s[2]):g})" for s in step)
         print(f"- x{float(total):g}: {chain} -> {step[0][0]}")
 
     sym = symmetry(pack)
     asym = [s for s in sym if not s[2]]
-    print(f"\n{len(sym)} shaped patterns in Will's mods, {len(asym)} not left-right symmetric")
+    print(f"\n{len(sym)} shaped patterns in our mods, {len(asym)} not left-right symmetric")
     if args.symmetry:
         for recipe, pattern, lr, tb in asym:
             print(f"- {recipe.id}: {'|'.join(pattern)}")

@@ -139,7 +139,7 @@ def hazard(x, y):
     return (226, 178, 26, 255) if (x + y) // 3 % 2 == 0 else (24, 24, 26, 255)
 
 
-# the blast door after Ad Astra's reinforced door, a shade darker and without its windows (Will, 2026-11-28): dark gunmetal plate
+# the blast door after Ad Astra's reinforced door, a shade darker and without its windows: dark gunmetal plate
 GUNMETAL = [(18, 18, 21), (27, 27, 31), (36, 36, 41), (46, 46, 52), (57, 57, 64), (70, 70, 78), (86, 86, 95), (108, 108, 118)]
 
 
