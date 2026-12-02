@@ -1,0 +1,25 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "fundamentals:spodumene_pegmatite"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "fundamentals:raw_spodumene"
+    },
+    {
+      "id": "fundamentals:plagioclase_feldspar"
+    },
+    {
+      "id": "fundamentals:plagioclase_feldspar",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.5
+    }
+  ]
+}

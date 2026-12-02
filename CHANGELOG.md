@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.0-spodumene
+
+- Spodumene is mined as rock, as every modern lithium mine mines it: spodumene ore breaks into lumps of spodumene pegmatite, two or three from the core of a body, one from the edge, and crushing wheels or a millstone free the raw spodumene from them along with the rest of the rock, plagioclase feldspar, quartz and muscovite, and once in fifty a raw columbite. Nothing is picked out by hand. Beryl and columbite pockets still drop their crystals.
+
 ## 0.44.0-flotation
 
 - A bank of flotation cells: cells in a row on one shaft, each a self-aerating tank whose impeller draws its own air, as Denver's and Wemco's do. Pipe in water and the collector, tip in ground ore, and the concentrate comes off the lip. Each cell floats about half of what reaches it, so a longer bank recovers more, up to what the mineral ever floats: galena on creosote 92 per cent, graphite on kerosene 90, bastnäsite on naphthenic acid 70, as at Mountain Pass. What does not rise goes to the tailings. Galena, graphite and bastnäsite no longer float in a basin under a mixer.

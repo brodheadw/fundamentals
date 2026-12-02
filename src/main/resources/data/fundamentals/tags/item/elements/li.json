@@ -15,6 +15,7 @@
     "tfmg:lithium_charge",
     "tfmg:lithium_ingot",
     "tfmg:lithium_nugget",
-    "tfmg:raw_lithium"
+    "tfmg:raw_lithium",
+    "fundamentals:spodumene_pegmatite"
   ]
 }

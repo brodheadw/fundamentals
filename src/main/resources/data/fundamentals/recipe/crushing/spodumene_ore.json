@@ -11,16 +11,27 @@
       "id": "fundamentals:raw_spodumene"
     },
     {
-      "id": "fundamentals:raw_spodumene",
-      "chance": 0.75
+      "id": "fundamentals:plagioclase_feldspar"
+    },
+    {
+      "id": "fundamentals:plagioclase_feldspar",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.5
+    },
+    {
+      "id": "fundamentals:muscovite",
+      "chance": 0.25
+    },
+    {
+      "id": "fundamentals:raw_columbite",
+      "chance": 0.02
     },
     {
       "id": "create:experience_nugget",
       "chance": 0.75
-    },
-    {
-      "id": "minecraft:cobblestone",
-      "chance": 0.125
     }
   ]
 }

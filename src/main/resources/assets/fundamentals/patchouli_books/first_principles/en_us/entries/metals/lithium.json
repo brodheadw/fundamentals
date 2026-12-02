@@ -11,6 +11,11 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Mined as rock",
+      "text": "Spodumene ore is not picked out by hand. A pegmatite runs fifteen to twenty-five per cent spodumene among feldspar, quartz and mica, and Greenbushes, Pilgangoora and Kings Mountain blast it whole and crush it. Mined, spodumene ore breaks into lumps of spodumene pegmatite, two or three from the core of a body, one from its edge. Crushed, a lump frees a raw spodumene, a plagioclase feldspar, sometimes a second, a quartz half the time, now and then a muscovite, and once in fifty a raw columbite, the tantalum Greenbushes was first mined for. None of it is waste."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Two calcined spodumene, 250 mB of sulfuric acid and 500 mB of water, heated, are the acid roast at about 250 °C and the water leach, and give 500 mB of lithium sulfate liquor. Two soda ash in the hot liquor throw down two lithium carbonate, the sodium sulfate staying in solution."
     },
     {
