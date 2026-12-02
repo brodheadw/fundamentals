@@ -29,6 +29,7 @@
     "fundamentals:tourmaline_ore",
     "fundamentals:trona_ore",
     "minecraft:lapis_block",
-    "minecraft:lapis_lazuli"
+    "minecraft:lapis_lazuli",
+    "fundamentals:spodumene_pegmatite"
   ]
 }

@@ -179,6 +179,23 @@ public class MineralTests {
     }
 
     @GameTest(template = "empty")
+    public void spodumeneIsMinedAsRockAndCrushed(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Block ore = BuiltInRegistries.BLOCK.get(Fundamentals.id("spodumene_ore"));
+        var core = ore.defaultBlockState().setValue(ai.gsmc.fundamentals.registry.OreBlock.GRADE, ai.gsmc.fundamentals.registry.OreBlock.Grade.CORE);
+        List<ItemStack> drops = Block.getDrops(core, level, helper.absolutePos(BlockPos.ZERO), null, null, new ItemStack(Items.IRON_PICKAXE));
+        helper.assertTrue(drops.stream().noneMatch(d -> d.is(BuiltInRegistries.ITEM.get(Fundamentals.id("raw_spodumene")))), "no one picks spodumene out by hand");
+        int lumps = drops.stream().filter(d -> d.is(BuiltInRegistries.ITEM.get(Fundamentals.id("spodumene_pegmatite")))).mapToInt(ItemStack::getCount).sum();
+        helper.assertTrue(lumps >= 2 && lumps <= 3, "core ore should break into two or three lumps of pegmatite, got " + lumps);
+        ProcessingRecipe<?, ?> crushing = processing(helper, "fundamentals:crushing/spodumene_pegmatite");
+        for (String freed : new String[] {"fundamentals:raw_spodumene", "fundamentals:plagioclase_feldspar", "minecraft:quartz", "fundamentals:muscovite"}) {
+            helper.assertTrue(gives(crushing, freed), "crushed pegmatite should free " + freed);
+        }
+        helper.assertTrue(gives(processing(helper, "fundamentals:milling/spodumene_pegmatite"), "fundamentals:raw_spodumene"), "a millstone should grind it too");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public void graphiteRunsToAnElectrode(GameTestHelper helper) {
         helper.assertTrue(recipe(helper, "fundamentals:flotation/graphite_concentrate").isPresent(), "graphite should float to concentrate");
         step(helper, "fundamentals:uses/graphite", "fundamentals:graphite_concentrate", "fundamentals:graphite");

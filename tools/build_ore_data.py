@@ -286,6 +286,20 @@ DISPLAY = {"bastnasite": "Bastnäsite", "ion_adsorption_clay": "Ion-Adsorption C
 
 DROPS = {"core": (2, 3, 1.0), "edge": (1, 1, 1.0), "trace": (1, 1, 0.5)}
 
+# Ores mined as rock and crushed, not picked: the mineral is too fine or too lean to sort by hand, as in every modern spodumene mine.
+# Each drops lumps of its ore rock as many as the raw mineral it used to, and a lump crushes to one raw mineral and the rest of the
+# rock, so grade still sets the yield. Coarse and massive ores (galena lodes, magnetite beds, beryl crystals) still drop the mineral.
+CRUSH_FIRST = {
+    # Greenbushes, Pilgangoora and Kings Mountain ore: spodumene in feldspar, quartz and muscovite, a little tantalite in it
+    "spodumene": ("spodumene_pegmatite", [("fundamentals:plagioclase_feldspar", 1.0), ("fundamentals:plagioclase_feldspar", 0.5), ("minecraft:quartz", 0.5),
+                                          ("fundamentals:muscovite", 0.25), ("fundamentals:raw_columbite", 0.02)]),
+}
+
+
+def mined_as(mineral):
+    """What a mined ore block of this mineral drops: the raw mineral, or a lump of its ore rock."""
+    return f"fundamentals:{CRUSH_FIRST[mineral][0]}" if mineral in CRUSH_FIRST else raw_item(mineral)
+
 SILK_TOUCH = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
     {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
 
@@ -306,7 +320,7 @@ def rock_files(name, display, lang):
 
 
 def silk_or_raw(block, mineral, count=1, chance=1.0):
-    raw = {"type": "minecraft:item", "name": raw_item(mineral),
+    raw = {"type": "minecraft:item", "name": mined_as(mineral),
            "functions": [{"function": "minecraft:set_count", "count": count},
                          {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
                           "formula": "minecraft:ore_drops"},
@@ -362,6 +376,15 @@ CRUSHED_ELSEWHERE = {"bauxite"}
 def crushing_files(mineral):
     """A silk-touched ore block crushed as Create crushes iron ore: the raw mineral, a likely second, experience, a little rock."""
     if mineral in CRUSHED_ELSEWHERE:
+        return
+    if mineral in CRUSH_FIRST:
+        lump, rest = CRUSH_FIRST[mineral]
+        freed = [{"id": raw_item(mineral)}] + [{"id": item, "chance": chance} if chance < 1 else {"id": item} for item, chance in rest]
+        crushed = freed + [{"id": "create:experience_nugget", "chance": 0.75}]
+        # a silk-touched block is a lump of edge ore; a millstone gives at most four things, so it keeps the first four
+        for kind, time, source, results in (("crushing", 250, lump, crushed), ("milling", 300, lump, freed[:4]), ("crushing", 250, f"{mineral}_ore", crushed)):
+            write(DATA / f"recipe/{kind}/{source}.json", {"type": f"create:{kind}", "ingredients": [{"item": f"fundamentals:{source}"}],
+                                                       "processing_time": time, "results": results})
         return
     results = [{"id": raw_item(mineral)}, {"id": raw_item(mineral), "chance": 0.75}, {"id": "create:experience_nugget", "chance": 0.75}]
     if mineral not in WHOLE:
