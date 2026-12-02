@@ -1,0 +1,14 @@
+{
+  "type": "fundamentals:flotation",
+  "ingredient": {
+    "item": "fundamentals:raw_graphite"
+  },
+  "result": {
+    "id": "fundamentals:graphite_concentrate",
+    "count": 1
+  },
+  "collector": "tfmg:kerosene",
+  "reagent": 25,
+  "water": 125,
+  "recovery": 0.9
+}

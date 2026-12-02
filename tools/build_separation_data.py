@@ -303,8 +303,7 @@ def chemistry():
     mixing("p507", [fluid("ehehpa", 250), fluid("tfmg:kerosene", 750), item("tfmg:limesand")], [result_fluid("p507", 1000)])
     vat("naphthenic_acid", [fluid("tfmg:heavy_oil", 1000), fluid("caustic_soda", 250), fluid("tfmg:sulfuric_acid", 250)], [result_fluid("naphthenic_acid", 500)],
         ["tfmg:mixing"], folder="mixing")
-    mixing("bastnasite_concentrate", item("bastnasite_dust", 2) + [fluid("minecraft:water", 250), fluid("naphthenic_acid", 100)],
-           [result("bastnasite_concentrate"), {"id": "fundamentals:bastnasite_concentrate", "chance": 0.35}])
+    # bastnäsite is floated in the flotation bank; see recipe/flotation
     for kind, time in (("campfire_cooking", 400), ("smoking", 200)):
         write(RECIPES / f"roasting/roasted_bastnasite_{kind}.json", {"type": f"minecraft:{kind}", "category": "misc", "ingredient": item("bastnasite_concentrate"),
                                                                     "result": {"id": "fundamentals:roasted_bastnasite"}, "experience": 0.1, "cookingtime": time})

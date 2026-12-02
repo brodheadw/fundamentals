@@ -1,0 +1,14 @@
+{
+  "type": "fundamentals:flotation",
+  "ingredient": {
+    "item": "fundamentals:bastnasite_dust"
+  },
+  "result": {
+    "id": "fundamentals:bastnasite_concentrate",
+    "count": 1
+  },
+  "collector": "fundamentals:naphthenic_acid",
+  "reagent": 50,
+  "water": 125,
+  "recovery": 0.7
+}
