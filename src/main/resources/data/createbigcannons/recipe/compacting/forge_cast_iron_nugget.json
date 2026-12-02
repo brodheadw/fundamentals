@@ -9,7 +9,7 @@
   "ingredients": [
     {
       "type": "neoforge:tag",
-      "amount": 16,
+      "amount": 10,
       "tag": "c:molten_cast_iron"
     }
   ],

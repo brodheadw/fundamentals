@@ -5,11 +5,11 @@
       "modid": "chemica"
     }
   ],
-  "type": "tfmg:vat_machine_recipe",
+  "type": "tfmg:vat",
   "allowed_vat_types": [
-    "tfmg:cast_iron_vat",
-    "tfmg:steel_vat",
-    "tfmg:firebrick_lined_vat"
+    "tfmg:cast_iron",
+    "tfmg:steel",
+    "tfmg:fireproof"
   ],
   "ingredients": [
     {
@@ -29,7 +29,7 @@
     }
   ],
   "machines": [
-    "tfmg:mixing"
+    "tfmg:mixer"
   ],
   "min_size": 1,
   "processing_time": 300,

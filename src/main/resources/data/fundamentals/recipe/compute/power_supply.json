@@ -14,7 +14,7 @@
       "tag": "c:wires/copper"
     },
     "C": {
-      "item": "tfmg:capacitor_item"
+      "item": "tfmg:capacitor"
     },
     "T": {
       "item": "tfmg:electromagnetic_coil"

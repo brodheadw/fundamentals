@@ -67,7 +67,7 @@ MAGNET_ALLOYS = {"neodymium_iron_boron": ("ingot", "plate"), "dysprosium_neodymi
 MAGNET_GRADES = ("NdFeB", "Dy-NdFeB", "SmCo", "Alnico", "Steel")
 MAGNETS = {f"{alloy}_magnet": f"{grade} Magnet" for alloy, grade in zip(MAGNET_ALLOYS, MAGNET_GRADES)}
 MAGNET_MACHINES = {"electric_motor": "sequenced_assembly/motor", "generator": "sequenced_assembly/generator", "stator": "mechanical_crafting/stator",
-                   "electric_pump": "crafting/materials/electric_pump", "voltmeter": "crafting/materials/voltmeter"}
+                   "electric_pump": "electric_pump", "voltmeter": "crafting/materials/voltmeter"}
 MAGNET_PATTERNS = {"electric_pump": ["QCQ", "MPM", "KWK"], "stator": ["CM MC", "MCSCM", "AAWAA"]}
 BLOCKS = {"clarifier_sludge_block": "Clarifier Tailings", "red_mud_block": "Bauxite Residue", "phosphogypsum_block": "Phosphogypsum Stack", "jarosite_block": "Jarosite Pond",
           "waste_canister": "Waste Canister", "bismuth_crystal": "Bismuth Crystal"}
@@ -352,13 +352,14 @@ def iron():
 # The Factory's blast furnace made steel straight from ore; a blast furnace makes pig iron, and steel is made from that.
 BLAST_FURNACE = {"steel": ("crushed_iron", item("create:crushed_raw_iron"), 1), "steel_from_raw_iron": ("raw_iron", item("minecraft:raw_iron"), 1),
                  "steel_from_dust": ("iron_dust", tag("c:dusts/iron"), 1)}
-PIG_IRON_PER_ORE = 216
+# TFMG Community Edition counts 90 mB to an ingot, as Create Big Cannons does, and 80 mB of slag to a furnace charge
+PIG_IRON_PER_ORE = 135
 # Lump ore goes into a blast furnace as it comes, crushing only sizes it: each melts to its iron, hematite and magnetite near
 # seven tenths iron, goethite a little less and siderite, the carbonate, under half.
 RAW_IRON_ORES = {"hematite": 216, "magnetite": 216, "goethite": 192, "siderite": 144}
 # Iron dust is a ground ingot, not ore: it melts back to an ingot's worth, which puddles with its fettling to no more iron than went in.
-PIG_IRON_PER_INGOT = 144
-CONVERTER = {"pig_iron": 288, "air": 500, "steel": 252, "slag": 72, "gas": 100}
+PIG_IRON_PER_INGOT = 90
+CONVERTER = {"pig_iron": 180, "air": 500, "steel": 158, "slag": 40, "gas": 100}
 PUDDLED = 3
 
 
@@ -369,13 +370,13 @@ def steel():
         disabled(TFMG / f"industrial_blasting/{theirs}.json")
         write(USES / f"pig_iron_from_{name}.json", {
             "type": "tfmg:industrial_blasting", "hot_air_usage": 20 * lumps, "processing_time": 20 * lumps, "ingredients": ore + tag("tfmg:flux"),
-            "results": [result_fluid("molten_pig_iron", (PIG_IRON_PER_INGOT if name == "iron_dust" else PIG_IRON_PER_ORE) * lumps), result_fluid("tfmg:molten_slag", 144 * lumps),
+            "results": [result_fluid("molten_pig_iron", (PIG_IRON_PER_INGOT if name == "iron_dust" else PIG_IRON_PER_ORE) * lumps), result_fluid("tfmg:molten_slag", 80 * lumps),
                         result_fluid("tfmg:furnace_gas", 200 * lumps)]})
     for ore, pig_iron in RAW_IRON_ORES.items():
         write(USES / f"pig_iron_from_raw_{ore}.json", {
             "type": "tfmg:industrial_blasting", "hot_air_usage": 20, "processing_time": 20, "ingredients": item(f"raw_{ore}") + tag("tfmg:flux"),
-            "results": [result_fluid("molten_pig_iron", pig_iron), result_fluid("tfmg:molten_slag", 144), result_fluid("tfmg:furnace_gas", 200)]})
-    write(USES / "cast_iron_from_pig_iron.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_pig_iron", 144)], "processing_time": 200,
+            "results": [result_fluid("molten_pig_iron", pig_iron), result_fluid("tfmg:molten_slag", 80), result_fluid("tfmg:furnace_gas", 200)]})
+    write(USES / "cast_iron_from_pig_iron.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_pig_iron", 90)], "processing_time": 200,
                                                   "results": [{"id": "tfmg:cast_iron_ingot"}]})
     # Bessemer's converter needs no fuel: the air burning out the silicon and carbon keeps the bath molten, so no heat and no stirrer.
     write(USES / "bessemer_steel.json", {
@@ -390,7 +391,7 @@ def steel():
     tag_file(DATA / "tags/item/fettling.json", ["fundamentals:raw_hematite", "fundamentals:rusty_iron_ingot"])
     fettling = tag("fundamentals:fettling")
     mixing("puddling", item("tfmg:cast_iron_ingot", 2) + fettling, [result("puddle_ball"), result("tfmg:slag")], "superheated")
-    mixing("puddling_molten", [fluid("molten_pig_iron", 288)] + fettling, [result("puddle_ball"), result("tfmg:slag")], "superheated")
+    mixing("puddling_molten", [fluid("molten_pig_iron", 180)] + fettling, [result("puddle_ball"), result("tfmg:slag")], "superheated")
     write(USES / "shingling.json", {"type": "create:pressing", "ingredients": item("puddle_ball"),
                                     "results": [{"id": "minecraft:iron_ingot", "count": PUDDLED}]})
     write(USES / "shingling_by_hand.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
@@ -412,11 +413,11 @@ def zinc():
     # the retort: zinc oxide and charcoal reduce at about 1,100 °C, a lit blaze burner's heat, above zinc's 907 °C boil, so the zinc comes off as vapour with
     # the carbon monoxide and is caught as liquid in the condenser, then cast; cadmium, boiling lower still, comes over first
     mixing("zinc_ingot", item("zinc_oxide") + item("minecraft:charcoal"),
-           [result_fluid("molten_zinc", 144), result_fluid("tfmg:furnace_gas", 100), {"id": "fundamentals:cadmium_sponge", "chance": 0.1}], "heated")
-    write(USES / "zinc_ingot_from_molten_zinc.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_zinc", 144)], "processing_time": 100,
+           [result_fluid("molten_zinc", 90), result_fluid("tfmg:furnace_gas", 100), {"id": "fundamentals:cadmium_sponge", "chance": 0.1}], "heated")
+    write(USES / "zinc_ingot_from_molten_zinc.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_zinc", 90)], "processing_time": 100,
                                                       "results": [result("create:zinc_ingot")]})
     # the condenser's zinc is ladled into moulds; a press over a basin casts it too, so brass does not wait on The Factory's casting basin
-    write(USES / "zinc_ingot_from_molten_zinc_pressed.json", {"type": "create:compacting", "ingredients": [fluid("molten_zinc", 144)],
+    write(USES / "zinc_ingot_from_molten_zinc_pressed.json", {"type": "create:compacting", "ingredients": [fluid("molten_zinc", 90)],
                                                               "results": [result("create:zinc_ingot")]})
     for path in ("smelting/zinc_ingot_from_crushed", "smelting/zinc_ingot_from_ore", "smelting/zinc_ingot_from_raw_ore", "blasting/zinc_ingot_from_crushed",
                  "blasting/zinc_ingot_from_ore", "blasting/zinc_ingot_from_raw_ore", "splashing/crushed_raw_zinc"):
@@ -463,7 +464,7 @@ def tin():
     write(TFMG / "sequenced_assembly/unfinished_circuit_board.json", {
         "type": "create:sequenced_assembly", "ingredient": {"item": "tfmg:etched_circuit_board"}, "loops": 4, "results": [{"id": "tfmg:circuit_board"}],
         "sequence": [{"type": "create:deploying", "ingredients": [board, {"item": part}], "results": [{"id": "tfmg:unfinished_circuit_board"}]}
-                     for part in ("tfmg:capacitor_item", "tfmg:resistor", "tfmg:transistor_item", "tfmg:resistor", "fundamentals:solder")],
+                     for part in ("tfmg:capacitor", "tfmg:resistor", "tfmg:transistor", "tfmg:resistor", "fundamentals:solder")],
         "transitional_item": {"id": "tfmg:unfinished_circuit_board"}})
 
 
@@ -477,8 +478,9 @@ def tfmg_ores():
                                                                      "ingredients": [{"item": raw}], "result": {"id": f"fundamentals:raw_{mineral}"}})
     with zipfile.ZipFile(TFMG_JAR) as jar:
         for entry in jar.namelist():
+            # lead, lithium and nickel come out of their own chains here, never straight out of a furnace, from whatever ore or tag
             if entry.startswith(("data/tfmg/recipe/smelting/", "data/tfmg/recipe/blasting/")) and entry.endswith(".json") \
-                    and json.loads(jar.read(entry))["ingredient"].get("item") in TFMG_RAW:
+                    and json.loads(jar.read(entry)).get("result", {}).get("id") in {f"tfmg:{metal}_ingot" for metal in TFMG_ORES}:
                 disabled(TFMG / entry[len("data/tfmg/recipe/"):])
 
 
@@ -491,7 +493,8 @@ def rocks():
         crushing(f"{rock}_recycling", {"tag": f"create:stone_types/{rock}"}, results)
     for name, ingredient in (("tuff", {"item": "minecraft:tuff"}), ("tuff_recycling", {"tag": "create:stone_types/tuff"})):
         crushing(name, ingredient, [{"id": "minecraft:flint", "chance": 0.25}], 350)
-    write(CREATE / "crushing/galena.json", {"type": "create:crushing", "ingredients": [{"item": "tfmg:galena"}],
+    # TFMG Community Edition crushes its galena in its own namespace, to crushed lead; ours frees the mineral
+    write(TFMG / "crushing/galena.json", {"type": "create:crushing", "ingredients": [{"item": "tfmg:galena"}],
                                             "results": [{"id": "fundamentals:raw_galena", "chance": 0.4}]})
     write(CREATE / "splashing/gravel.json", {"type": "create:splashing", "ingredients": [{"item": "minecraft:gravel"}],
                                              "results": [{"id": "minecraft:flint", "chance": 0.25}, {"id": "fundamentals:raw_magnetite", "chance": 0.02}]})
@@ -547,10 +550,10 @@ def alloys():
     mixing("molybdenum_steel", item("molybdenum_oxide") + tag("c:storage_blocks/steel", 6), [result("molybdenum_steel_ingot", 54)], "superheated")
     mixing("mcraly_powder", item("tfmg:nickel_ingot", 4) + item("cobalt_ingot", 2) + item("chromium_ingot") + tag("c:ingots/aluminum") + item("yttrium_nugget")
            + argon(), [result("mcraly_powder", 8)], "superheated")
-    shaped(TFMG / "turbine_blade.json", ["IYI", "ISI", "IBI"],
+    shaped(TFMG / "crafting/turbine_blade.json", ["IYI", "ISI", "IBI"],
            {"S": {"item": "create:shaft"}, "I": {"tag": "c:plates/superalloy"}, "Y": {"item": "fundamentals:yttria_stabilised_zirconia"},
             "B": {"item": "fundamentals:mcraly_powder"}},
-           {"count": 1, "id": "tfmg:turbine_blade", "components": {"tfmg:fuel_tags": {"kerosene": "c:kerosene"}, "tfmg:fuels": {"kerosene": "Kerosene"}}})
+           {"count": 1, "id": "tfmg:turbine_blade"})
     write(TFMG / "item_application/heavy_machinery_casing.json", {"type": "create:item_application",
           "ingredients": [{"item": "tfmg:steel_casing"}, {"tag": "c:plates/molybdenum_steel"}], "results": [{"id": "tfmg:heavy_machinery_casing"}]})
 
@@ -566,7 +569,7 @@ def silicon():
     write(USES / "metallurgical_silicon.json", {
         "type": "tfmg:vat_machine_recipe", "allowed_vat_types": ["tfmg:firebrick_lined_vat"], "min_size": 1, "processing_time": 200,
         "machines": ["tfmg:graphite_electrode"] * 3, "ingredients": tag("c:gems/quartz", 3) + [[{"item": "tfmg:coal_coke"}, {"item": "minecraft:charcoal"}]],
-        "results": [result_fluid("tfmg:liquid_silicon", 144), result_fluid("tfmg:furnace_gas", 250)]})
+        "results": [result_fluid("tfmg:liquid_silicon", 90), result_fluid("tfmg:furnace_gas", 250)]})
     disabled(TFMG / "industrial_blasting/silicon.json")
     write(ASSETS.parent / "tfmg/lang/en_us.json", {"item.tfmg.silicon_ingot": "Metallurgical Silicon"})
     mixing("crude_trichlorosilane", item("tfmg:silicon_ingot") + [fluid("chlorine", 750), fluid("tfmg:hydrogen", 250)],
@@ -593,7 +596,7 @@ def semiconductors():
     unfinished = {"item": "tfmg:unfinished_transistor"}
     write(USES / "transistor_from_germanium.json", {
         "type": "create:sequenced_assembly", "ingredient": {"item": "tfmg:plastic_sheet"}, "loops": 1,
-        "results": [{"id": "tfmg:transistor_item", "count": 4}], "transitional_item": {"id": "tfmg:unfinished_transistor"},
+        "results": [{"id": "tfmg:transistor", "count": 4}], "transitional_item": {"id": "tfmg:unfinished_transistor"},
         "sequence": [{"type": "create:deploying", "ingredients": [unfinished, part], "results": [{"id": "tfmg:unfinished_transistor"}]}
                      for part in ({"tag": "c:nuggets/germanium"}, {"tag": "c:nuggets/indium"}, {"tag": "c:nuggets/indium"}, {"tag": "c:wires/copper"})]})
 
@@ -887,7 +890,7 @@ def niobium_tantalum():
     mixing("superalloy_with_tantalum", *superalloy(item("tantalum_nugget"), 9), "superheated")
     unfinished = {"item": "tfmg:unfinished_capacitor"}
     write(USES / "tantalum_capacitor.json", {
-        "type": "create:sequenced_assembly", "ingredient": {"tag": "c:nuggets/tantalum"}, "loops": 1, "results": [{"id": "tfmg:capacitor_item", "count": 4}],
+        "type": "create:sequenced_assembly", "ingredient": {"tag": "c:nuggets/tantalum"}, "loops": 1, "results": [{"id": "tfmg:capacitor", "count": 4}],
         "sequence": [{"type": "create:deploying", "ingredients": [unfinished, part], "results": [{"id": "tfmg:unfinished_capacitor"}]}
                      for part in ({"item": "fundamentals:raw_pyrolusite"}, {"item": "fundamentals:graphite"}, {"tag": "c:nuggets/silver"})],
         "transitional_item": {"id": "tfmg:unfinished_capacitor"}})
@@ -1038,7 +1041,7 @@ def aluminium():
                                   "result": {"id": "fundamentals:alumina"}, "experience": 0.2, "cookingtime": 100})
     mixing("cryolite", item("aluminium_hydroxide") + [fluid("hydrofluoric_acid", 500), fluid("caustic_soda", 250)], [result("cryolite", 2)])
     mixing("cryolite_from_soda_ash", item("aluminium_hydroxide") + item("soda_ash") + [fluid("hydrofluoric_acid", 500)], [result("cryolite", 2)])
-    disabled(TFMG / "vat_machine_recipe/aluminum.json")
+    disabled(TFMG / "vat/aluminum.json")
     pgm_vat("aluminium_ingot", item("alumina", 2) + item("cryolite") + item("tfmg:coal_coke"),
             [result("tfmg:aluminum_ingot"), {"id": "fundamentals:cryolite", "chance": 0.95}, result_fluid("tfmg:carbon_dioxide", 250)],
             machines=("tfmg:graphite_electrode", "tfmg:graphite_electrode"), folder=USES)
@@ -1080,7 +1083,7 @@ def thorium():
 
 def lead_and_zinc_sinks():
     # synthetic rubber is a polymer: ethylene and propylene joined over a Ziegler-Natta catalyst to EPDM, cured with sulfur and zinc oxide
-    write(TFMG / "vat_machine_recipe/rubber.json", {
+    write(TFMG / "vat/rubber.json", {
         "type": "tfmg:vat_machine_recipe", "allowed_vat_types": ["tfmg:steel_vat", "tfmg:firebrick_lined_vat"],
         "heat_requirement": "heated", "machines": ["tfmg:mixing"], "min_size": 1,
         "ingredients": [{"item": "tfmg:sulfur_dust"}] + item("zinc_oxide") + item("ziegler_natta_catalyst") + [fluid("tfmg:ethylene", 125), fluid("tfmg:propylene", 125)],
@@ -1157,7 +1160,7 @@ def batteries():
 def plastics():
     mixing("ziegler_natta_catalyst", [fluid("titanium_tetrachloride", 250)] + argon() + item("aluminium_powder"), [result("ziegler_natta_catalyst", 4)], "heated")
     for olefin in ("ethylene", "propylene"):
-        write(TFMG / f"vat_machine_recipe/plastic_from_{olefin}.json", {
+        write(TFMG / f"vat/plastic_from_{olefin}.json", {
             "type": "tfmg:vat_machine_recipe", "allowed_vat_types": ["tfmg:steel_vat", "tfmg:firebrick_lined_vat"],
             "heat_requirement": "heated", "machines": ["tfmg:mixing"], "min_size": 1,
             "ingredients": [fluid(f"tfmg:{olefin}", 500)] + item("ziegler_natta_catalyst"),
@@ -1172,8 +1175,8 @@ def plastics():
     write(DATA / "tags/item/plastic_sheets.json", {"replace": False, "values": ["fundamentals:pvc_sheet", "tfmg:plastic_sheet"] + optional(CHEMICA_SHEETS)})
     tag_file(DATA / "tags/item/plastic_blocks.json", ["tfmg:plastic_block"] + [f"fundamentals:{name}" for name in PLASTIC_BLOCKS])
     sheets = {"I": {"tag": "fundamentals:plastic_sheets"}}
-    shaped(TFMG / "crafting/materials/plastic_pipe.json", ["   ", "III", "   "], sheets, {"count": 4, "id": "tfmg:plastic_pipe"})
-    shaped(TFMG / "crafting/materials/plastic_pipe_vertical.json", ["I", "I", "I"], sheets, {"count": 4, "id": "tfmg:plastic_pipe"})
+    shaped(TFMG / "plastic_pipe.json", ["   ", "III", "   "], sheets, {"count": 4, "id": "tfmg:plastic_pipe"})
+    shaped(TFMG / "plastic_pipe_vertical.json", ["I", "I", "I"], sheets, {"count": 4, "id": "tfmg:plastic_pipe"})
     for dye in DYES:
         shaped(PLASTICS / f"{dye}_plastic_block.json", ["BBB", "BDB", "BBB"], {"B": {"tag": "fundamentals:plastic_blocks"}, "D": {"tag": f"c:dyes/{dye}"}},
                {"count": 8, "id": f"fundamentals:{dye}_plastic_block"})
@@ -1231,9 +1234,9 @@ def cement():
     mixing("slag_cement", item("cement_clinker", 4) + item("tfmg:slag", 4) + tag("c:dusts/gypsum"), [result("tfmg:cement", 8)])
     disabled(TFMG / "mixing/cement.json")
     with zipfile.ZipFile(TFMG_JAR) as jar:
-        concrete = json.loads(jar.read("data/tfmg/recipe/vat_machine_recipe/concrete.json"))
+        concrete = json.loads(jar.read("data/tfmg/recipe/vat/concrete.json"))
     concrete["ingredients"] = [{"item": "tfmg:cement"} if i == {"item": "tfmg:limesand"} else i for i in concrete["ingredients"]]
-    write(TFMG / "vat_machine_recipe/concrete.json", concrete)
+    write(TFMG / "vat/concrete.json", concrete)
     shaped(USES / "phosphogypsum_block.json", ["###", "###", "###"], {"#": {"item": "fundamentals:phosphogypsum"}}, {"count": 1, "id": "fundamentals:phosphogypsum_block"})
 
 
@@ -1304,16 +1307,16 @@ def bismuth():
     for kind, time in (("smelting", 200), ("blasting", 100)):
         write(USES / f"bismuth_ingot_from_native_{kind}.json", {"type": f"minecraft:{kind}", "category": "misc", "ingredient": {"item": "fundamentals:raw_native_bismuth"},
                                                                 "result": result("bismuth_ingot"), "experience": 0.1, "cookingtime": time})
-    mixing("molten_bismuth", tag("c:ingots/bismuth"), [result_fluid("molten_bismuth", 144)], "heated")
+    mixing("molten_bismuth", tag("c:ingots/bismuth"), [result_fluid("molten_bismuth", 90)], "heated")
     # Left alone in a casting basin, the melt freezes from the edges in, and the faces outgrow their centres: a hopper crystal.
-    write(USES / "bismuth_crystal.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_bismuth", 144)], "processing_time": 600,
+    write(USES / "bismuth_crystal.json", {"type": "tfmg:casting", "ingredients": [fluid("molten_bismuth", 90)], "processing_time": 600,
                                           "results": [result("bismuth_crystal")]})
     mixing("solder_from_bismuth", tag("c:ingots/tin") + tag("c:ingots/bismuth"), [result("solder", 8)], "heated")
 
 
 def air_separation():
     # The Factory spins its neon out of 1,000 mB of air in a centrifuge vat; argon and oxygen come out of the same air in the same vat, so one recipe gives all three.
-    write(TFMG / "vat_machine_recipe/neon.json", {
+    write(TFMG / "vat/neon.json", {
         "type": "tfmg:vat_machine_recipe", "ingredients": [fluid("tfmg:air", 1000)], "machines": ["tfmg:centrifuge"], "min_size": 1, "processing_time": 10,
         "results": [{"id": "tfmg:neon", "amount": 1}, {"id": "fundamentals:argon", "amount": 9}, {"id": "fundamentals:oxygen", "amount": 209}]})
 
@@ -1329,10 +1332,10 @@ def tfmg_fidelity():
             coking["results"] = [{**r, "id": "tfmg:furnace_gas"} if r.get("id") == "tfmg:carbon_dioxide" else r for r in coking["results"]]
             write(TFMG / f"coking/{name}.json", coking)
         # an electric arc furnace melts scrap and sponge iron, not ore: ore goes through the blast furnace first
-        arc = read("vat_machine_recipe/arc_furnace_steel")
+        arc = read("vat/arc_furnace_steel")
         arc["ingredients"] = tag("c:ingots/iron") + tag("tfmg:flux")
-        arc["results"] = [{"id": "tfmg:molten_steel", "amount": 144}, {"id": "tfmg:slag", "chance": 0.5}]
-        write(TFMG / "vat_machine_recipe/arc_furnace_steel.json", arc)
+        arc["results"] = [{"id": "tfmg:molten_steel", "amount": 90}, {"id": "tfmg:slag", "chance": 0.5}]
+        write(TFMG / "vat/arc_furnace_steel.json", arc)
         # a bag of cement binds about one block of concrete with its sand and gravel, as the vat's does, not sixteen
         for name in ("concrete_mixture", "concrete_mixture_from_slag"):
             mixture = read(f"mixing/{name}")
@@ -1342,9 +1345,9 @@ def tfmg_fidelity():
         sulfate = read("mixing/copper_sulfate")
         write(TFMG / "mixing/copper_sulfate.json", {**sulfate, "ingredients": sulfate["ingredients"] + [fluid("tfmg:air", 250)]})
         # copper is etched by an oxidising acid: cupric chloride in hydrochloric acid, kept up with air
-        etch = read("vat_machine_recipe/etched_circuit_board")
+        etch = read("vat/etched_circuit_board")
         etch["ingredients"] = item("tfmg:coated_circuit_board") + [fluid("hydrochloric_acid", 250), fluid("tfmg:air", 250)]
-        write(TFMG / "vat_machine_recipe/etched_circuit_board.json", etch)
+        write(TFMG / "vat/etched_circuit_board.json", etch)
     # engine coolant is ethylene glycol: ethylene and air over silver to ethylene oxide, hydrated with water. Three fluids, so a vat.
     disabled(TFMG / "mixing/cooling_fluid.json")
     pgm_vat("cooling_fluid", item("silver_nugget") + [fluid("tfmg:ethylene", 500), fluid("tfmg:air", 500), fluid("minecraft:water", 500)],

@@ -1,12 +1,8 @@
 {
-  "type": "tfmg:vat_machine_recipe",
-  "allowed_vat_types": [
-    "tfmg:steel_vat",
-    "tfmg:firebrick_lined_vat"
-  ],
+  "type": "tfmg:vat",
   "ingredients": [
     {
-      "item": "minecraft:sand"
+      "tag": "c:sands/colorless"
     },
     {
       "item": "minecraft:gravel"
@@ -21,12 +17,12 @@
     }
   ],
   "machines": [
-    "tfmg:mixing"
+    "tfmg:mixer"
   ],
   "min_size": 1,
   "results": [
     {
-      "amount": 1000,
+      "amount": 32000,
       "id": "tfmg:liquid_concrete"
     }
   ]

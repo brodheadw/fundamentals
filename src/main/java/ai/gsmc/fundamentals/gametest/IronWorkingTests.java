@@ -236,7 +236,7 @@ public class IronWorkingTests {
         helper.setBlock(basinPos, AllBlocks.BASIN.getDefaultState());
         BasinBlockEntity basin = helper.getBlockEntity(basinPos);
         IFluidHandler tanks = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(basinPos), Direction.UP);
-        helper.assertTrue(tanks.fill(new FluidStack(Separation.fluid("molten_pig_iron"), 288), IFluidHandler.FluidAction.EXECUTE) == 288
+        helper.assertTrue(tanks.fill(new FluidStack(Separation.fluid("molten_pig_iron"), 180), IFluidHandler.FluidAction.EXECUTE) == 180
                 && tanks.fill(new FluidStack(fluid("tfmg:air"), 500), IFluidHandler.FluidAction.EXECUTE) == 500, "the basin should take pig iron and air");
         var blown = helper.getLevel().getRecipeManager().byKey(Fundamentals.id("uses/blown_iron")).orElseThrow().value();
         helper.assertTrue(BasinRecipe.match(basin, blown) && BasinRecipe.apply(basin, blown), "pig iron and air should blow with no burner under the basin");
@@ -251,7 +251,7 @@ public class IronWorkingTests {
         helper.setBlock(pos, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tfmg:cast_iron_chemical_vat")));
         helper.runAfterDelay(5, () -> {
             IFluidHandler tanks = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), Direction.UP);
-            helper.assertTrue(tanks.fill(new FluidStack(Separation.fluid("molten_pig_iron"), 288), IFluidHandler.FluidAction.EXECUTE) == 288
+            helper.assertTrue(tanks.fill(new FluidStack(Separation.fluid("molten_pig_iron"), 180), IFluidHandler.FluidAction.EXECUTE) == 180
                     && tanks.fill(new FluidStack(fluid("tfmg:air"), 500), IFluidHandler.FluidAction.EXECUTE) == 500, "the vat should take pig iron and air");
             var items = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(pos), Direction.UP);
             helper.assertTrue(items.insertItem(0, new ItemStack(item("tfmg:limesand")), false).isEmpty(), "the vat should take a limesand");
@@ -260,7 +260,7 @@ public class IronWorkingTests {
                 for (int i = 0; i < tanks.getTanks(); i++) {
                     steel += tanks.getFluidInTank(i).is(fluid("tfmg:molten_steel")) ? tanks.getFluidInTank(i).getAmount() : 0;
                 }
-                helper.assertTrue(steel == 252, "the converter should have blown 252 mB of steel, not " + steel);
+                helper.assertTrue(steel == 158, "the converter should have blown 158 mB of steel, not " + steel);
             });
         });
     }

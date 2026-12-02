@@ -42,16 +42,13 @@ public class TakeoverTests {
         var registries = helper.getLevel().registryAccess();
         Registry<PlacedFeature> features = registries.registryOrThrow(Registries.PLACED_FEATURE);
         var plains = registries.registryOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).getGenerationSettings().features();
-        for (String ore : new String[] {"tfmg:lead_ore", "tfmg:lithium_ore", "tfmg:nickel_ore", "tfmg:oil_deposit", "tfmg:tfmg_striated_ores_overworld"}) {
-            ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.parse(ore));
-            helper.assertTrue(features.containsKey(key), ore + " is no longer a feature of The Factory Must Grow; our override names the wrong thing");
+        for (var ore : java.util.Map.of("tfmg:lead_ore", false, "tfmg:lithium_ore", false, "tfmg:nickel_ore", false, "tfmg:galena", false,
+                "tfmg:bauxite", false, "tfmg:lignite", true, "tfmg:oil_deposit", true).entrySet()) {
+            ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.parse(ore.getKey()));
+            helper.assertTrue(features.containsKey(key), ore.getKey() + " is no longer a feature of The Factory Must Grow; our override names the wrong thing");
             boolean placed = plains.stream().anyMatch(step -> step.stream().anyMatch(feature -> feature.is(key)));
-            helper.assertTrue(placed == !ore.endsWith("_ore"), ore + (placed ? " still generates" : " no longer generates") + " in the plains");
+            helper.assertTrue(placed == ore.getValue(), ore.getKey() + (placed ? " still generates" : " no longer generates") + " in the plains");
         }
-        String layers = ConfiguredFeature.DIRECT_CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, registries),
-                registries.registryOrThrow(Registries.CONFIGURED_FEATURE).get(ResourceLocation.parse("tfmg:tfmg_striated_ores_overworld"))).getOrThrow().toString();
-        helper.assertTrue(layers.contains("tfmg:lignite") && !layers.contains("tfmg:galena") && !layers.contains("tfmg:bauxite"),
-                "The Factory's striated layers should keep lignite and lose galena and bauxite");
         helper.succeed();
     }
 

@@ -232,7 +232,7 @@ def steel():
         "A blast furnace does not make steel. Coke burning in a hot blast reduces the ore as it sinks down the stack, and the iron melts, and iron that melts "
         "against coke dissolves carbon: three and a half to four and a half per cent of it, and silicon from the ash. What runs out of the hearth is pig iron, "
         "named for the sand beds it was cast in, a sow feeding a row of pigs. It is hard and brittle and cannot be forged.", "Pig iron") + pages_of(
-        f"Crushed iron ore and a limesand in The Factory Must Grow's blast furnace give {PIG_IRON_PER_ORE} mB of molten pig iron, 144 mB of molten slag and furnace gas; "
+        f"Crushed iron ore and a limesand in The Factory Must Grow's blast furnace give {PIG_IRON_PER_ORE} mB of molten pig iron, 80 mB of molten slag and furnace gas; "
         "a raw iron lump, twice as much. That is half as much iron again as a bloomery gets from the same ore. A bloomery never melts its iron and loses much of it "
         "to the slag as iron oxide; the blast furnace's lime slag carries almost none, and nearly all the iron goes into the pig (Tylecote, A History of Metallurgy).") + pages_of(
         "Pig iron goes three ways: cast as it is, puddled to wrought iron, or blown to steel. Sources: Tylecote, A History of Metallurgy (2nd ed., 1992); "
@@ -241,7 +241,7 @@ def steel():
         "Run into a mould, pig iron is cast iron, and it casts where steel will not: at four per cent carbon it melts nearly 400 °C lower than pure iron and "
         "runs thin into every corner of the mould. In grey iron the carbon comes out as flakes of graphite, which make it machine cleanly and damp vibration "
         "and make it weak in tension: good for pipes, cylinders, frames, flywheels and machine beds, bad for anything that has to bend.", "Cast iron") + pages_of(
-        "The Factory Must Grow's casting basin casts 144 mB of pig iron to a cast iron ingot, and its cast iron pipes, tanks, frames, flywheels and blast furnace "
+        "The Factory Must Grow's casting basin casts 90 mB of pig iron to a cast iron ingot, and its cast iron pipes, tanks, frames, flywheels and blast furnace "
         "come from that. Before there is a blast furnace the first comes from a bloomery overcharged, two charcoal to every ore, which runs hot and is tapped "
         "as pigs of cast iron (see The bloomery)."), 1)
     entry("steel", "puddling", "Puddling", "fundamentals:puddle_ball", pages_of(
@@ -250,7 +250,7 @@ def steel():
         "the carbon out as bubbling carbon monoxide, and as the carbon goes the melting point climbs past the furnace's heat and the iron comes to nature, "
         "thickening to a pasty mass he gathers into balls (Gale, Iron and Steel).", "Puddling") + pages_of(
         "Joseph Hall's wet puddling, pig boiling, fed the bath more oxide, roasted cinder and hammer scale, which the boil reduces back to iron, so it lost far less "
-        "than Cort's dry hearth. Here two cast iron ingots, or 288 mB of molten pig iron, and an iron oxide to fettle with, a raw hematite or a rusty iron ingot, "
+        "than Cort's dry hearth. Here two cast iron ingots, or 180 mB of molten pig iron, and an iron oxide to fettle with, a raw hematite or a rusty iron ingot, "
         "under a mixer over a superheated burner make a puddle ball and a slag, the tap cinder. Rust is iron oxide, so a rusty ingot is just what a puddler wants, and its iron comes back.") + pages_of(
         f"The ball comes out of the furnace still full of liquid slag. Shingling squeezes it out: a press, or the smithing hammer by hand, beats a ball into {NUMBERS[PUDDLED]} "
         "iron ingots of wrought iron, under a tenth of a per cent carbon with threads of slag through it. From the ore that is a third to a half again what the bloomery gives, "
@@ -948,7 +948,7 @@ def metals():
         "UNEP, Global Mercury Assessment 2018, artisanal and small-scale gold mining.", "Sources"), 20)
     entry("metals", "silicon", "Silicon", "tfmg:silicon_ingot", pages_of(
         "Silicon is never found free: it is quartz, and it is won from quartz the way ferrochrome is won from chromite, in a submerged-arc furnace, three graphite electrodes sunk in a charge of quartz and carbon "
-        "and the arc at about 2,000 °C between them. Three quartz and a coal coke or a charcoal in a firebrick-lined vat between three graphite electrodes give 144 mB of liquid silicon, an ingot's worth, "
+        "and the arc at about 2,000 °C between them. Three quartz and a coal coke or a charcoal in a firebrick-lined vat between three graphite electrodes give 90 mB of liquid silicon, an ingot's worth, "
         "and 250 mB of carbon dioxide, the carbon monoxide burning off the top of the charge. The furnace is tapped and the silicon cast: a casting basin makes an ingot of metallurgical silicon, about 98 per cent pure.", "Silicon") + pages_of(
         "Real furnaces run the carbon as a blend of coal, coke, charcoal and wood chips, the wood keeping the charge open for the gas, and take some 12 MWh a tonne (Schei, Tuset and Tveit, Production of High Silicon Alloys). "
         "A blast furnace cannot do it: at its heat silica gives at most a lean ferrosilicon, so The Factory's blast furnace no longer melts silicon out of quartz. "
@@ -1045,7 +1045,7 @@ def metals():
         "Native bismuth melts at 271 °C, so a furnace sweats it out of its rock, as Saxon miners liquated it in iron pipes over a wood fire.", "Smelting") + pages_of(
         "Bismuth sits next to lead in the periodic table and is nearly as dense, with little of its poison, so it replaces lead. Tin and bismuth melt together at 138 °C, the eutectic Sn42Bi58: "
         "a tin and a bismuth ingot, heated, make eight solder, as tin and lead do, for low-temperature lead-free soldering.", "Solder") + pages_of(
-        "An ingot melts in a heated basin to 144 mB of molten bismuth. Poured into a casting basin and left alone, it freezes from the edges in, and the edges of each face grow faster than the middle, "
+        "An ingot melts in a heated basin to 90 mB of molten bismuth. Poured into a casting basin and left alone, it freezes from the edges in, and the edges of each face grow faster than the middle, "
         "so the crystal grows as stepped square spirals round a hollow, a hopper crystal. Thirty seconds undisturbed give a bismuth crystal. Its colours are an oxide film a few hundred nanometres thick, "
         "coloured as a soap bubble is, by interference: gold where thin, then magenta, blue and green as it thickens.", "Hopper crystals") + pages_of(
         "Sources: USGS, Mineral Commodity Summaries 2025, Bismuth; Ullmann's Encyclopedia of Industrial Chemistry, \"Bismuth, Bismuth Alloys, and Bismuth Compounds\"; "

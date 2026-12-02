@@ -8,10 +8,44 @@ DATA = RESOURCES / "data/fundamentals"
 TEXTURES = ASSETS / "textures"
 JAVA = REPO / "src/main/java/ai/gsmc/fundamentals"
 LANG = ASSETS / "lang/en_us.json"
-TFMG_JAR = next(Path.home().glob(".gradle/caches/modules-2/files-2.1/maven.modrinth/create-tfmg/*/*/create-tfmg-*.jar"))
+def modrinth_jar(slug, prop):
+    """The cached Modrinth jar of the version the build pins as deps.<prop>_version, not whichever version is cached first."""
+    pins = dict(line.split("=", 1) for line in (REPO / "versions/1.21.1-neoforge/gradle.properties").read_text().splitlines() if "=" in line)
+    return next(Path.home().glob(f".gradle/caches/modules-2/files-2.1/maven.modrinth/{slug}/{pins[f'deps.{prop}_version'].strip()}/*/{slug}-*.jar"))
+
+
+TFMG_JAR = modrinth_jar("tfmg-community-edition", "tfmg")
+
+
+# TFMG Community Edition's vat recipes: renamed type, vat types and mixer, and heat as the sum of the burners on the vat's floor
+# (a kindled blaze 1, a seething one 2), where The Factory's own TFMG said heated or superheated
+VAT_TYPES = {"tfmg:steel_vat": "tfmg:steel", "tfmg:firebrick_lined_vat": "tfmg:fireproof", "tfmg:cast_iron_vat": "tfmg:cast_iron"}
+VAT_MACHINES = {"tfmg:mixing": "tfmg:mixer"}
+VAT_HEAT = {"heated": 1, "superheated": 2}
+
+
+def community_vat(obj):
+    """A vat recipe in TFMG Community Edition's format; anything else as it was."""
+    if not isinstance(obj, dict) or obj.get("type") != "tfmg:vat_machine_recipe":
+        return obj
+    out = {}
+    for key, value in obj.items():
+        if key == "type":
+            out[key] = "tfmg:vat"
+        elif key == "allowed_vat_types":
+            out[key] = [VAT_TYPES.get(v, v) for v in value]
+        elif key == "machines":
+            out[key] = [VAT_MACHINES.get(v, v) for v in value]
+        elif key == "heat_requirement":
+            if value in VAT_HEAT:
+                out["heat_level"] = VAT_HEAT[value]
+        else:
+            out[key] = value
+    return out
 
 
 def write(path, obj):
+    obj = community_vat(obj)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

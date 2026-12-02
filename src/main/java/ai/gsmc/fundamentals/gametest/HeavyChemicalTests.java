@@ -118,8 +118,8 @@ public class HeavyChemicalTests {
         var basin = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("tfmg:casting_basin"));
         helper.setBlock(pos, basin.defaultBlockState());
         var fluids = helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), net.minecraft.core.Direction.UP);
-        helper.assertTrue(fluids != null && fluids.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 144),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE) == 144, "the casting basin should take a block's worth of lava");
+        helper.assertTrue(fluids != null && fluids.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 90),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE) == 90, "the casting basin should take its 90 mB of lava");
         helper.succeedWhen(() -> {
             var items = helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, helper.absolutePos(pos), net.minecraft.core.Direction.DOWN);
             boolean cast = false;
@@ -181,7 +181,7 @@ public class HeavyChemicalTests {
                 "clinker and gypsum grind to The Factory's cement");
         helper.assertTrue(takesFluid(processing(helper, "fundamentals:uses/gypsum"), "fundamentals:sulfur_dioxide"), "a lime scrubber makes the gypsum");
         helper.assertTrue(recipe(helper, "tfmg:mixing/cement").isEmpty(), "clay and limesand stirred together are not cement");
-        Recipe<?> concrete = recipe(helper, "tfmg:vat_machine_recipe/concrete").orElseThrow(() -> new AssertionError("no liquid concrete"));
+        Recipe<?> concrete = recipe(helper, "tfmg:vat/concrete").orElseThrow(() -> new AssertionError("no liquid concrete"));
         helper.assertTrue(takes(concrete, "tfmg:cement") && !takes(concrete, "tfmg:limesand"), "The Factory's liquid concrete takes cement, not raw lime");
         helper.assertTrue(takes(processing(helper, "tfmg:mixing/concrete_mixture"), "tfmg:cement"), "The Factory's concrete mixture still takes cement");
         helper.succeed();

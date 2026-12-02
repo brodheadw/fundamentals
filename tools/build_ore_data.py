@@ -257,8 +257,9 @@ REMOVED = {
     # native copper is rare; the copper you find is in sulfide and oxide ores
     "vanilla_copper": ["minecraft:ore_copper", "minecraft:ore_copper_large"],
 }
-TFMG_SWITCHED_OFF = ("lead_ore", "lithium_ore", "nickel_ore")
-TFMG_METAL_LAYERS = {"tfmg:galena", "tfmg:bauxite"}
+# TFMG Community Edition places each of its ores as a feature of its own; its metal ores and its galena and bauxite layers
+# give way to our deposits, its lignite, fireclay, sulfur and oil stay
+TFMG_SWITCHED_OFF = ("lead_ore", "lithium_ore", "nickel_ore", "galena", "bauxite")
 
 STORAGE_BLOCKS = [f"fundamentals:{name}" for _, form, name in items() if form == "block"]
 PLASTIC_BLOCKS = [f"fundamentals:{dye}_plastic_block" for dye in ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
@@ -414,17 +415,6 @@ def placed(feature, per_chunk, y_min, y_max):
 def tfmg_worldgen():
     for name in TFMG_SWITCHED_OFF:
         write(TFMG / f"neoforge/biome_modifier/{name}.json", {"type": "neoforge:none"})
-    with zipfile.ZipFile(TFMG_JAR) as jar:
-        feature = json.loads(jar.read("data/tfmg/worldgen/configured_feature/tfmg_striated_ores_overworld.json"))
-        placement = json.loads(jar.read("data/tfmg/worldgen/placed_feature/tfmg_striated_ores_overworld.json"))
-    patterns = feature["config"]["layer_patterns"]
-    kept = [p for p in patterns if not TFMG_METAL_LAYERS & {t["state"]["Name"] for layer in p for alts in layer["targets"] for t in alts}]
-    assert 0 < len(kept) < len(patterns), "The Factory's striated layers changed; re-check which carry metal"
-    feature["config"]["layer_patterns"] = kept
-    rarity = next(p for p in placement["placement"] if p["type"] == "minecraft:rarity_filter")
-    rarity["chance"] = round(rarity["chance"] * len(patterns) / len(kept))
-    write(TFMG / "worldgen/configured_feature/tfmg_striated_ores_overworld.json", feature)
-    write(TFMG / "worldgen/placed_feature/tfmg_striated_ores_overworld.json", placement)
 
 
 def main():

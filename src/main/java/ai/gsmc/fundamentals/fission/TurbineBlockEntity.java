@@ -112,8 +112,8 @@ public class TurbineBlockEntity extends ElectricBlockEntity implements PlantCont
     }
 
     @Override
-    public int powerGeneration() {
-        return tripped ? 0 : (int) Math.min(available, Integer.MAX_VALUE);
+    public float powerGeneration() {
+        return tripped ? 0 : (float) available;
     }
 
     @Override

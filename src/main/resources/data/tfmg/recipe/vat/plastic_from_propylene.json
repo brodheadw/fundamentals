@@ -1,19 +1,19 @@
 {
-  "type": "tfmg:vat_machine_recipe",
+  "type": "tfmg:vat",
   "allowed_vat_types": [
-    "tfmg:steel_vat",
-    "tfmg:firebrick_lined_vat"
+    "tfmg:steel",
+    "tfmg:fireproof"
   ],
-  "heat_requirement": "heated",
+  "heat_level": 1,
   "machines": [
-    "tfmg:mixing"
+    "tfmg:mixer"
   ],
   "min_size": 1,
   "ingredients": [
     {
       "type": "neoforge:single",
       "amount": 500,
-      "fluid": "tfmg:ethylene"
+      "fluid": "tfmg:propylene"
     },
     {
       "item": "fundamentals:ziegler_natta_catalyst"

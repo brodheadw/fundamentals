@@ -13,11 +13,11 @@
   "results": [
     {
       "id": "fundamentals:molten_pig_iron",
-      "amount": 144
+      "amount": 90
     },
     {
       "id": "tfmg:molten_slag",
-      "amount": 144
+      "amount": 80
     },
     {
       "id": "tfmg:furnace_gas",

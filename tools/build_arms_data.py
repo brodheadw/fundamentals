@@ -21,7 +21,7 @@ from paint_uses import fuel_rod, tube
 MODS = Path.home() / "Library/Application Support/ModrinthApp/profiles/Wildspell/mods"
 POINTBLANK_JAR = next(MODS.glob("pointblank-neoforge-*.jar"))
 CBC_JAR = next(MODS.glob("createbigcannons-*.jar"))
-CHEMICA_JAR = next(Path.home().glob(".gradle/caches/modules-2/files-2.1/maven.modrinth/chemica/*/*/chemica-*.jar"))
+CHEMICA_JAR = common.modrinth_jar("chemica", "chemica")
 VANILLA_JAR = Path.home() / ".gradle/caches/fabric-loom/1.21.1/minecraft-merged.jar"
 ARMS = DATA / "recipe/arms"
 PB = RESOURCES / "data/pointblank/recipe"
@@ -102,7 +102,7 @@ PARTS = {
     "scarl_iss": SUPPRESSOR + [(ALUMINIUM, 1)],
     **dict.fromkeys(("m16a3kit", "star15mod3receiver"), [(ALUMINIUM, 2), (INTERNALS, 1), (SCREW, 2)]),
     "m870modshotgun": [(BARREL, 1), (STEEL, 2), (INTERNALS, 2), (PLASTIC, 1), (SCREW, 2)],
-    "ulg99cannon": [(ALUMINIUM, 2), (INTERNALS, 2), (LED, 4), ("tfmg:capacitor_item", 4), ("tfmg:copper_wire", 4), (SCREW, 2)],
+    "ulg99cannon": [(ALUMINIUM, 2), (INTERNALS, 2), (LED, 4), ("tfmg:capacitor", 4), ("tfmg:copper_wire", 4), (SCREW, 2)],
 }
 WARHEADS = {
     "grenade40mm": (2, [(SHEET, 1), (GUNCOTTON, 1), (POWDER, 1), (PRIMER, 2)]),
@@ -283,17 +283,13 @@ def big_cannons():
                 rewritten = swap(original, mapping)
                 assert rewritten != original, f"nothing to rewrite in {path}"
                 write(CBC / f"recipe/{path}.json", {"neoforge:conditions": BIG_CANNONS, **rewritten})
-    # Big Cannons counts 90 mB to an ingot and The Factory 144, over the same c: fluid tags, so an ingot's worth of molten steel or
-    # cast iron cast at 90 made 1.6 ingots. Its melting and forging run at 144 here, an ingot's worth everywhere.
+    # Big Cannons and TFMG Community Edition both count 90 mB to an ingot, so its melting and forging keep their own amounts.
     with zipfile.ZipFile(CBC_JAR) as jar:
         for metal in ("steel", "cast_iron"):
             for step, form in (("melting/melt", "nugget"), ("melting/melt", "ingot"), ("melting/melt", "block"),
                                ("compacting/forge", "nugget"), ("compacting/forge", "ingot"), ("compacting/forge", "block")):
                 path = f"{step}_{metal}_{form}"
                 recipe = json.loads(jar.read(f"data/createbigcannons/recipe/{path}.json"))
-                for node in recipe["ingredients"] + recipe["results"]:
-                    if "amount" in node:
-                        node["amount"] = {10: 16, 90: 144, 810: 1296}[node["amount"]]
                 # steel melts near 1500 °C, past what a plain blaze burner reaches
                 if metal == "steel" and step.startswith("melting"):
                     recipe["heat_requirement"] = "superheated"

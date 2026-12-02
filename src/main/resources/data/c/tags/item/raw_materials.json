@@ -51,6 +51,42 @@
     {
       "id": "createnuclear:raw_uranium",
       "required": false
+    },
+    {
+      "id": "chemica:raw_antimony",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_chromite",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_cobalt",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_molybdenum",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_platinum",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_silver",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_tin",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_tungsten",
+      "required": false
+    },
+    {
+      "id": "chemica:raw_vanadium",
+      "required": false
     }
   ]
 }

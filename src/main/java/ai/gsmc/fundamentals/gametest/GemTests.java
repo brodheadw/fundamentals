@@ -49,7 +49,7 @@ public class GemTests {
         helper.assertTrue(takes(verneuil, "fundamentals:alumina") && takesFluid(verneuil, "tfmg:hydrogen") && takesFluid(verneuil, "fundamentals:oxygen")
                 && verneuil.getResultItem(helper.getLevel().registryAccess()).is(stack("fundamentals:sapphire_boule").getItem()),
                 "alumina in an oxyhydrogen flame should grow a sapphire boule");
-        helper.assertTrue(processing(helper, "tfmg:vat_machine_recipe/neon").getFluidResults().stream().anyMatch(f -> f.is(Separation.fluid("oxygen"))),
+        helper.assertTrue(processing(helper, "tfmg:vat/neon").getFluidResults().stream().anyMatch(f -> f.is(Separation.fluid("oxygen"))),
                 "air separation should give the oxygen");
         var led = processing(helper, "fundamentals:uses/led_chip");
         helper.assertTrue(takes(led, "fundamentals:sapphire_wafer") && !takes(led, "fundamentals:alumina"), "the LED should grow on a sapphire wafer, not alumina powder");
@@ -77,7 +77,7 @@ public class GemTests {
         helper.setBlock(pos, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tfmg:casting_basin")));
         helper.runAfterDelay(5, () -> {
             IFluidHandler tank = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), Direction.UP);
-            helper.assertTrue(tank.fill(new FluidStack(Separation.fluid("molten_bismuth"), 144), IFluidHandler.FluidAction.EXECUTE) == 144,
+            helper.assertTrue(tank.fill(new FluidStack(Separation.fluid("molten_bismuth"), 90), IFluidHandler.FluidAction.EXECUTE) == 90,
                     "the casting basin should take an ingot's worth of molten bismuth");
             var items = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(pos), Direction.DOWN);
             helper.succeedWhen(() -> helper.assertTrue(items.getStackInSlot(0).is(stack("fundamentals:bismuth_crystal").getItem()),

@@ -90,7 +90,7 @@ public class FirstPowerRecipeTests {
         var formation = (VatMachineRecipe) recipe(helper, "nickel_carbonyl");
         var decomposition = (VatMachineRecipe) recipe(helper, "carbonyl_decomposition");
         for (var vat : List.of(formation, decomposition)) {
-            helper.assertTrue(vat.machines.isEmpty() && vat.getRequiredHeat() == HeatCondition.HEATED,
+            helper.assertTrue(vat.machines.isEmpty() && vat.heatLevel == 1,
                     "carbonyl gas processing should retain its heat requirement without a powered mixer");
         }
         helper.assertTrue(takes(formation, "fundamentals:nickel_oxide") && takesFluid(formation, "fundamentals:water_gas")

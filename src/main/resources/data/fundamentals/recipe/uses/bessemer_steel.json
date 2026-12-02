@@ -1,9 +1,9 @@
 {
-  "type": "tfmg:vat_machine_recipe",
+  "type": "tfmg:vat",
   "allowed_vat_types": [
-    "tfmg:cast_iron_vat",
-    "tfmg:steel_vat",
-    "tfmg:firebrick_lined_vat"
+    "tfmg:cast_iron",
+    "tfmg:steel",
+    "tfmg:fireproof"
   ],
   "machines": [],
   "min_size": 1,
@@ -11,7 +11,7 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "amount": 288,
+      "amount": 180,
       "fluid": "fundamentals:molten_pig_iron"
     },
     {
@@ -26,11 +26,11 @@
   "results": [
     {
       "id": "tfmg:molten_steel",
-      "amount": 252
+      "amount": 158
     },
     {
       "id": "tfmg:molten_slag",
-      "amount": 72
+      "amount": 40
     },
     {
       "id": "tfmg:furnace_gas",
