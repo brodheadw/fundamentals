@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.0-alaskite
+
+- Alaskite, the pale pegmatitic granite of Spruce Pine, forms in bodies through mountains, hills and badlands, with a little garnet. Crushed, it frees plagioclase feldspar, quartz, muscovite and now and then a garnet.
+- Quartz leached hot in hydrochloric and hydrofluoric acid comes out high-purity quartz, and fused quartz is melted from that, not from a block of quartz. The Czochralski crucible a silicon boule is pulled from is now a fused quartz.
+
 ## 0.41.3-bronze
 
 - The bronze golem is bronze: its yellow brass and salmon copper go to one golden-brown bronze, deep in the shadows and bright on the edges, with its verdigris, iron and lamps as they were. Its battery pack stays exactly the brass golem's, only bigger. The brass golem is unchanged.

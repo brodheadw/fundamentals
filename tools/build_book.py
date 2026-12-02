@@ -960,10 +960,15 @@ def metals():
         "1,000 mB of trichlorosilane and 500 mB of hydrogen in a vat between two electrodes give two polysilicon, 250 mB of hydrochloric acid and 250 mB of silicon tetrachloride, "
         "which most of the silicon fed really leaves as. A converter hydrogenates it back over silicon: a metallurgical silicon, 750 mB of tetrachloride and 500 mB of hydrogen, heated, give 1,000 mB of crude trichlorosilane.", "Siemens") + pages_of(
         "A crystal is pulled, as Czochralski found in 1916 and Teal and Little first did with germanium and silicon at Bell Labs: polysilicon is melted in a quartz crucible under argon, "
-        "a seed dipped in and drawn up slowly, turning. Four polysilicon, a quartz, the crucible, which serves once, and 100 mB of argon in a superheated basin under a mixer give a silicon boule, "
+        "a seed dipped in and drawn up slowly, turning. Four polysilicon, a fused quartz, the crucible, which serves once, and 100 mB of argon in a superheated basin under a mixer give a silicon boule, "
         "and Create's mechanical saw cuts it to eight wafers. The wafers are what the Factory's N and P semiconductors are doped from.", "Czochralski") + pages_of(
+        "The crucible is what the quartz must be pure for: whatever it holds leaches into the melt. Nearly all crucible quartz comes from one place, Spruce Pine in North Carolina, "
+        "out of alaskite, a pale pegmatitic granite of feldspar, quartz, muscovite and a little garnet. Crushed, an alaskite gives one or two plagioclase feldspar, "
+        "most times a quartz, sometimes a muscovite and now and then a raw garnet. Four quartz leached in 250 mB of hydrochloric and 100 mB of hydrofluoric acid, heated, "
+        "give three high-purity quartz, the acids etching out the iron, aluminium and alkalis at the grain boundaries; two high-purity quartz, superheated, fuse to a fused quartz.", "High-purity quartz") + pages_of(
         "Sources: Ullmann's Encyclopedia of Industrial Chemistry, \"Silicon\"; Schei, Tuset and Tveit, Production of High Silicon Alloys (Tapir, 1998); "
-        "O'Mara, Herring and Hunt, Handbook of Semiconductor Silicon Technology (Noyes, 1990); USGS, Mineral Commodity Summaries 2025, Silicon.", "Sources"), 21)
+        "O'Mara, Herring and Hunt, Handbook of Semiconductor Silicon Technology (Noyes, 1990); USGS, Mineral Commodity Summaries 2025, Silicon; "
+        "Glover, Rogers and Barton, Granitic Pegmatites: Storehouses of Industrial Minerals, Elements 8 (2012).", "Sources"), 21)
     entry("metals", "minor_metals", "Germanium, indium, gallium and cadmium", "fundamentals:germanium_ingot", pages_of(
         "No one mines these four. Germanium, indium and cadmium ride in sphalerite at tens to a few thousand grams a tonne, and gallium in bauxite at about fifty; "
         "each is taken out of a stream a zinc plant or an alumina refinery already runs. Here, as there, they are scarce.", "Byproduct metals") + pages_of(

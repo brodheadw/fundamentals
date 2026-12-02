@@ -33,7 +33,7 @@ public class OreBlock extends Block {
         DIORITE("minecraft:diorite"), ANDESITE("minecraft:andesite"), TUFF("minecraft:tuff"),
         CALCITE("minecraft:calcite"), DRIPSTONE("minecraft:dripstone_block"), SAND("minecraft:sand"),
         CARBONATITE("fundamentals:carbonatite"), GABBRO("fundamentals:gabbro"), SYENITE("fundamentals:syenite"),
-        LATERITE("fundamentals:laterite"),
+        LATERITE("fundamentals:laterite"), ALASKITE("fundamentals:alaskite"),
         ASURINE("create:asurine"), CRIMSITE("create:crimsite"), OCHRUM("create:ochrum"),
         VERIDIUM("create:veridium"), LIMESTONE("create:limestone"), SCORIA("create:scoria"),
         SCORCHIA("create:scorchia"), QUARTZ("minecraft:quartz_block"), SANDSTONE("minecraft:sandstone");

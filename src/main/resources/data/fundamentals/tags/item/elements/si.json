@@ -63,6 +63,8 @@
     "tfmg:p_semiconductor",
     "tfmg:silicon_ingot",
     "tfmg:slag",
-    "fundamentals:quartz_resonator"
+    "fundamentals:quartz_resonator",
+    "fundamentals:high_purity_quartz",
+    "fundamentals:muscovite"
   ]
 }

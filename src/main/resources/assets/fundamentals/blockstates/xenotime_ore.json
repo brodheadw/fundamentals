@@ -106,6 +106,14 @@
     },
     {
       "when": {
+        "host": "alaskite"
+      },
+      "apply": {
+        "model": "fundamentals:block/host/alaskite"
+      }
+    },
+    {
+      "when": {
         "host": "asurine"
       },
       "apply": {

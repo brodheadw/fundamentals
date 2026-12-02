@@ -52,7 +52,7 @@ ITEMS = {"phosphor": "Phosphor", "didymium_glass": "Didymium Glass", "roasted_co
          "nickel_hydroxide": "Nickel Hydroxide", "hydride_alloy": "Hydride Alloy", "nickel_metal_hydride_cell": "Nickel-Metal Hydride Cell",
          "polysilicon": "Polysilicon", "silicon_boule": "Silicon Boule", "silicon_wafer": "Silicon Wafer", "zinc_leach_residue": "Zinc Leach Residue",
          "led_chip": "LED Chip", "indium_tin_oxide": "Indium Tin Oxide",
-         "vanadium_pentoxide": "Vanadium Pentoxide", "cement_clinker": "Cement Clinker", "gypsum": "Gypsum", "plagioclase_feldspar": "Plagioclase Feldspar", "phosphogypsum": "Phosphogypsum",
+         "vanadium_pentoxide": "Vanadium Pentoxide", "cement_clinker": "Cement Clinker", "gypsum": "Gypsum", "plagioclase_feldspar": "Plagioclase Feldspar", "muscovite": "Muscovite", "high_purity_quartz": "High-Purity Quartz", "phosphogypsum": "Phosphogypsum",
          "calomel": "Calomel", "copper_cement": "Copper Cement", "cobalt_cake": "Cobalt Cake", "anode_mud": "Anode Mud",
          "jarosite": "Jarosite", "lead_silver_residue": "Lead-Silver Residue", "hydrotreating_catalyst": "Cobalt-Molybdenum Catalyst",
          "spent_fuel_rod": "Spent Fuel Rod", "cooled_spent_fuel": "Cooled Spent Fuel", "vitrified_waste": "Vitrified Waste",
@@ -568,7 +568,7 @@ def silicon():
                                           "results": [result_fluid("trichlorosilane", 170), result_fluid("silicon_tetrachloride", 30)]})
     pgm_vat("polysilicon", [fluid("trichlorosilane", 1000), fluid("tfmg:hydrogen", 500)],
             [result("polysilicon", 2), result_fluid("hydrochloric_acid", 250), result_fluid("silicon_tetrachloride", 250)], machines=electrodes, heat=None, folder=USES)
-    mixing("silicon_boule", item("polysilicon", 4) + tag("c:gems/quartz") + argon(), [result("silicon_boule")], "superheated")
+    mixing("silicon_boule", item("polysilicon", 4) + item("fused_quartz") + argon(), [result("silicon_boule")], "superheated")
     write(USES / "silicon_wafer.json", {"type": "create:cutting", "ingredients": item("silicon_boule"), "processing_time": 200, "results": [result("silicon_wafer", 8)]})
 
 
@@ -1352,6 +1352,18 @@ def tfmg_fidelity():
         write(CREATE / f"{kind}/andesite.json", {"type": f"create:{kind}", "processing_time": time, "ingredients": item("minecraft:andesite"),
                                                  "results": [result("plagioclase_feldspar"), {"id": "fundamentals:plagioclase_feldspar", "chance": 0.5},
                                                              {"id": "minecraft:gravel", "chance": 0.25}, {"id": "fundamentals:raw_magnetite", "chance": 0.05}]})
+    # Spruce Pine alaskite is about 65 per cent feldspar, 25 quartz, 8 muscovite and 2 garnet; crushed and floated, each comes free
+    for kind, time in (("crushing", 250), ("milling", 300)):
+        # a millstone gives at most four things, so it keeps the one feldspar
+        second = [{"id": "fundamentals:plagioclase_feldspar", "chance": 0.5}] if kind == "crushing" else []
+        write(CREATE / f"{kind}/alaskite.json", {"type": f"create:{kind}", "processing_time": time, "ingredients": item("alaskite"),
+                                                 "results": [result("plagioclase_feldspar")] + second
+                                                             + [{"id": "minecraft:quartz", "chance": 0.75}, {"id": "fundamentals:muscovite", "chance": 0.25},
+                                                                {"id": "fundamentals:raw_garnet", "chance": 0.05}]})
+    # the quartz concentrate is leached hot in hydrochloric and hydrofluoric acid, which etch out the iron, aluminium and alkalis
+    # held at grain boundaries and in fluid inclusions, to high-purity quartz at about 99.99 per cent SiO2
+    mixing("high_purity_quartz", item("minecraft:quartz", 4) + [fluid("hydrochloric_acid", 250), fluid("hydrofluoric_acid", 100)],
+           [result("high_purity_quartz", 3)], "heated")
     # a line insulator is porcelain, clay with feldspar and quartz sand fired hard and glassy; plain fired clay is porous earthenware
     disabled(TFMG / "unfired_insulator_from_clay_stonecutting.json")
     mixing("unfired_insulator", item("minecraft:clay_ball", 2) + item("plagioclase_feldspar") + tag("c:sands/colorless"), [result("tfmg:unfired_insulator")])

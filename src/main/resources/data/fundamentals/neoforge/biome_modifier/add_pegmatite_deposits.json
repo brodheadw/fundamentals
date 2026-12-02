@@ -4,6 +4,7 @@
   "features": [
     "fundamentals:pegmatite_dyke",
     "fundamentals:monazite_vein",
+    "fundamentals:alaskite_body",
     "fundamentals:spodumene_pegmatite",
     "fundamentals:tin_vein"
   ],

@@ -1,0 +1,13 @@
+{
+  "name": "Alaskite Body",
+  "category": "fundamentals:geology",
+  "icon": "fundamentals:raw_garnet",
+  "sortnum": 34,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A plug of alaskite, in mountains, hills and badlands and the deep dark beneath them, between y -16 and 56. Carries garnet in scattered grains. Dig at the core: the edges are lean.",
+      "title": "Alaskite Body"
+    }
+  ]
+}

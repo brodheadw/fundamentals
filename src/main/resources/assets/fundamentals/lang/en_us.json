@@ -1651,5 +1651,8 @@
   "item.fundamentals.battery_pack.cells": "Cells: %s of %s",
   "item.fundamentals.battery_pack.worn": "Wear it on your back to top up your cell-charged gear, a quarter for each cell.",
   "message.fundamentals.golem.holding": "%s keeps its post.",
-  "message.fundamentals.golem.following": "%s follows you again."
+  "message.fundamentals.golem.following": "%s follows you again.",
+  "block.fundamentals.alaskite": "Alaskite",
+  "item.fundamentals.high_purity_quartz": "High-Purity Quartz",
+  "item.fundamentals.muscovite": "Muscovite"
 }

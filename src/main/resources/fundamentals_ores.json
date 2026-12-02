@@ -352,6 +352,10 @@
       "name": "native_bismuth_ore",
       "soft": false,
       "mineral": "native_bismuth"
+    },
+    {
+      "name": "alaskite",
+      "soft": false
     }
   ],
   "hosts": {
@@ -376,6 +380,7 @@
     "scoria": "create:scoria",
     "scorchia": "create:scorchia",
     "quartz": "minecraft:quartz_block",
-    "sandstone": "minecraft:sandstone"
+    "sandstone": "minecraft:sandstone",
+    "alaskite": "fundamentals:alaskite"
   }
 }

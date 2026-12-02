@@ -111,6 +111,7 @@
     "tfmg:plastic_block",
     "tfmg:plastic_sheet",
     "tfmg:sulfuric_acid_bucket",
-    "fundamentals:cryogenic_magnet"
+    "fundamentals:cryogenic_magnet",
+    "fundamentals:muscovite"
   ]
 }

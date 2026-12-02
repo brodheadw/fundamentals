@@ -83,6 +83,18 @@ public class SiliconTests {
     }
 
     @GameTest(template = "empty")
+    public void crucibleQuartzComesFromAlaskite(GameTestHelper helper) {
+        helper.assertTrue(gives(processing(helper, "create:crushing/alaskite"), "minecraft:quartz"), "crushed alaskite should free its quartz");
+        var leach = processing(helper, "fundamentals:uses/high_purity_quartz");
+        helper.assertTrue(takes(leach, "minecraft:quartz") && takesFluid(leach, "fundamentals:hydrofluoric_acid") && gives(leach, "fundamentals:high_purity_quartz"),
+                "quartz leached in hydrofluoric acid should come out high-purity");
+        helper.assertTrue(takes(processing(helper, "fundamentals:compute/fused_quartz"), "fundamentals:high_purity_quartz")
+                && takes(processing(helper, "fundamentals:uses/silicon_boule"), "fundamentals:fused_quartz"),
+                "the crucible a boule is pulled from should be fused high-purity quartz");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public void galliumComesOutOfBayerLiquor(GameTestHelper helper) {
         helper.assertTrue(givesFluid(processing(helper, "fundamentals:uses/aluminium_hydroxide"), "fundamentals:spent_bayer_liquor"),
                 "the precipitators should leave spent Bayer liquor");
