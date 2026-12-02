@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "First, sulfur dioxide. A sulfur dust burnt in 1,000 mB of air in a heated basin gives 500 mB. Or catch it off the roasters: two raw sphalerite, chalcopyrite or pentlandite, or two galena concentrate, with 500 mB of air in a heated basin roast to their oxide or calcine and give 250 mB of it, and two molybdenite with 1,000 mB give 500.",
+      "text": "First, sulfur dioxide. A sulfur dust burnt in 1,000 mB of air in a heated basin gives 500 mB. Or catch it off the roasters: the fluid-bed roaster gives 125 mB for each sphalerite, chalcopyrite or copper sulfide it burns and 250 for each pyrite; two raw pentlandite or two galena concentrate with 500 mB of air in a heated basin give 250 mB, and two molybdenite with 1,000 mB give 500.",
       "title": "Sulfur dioxide"
     },
     {
@@ -29,11 +29,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A heated vat with no machine in it is the bed: a vanadium pentoxide, 500 mB of sulfur dioxide and 500 mB of air give 500 mB of sulfur trioxide, and the catalyst back 49 times in 50. Platinum was the first catalyst; vanadium, cheaper and not poisoned by arsenic, replaced it from the 1920s."
+      "text": "Stack catalyst beds into a converter and load each with a vanadium pentoxide. Sulfur dioxide and air piped into the top bed, 100 mB of each, leave the bottom as sulfur trioxide: 63 mB through one bed, 88 through two, 95 through three, 97.5 through four, the rest going up the stack. The catalyst will not strike below 400 °C: a burner under the bottom bed lights it and the reaction's heat keeps it lit. A charge of pentoxide converts 25,000 mB. Platinum was the first catalyst; vanadium, cheaper and not poisoned by arsenic, replaced it from the 1920s."
     },
     {
       "type": "patchouli:text",
-      "text": "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it: 500 mB of trioxide stirred into 500 mB of sulfuric acid give 500 mB of oleum, fuming sulfuric acid, and oleum let down with 500 mB of water gives 1,000 mB of sulfuric acid.",
+      "text": "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower: prime the tower with 1,000 mB of sulfuric acid, from the lead chamber's vat or anywhere, and it takes 100 mB of trioxide and 100 mB of water at a time into its circulating acid for 100 mB more, drawn off above the heel. Or stir 500 mB of trioxide into 500 mB of sulfuric acid for 500 mB of oleum, fuming sulfuric acid, which lets down with 500 mB of water to 1,000 mB of acid.",
       "title": "Absorption"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A pyrite lode is a lens of iron sulfide with a little chalcopyrite, sphalerite and galena through it, a massive sulfide, as at Rio Tinto, and for a century the acid works of Europe roasted it: two raw pyrite with 1,000 mB of air in a heated basin give 500 mB of sulfur dioxide and two raw hematite, the cinder, which the blast furnace still takes."
+      "text": "A pyrite lode is a lens of iron sulfide with a little chalcopyrite, sphalerite and galena through it, a massive sulfide, as at Rio Tinto, and for a century the acid works of Europe roasted it: a raw pyrite burnt in the fluid-bed roaster at 850 °C on 500 mB of air gives 250 mB of sulfur dioxide and a raw hematite, the cinder, which the blast furnace still takes."
     },
     {
       "type": "patchouli:text",

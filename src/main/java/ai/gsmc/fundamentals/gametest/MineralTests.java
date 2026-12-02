@@ -99,7 +99,7 @@ public class MineralTests {
                 "roasted_cobaltite_smoking", "nickel_oxide_campfire_cooking", "antimony_oxide_smoking", "bismuth_oxide_campfire_cooking"}) {
             helper.assertTrue(recipe(helper, "fundamentals:roasting/" + open).isEmpty(), open + " should roast only in a basin that catches its gas");
         }
-        helper.assertTrue(recipe(helper, "fundamentals:uses/copper_calcine_from_bornite_with_sulfur_dioxide").isPresent(), "bornite should roast in a heated basin with air");
+        helper.assertTrue(recipe(helper, "fundamentals:roaster/copper_calcine_from_bornite").isPresent(), "bornite should roast in the fluid-bed roaster");
         helper.succeed();
     }
 

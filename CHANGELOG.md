@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.43.0-roaster
+
+- A fluid-bed roaster: a firebrick shaft two to six blocks tall with air piped into its bed. A burner under it lights the bed, and once sulfide is burning the roast holds its own heat, near 1,000 °C at full feed, as real zinc roasters run with no fuel; starve it or cut its air and it goes out. Sphalerite (950 °C, a little calomel scrubbed from the gas), pyrite (850), chalcopyrite (600) and bornite, chalcocite and covellite (680) roast in it now, not in a heated basin under a mixer. Its sulfur dioxide is drawn off the top.
+- The contact-process acid plant is built, not mixed: catalyst beds stacked into a converter, each loaded with vanadium pentoxide, take sulfur dioxide and air to the trioxide, 63, 88, 95 and 97.5 per cent through one to four beds, the rest up the stack; it strikes at 400 °C and holds itself lit. An absorption tower primed with 1,000 mB of acid takes trioxide and water into its circulating acid for more. The heated-vat converter is gone; oleum stays.
+
 ## 0.42.0-alaskite
 
 - Alaskite, the pale pegmatitic granite of Spruce Pine, forms in bodies through mountains, hills and badlands, with a little garnet. Crushed, it frees plagioclase feldspar, quartz, muscovite and now and then a garnet.

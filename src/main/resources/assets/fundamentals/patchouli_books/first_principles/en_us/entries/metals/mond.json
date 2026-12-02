@@ -57,7 +57,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "And sulfides roast only in a heated basin with air, where their sulfur dioxide is caught to make acid (see Sulfuric acid); a sulfide left in a lit campfire or furnace still fumes and stings anyone within two blocks."
+      "text": "And sulfides roast only in the fluid-bed roaster or a heated basin with air, where their sulfur dioxide is caught to make acid (see Sulfuric acid); a sulfide left in a lit campfire or furnace still fumes and stings anyone within two blocks."
     }
   ]
 }

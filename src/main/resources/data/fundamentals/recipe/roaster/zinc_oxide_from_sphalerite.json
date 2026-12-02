@@ -1,0 +1,18 @@
+{
+  "type": "fundamentals:roaster",
+  "ingredient": {
+    "item": "fundamentals:raw_sphalerite"
+  },
+  "result": {
+    "id": "fundamentals:zinc_oxide",
+    "count": 1
+  },
+  "celsius": 950,
+  "air": 250,
+  "sulfur_dioxide": 125,
+  "byproduct": {
+    "id": "fundamentals:calomel",
+    "count": 1
+  },
+  "chance": 0.025
+}

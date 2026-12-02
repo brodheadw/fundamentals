@@ -261,6 +261,15 @@ def sulfide_roast(ore, roasted, name=None, raw=True):
            [result(roasted, 2), result_fluid("sulfur_dioxide", 250)], "heated")
 
 
+# a fluid-bed roaster burns a sulfide an item at a time, in a bed it must be hot enough for, on the air that holds the bed up
+def bed_roast(ore, roasted, celsius, air=250, gas=125, byproduct=None, chance=1.0):
+    recipe = {"type": "fundamentals:roaster", "ingredient": {"item": f"fundamentals:raw_{ore}"}, "result": {"id": f"fundamentals:{roasted}", "count": 1},
+              "celsius": celsius, "air": air, "sulfur_dioxide": gas}
+    if byproduct:
+        recipe |= {"byproduct": {"id": byproduct, "count": 1}, "chance": chance}
+    write(DATA / f"recipe/roaster/{roasted}_from_{ore}.json", recipe)
+
+
 def vat(name, items, fluid_id, amount, results, machines=("tfmg:mixing",), heat="heated"):
     common.vat(USES / f"{name}.json", items + [fluid(fluid_id, amount)], results, machines, heat)
 
@@ -282,7 +291,7 @@ def copper_molybdenum_rhenium():
 
 def copper_sulfides():
     for ore in ("bornite", "chalcocite", "covellite"):
-        sulfide_roast(ore, "copper_calcine")
+        bed_roast(ore, "copper_calcine", 680)
     for feed in ("roasted_chalcopyrite", "copper_calcine"):
         write(DATA / f"recipe/bloomery/copper_matte_from_{feed}.json", {"type": "fundamentals:bloomery", "ingredient": {"item": f"fundamentals:{feed}"},
                                                                        "result": {"id": "fundamentals:copper_matte_dust", "count": 1}, "byproduct": {"id": "tfmg:slag", "count": 1}})
@@ -1182,27 +1191,28 @@ def plastics():
          "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 
-SULFIDE_ROASTS = {"sphalerite": "zinc_oxide", "chalcopyrite": "roasted_chalcopyrite", "pentlandite": "roasted_pentlandite", "galena": "roasted_galena"}
+SULFIDE_ROASTS = {"pentlandite": "roasted_pentlandite", "galena": "roasted_galena"}
 
 
 def sulfuric_acid():
     mixing("sulfur_dioxide", item("tfmg:sulfur_dust") + [fluid("tfmg:air", 1000)], [result_fluid("sulfur_dioxide", 500)], "heated")
     for ore, roasted in SULFIDE_ROASTS.items():
-        calomel = [{"id": "fundamentals:calomel", "chance": 0.05}] if ore == "sphalerite" else []
         mixing(f"{roasted}_from_{ore}_with_sulfur_dioxide", item(f"raw_{ore}", 2) + [fluid("tfmg:air", 500)],
-               [result(roasted, 2), result_fluid("sulfur_dioxide", 250)] + calomel, "heated")
+               [result(roasted, 2), result_fluid("sulfur_dioxide", 250)], "heated")
+    # zinc roasters run their beds at 900 to 1,000 °C; the roaster gas carries the concentrate's mercury, scrubbed out as calomel
+    bed_roast("sphalerite", "zinc_oxide", 950, byproduct="fundamentals:calomel", chance=0.025)
+    # chalcopyrite is part-roasted before matte smelting at 550 to 650 °C, keeping enough sulfur to make a matte
+    bed_roast("chalcopyrite", "roasted_chalcopyrite", 600)
+    # pyrite burns hottest of them, at 800 to 900 °C, to a cinder of hematite
+    bed_roast("pyrite", "raw_hematite", 850, air=500, gas=250)
     mixing("sodium_vanadate_liquor", item("raw_magnetite", 4) + item("soda_ash") + [fluid("minecraft:water", 500)],
            [result_fluid("sodium_vanadate_liquor", 250), result("create:crushed_raw_iron", 3)], "superheated")
     mixing("vanadium_pentoxide", item("ammonium_chloride") + [fluid("sodium_vanadate_liquor", 250)], [result("vanadium_pentoxide")], "heated")
-    pgm_vat("sulfur_trioxide", item("vanadium_pentoxide") + [fluid("sulfur_dioxide", 500), fluid("tfmg:air", 500)],
-            [result_fluid("sulfur_trioxide", 500), {"id": "fundamentals:vanadium_pentoxide", "chance": 0.98}], machines=(), folder=USES)
     mixing("oleum", [fluid("sulfur_trioxide", 500), fluid("tfmg:sulfuric_acid", 500)], [result_fluid("oleum", 500)])
     mixing("sulfuric_acid_from_oleum", [fluid("oleum", 500), fluid("minecraft:water", 500)], [result_fluid("tfmg:sulfuric_acid", 1000)])
     # a flue-gas scrubber: lime slurry takes up sulfur dioxide as sulfite, and air blown through oxidises it to gypsum
     pgm_vat("gypsum", item("tfmg:limesand") + [fluid("sulfur_dioxide", 250), fluid("minecraft:water", 250), fluid("tfmg:air", 250)], [result("gypsum")],
             heat=None, folder=USES)
-    mixing("raw_hematite_from_pyrite_with_sulfur_dioxide", item("raw_pyrite", 2) + [fluid("tfmg:air", 1000)],
-           [result("raw_hematite", 2), result_fluid("sulfur_dioxide", 500)], "heated")
     mixing("hydrotreating_catalyst", item("cobalt_sulfate") + item("molybdenum_oxide") + item("tfmg:bauxite_powder", 4), [result("hydrotreating_catalyst", 4)], "heated")
     pgm_vat("hydrotreated_diesel", item("hydrotreating_catalyst") + [fluid("tfmg:heavy_oil", 500), fluid("tfmg:hydrogen", 250)],
             [result_fluid("tfmg:diesel", 500), result_fluid("hydrogen_sulfide", 250), {"id": "fundamentals:hydrotreating_catalyst", "chance": 0.95}], machines=(), folder=USES)

@@ -1,0 +1,13 @@
+{
+  "type": "fundamentals:roaster",
+  "ingredient": {
+    "item": "fundamentals:raw_covellite"
+  },
+  "result": {
+    "id": "fundamentals:copper_calcine",
+    "count": 1
+  },
+  "celsius": 680,
+  "air": 250,
+  "sulfur_dioxide": 125
+}

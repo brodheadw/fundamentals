@@ -634,7 +634,7 @@ def metals():
         "(Flett, Cobalt-nickel separation in hydrometallurgy, 2004). A twentieth of the nickel's weight in cobalt comes out, rather more than a nickel sulfide ore really carries."), 0)
     entry("metals", "porphyry", "Copper, molybdenum, rhenium", "fundamentals:raw_molybdenite", pages_of(
         "A porphyry copper stock carries chalcopyrite with a little molybdenite, and the molybdenite carries rhenium at parts per million. "
-        "A copper sulfide smelts not to copper but to matte. Chalcopyrite roasted in a heated basin with air, or the calcine bornite, chalcocite and covellite roast to, melts in the bloomery to copper matte and slag. "
+        "A copper sulfide smelts not to copper but to matte. Chalcopyrite part-roasted in the fluid-bed roaster at 600 °C, or the calcine bornite, chalcocite and covellite roast to there at 680, melts in the bloomery to copper matte and slag. "
         "Two matte and a sand, superheated, are the converter: the air burns off the sulfur and the iron, which the sand fluxes to slag, and leaves two blister copper. The blast furnace fire-refines blister to copper. "
         "Two raw molybdenite roasted in a heated basin with 1,000 mB of air give a molybdenum trioxide, one time in five a second, and 500 mB of sulfur dioxide for the acid plant, and one time in ten a rhenium flue dust. "
         "The missing trioxide is the mill's: molybdenite riding in a copper ore floats at 50 to 60 per cent. "
@@ -671,7 +671,7 @@ def metals():
         "One ingot and two coals, superheated, carburise to two tungsten carbide, "
         "and Create's mechanical drill now bites with it. Ten per cent of the superalloy is tungsten.", "What it is for"), 3)
     entry("metals", "zinc_nickel", "Zinc and nickel", "fundamentals:zinc_oxide", pages_of(
-        "Neither melts out of its ore in a furnace. Sphalerite is zinc sulfide, and roasts to zinc oxide only in a heated basin with 500 mB of air, giving off its sulfur as sulfur dioxide; "
+        "Neither melts out of its ore in a furnace. Sphalerite is zinc sulfide, and roasts to zinc oxide only in the fluid-bed roaster, at 950 °C on 250 mB of air an item, giving off its sulfur as sulfur dioxide; "
         "smithsonite and hemimorphite, the old calamine, calcine to it on a fire. "
         "Zinc boils at 907 °C, below the heat that reduces it, so it was distilled from a sealed retort packed with charcoal: "
         "a zinc oxide and a charcoal in a basin over a blaze burner fed a blaze cake give a zinc ingot. Cadmium boils at 767 °C and comes over first, so one retort in ten "
@@ -713,7 +713,7 @@ def metals():
         "Only Create's diving helmet on a filled backtank keeps it out, and it burns two of the tank's air a second doing so. Keep the carbonyl in closed pipes and tanks, and wear the mask to break into them.") + pages_of(
         "The dusts of the nickel smelter cause lung and nasal cancer: the men who roasted and leached matte at Clydach died of them at many times the expected rate (Doll, 1958), "
         "and the International Agency for Research on Cancer puts nickel compounds in its first group. Nickel matte, converter matte, roasted pentlandite and nickel oxide held in the hand or stirred in a basin are breathed by everyone near. "
-        "And sulfides roast only in a heated basin with air, where their sulfur dioxide is caught to make acid (see Sulfuric acid); a sulfide left in a lit campfire or furnace still fumes and stings anyone within two blocks.", "The dusts and the fume"), 4)
+        "And sulfides roast only in the fluid-bed roaster or a heated basin with air, where their sulfur dioxide is caught to make acid (see Sulfuric acid); a sulfide left in a lit campfire or furnace still fumes and stings anyone within two blocks.", "The dusts and the fume"), 4)
     entry("metals", "chromium", "Ferrochrome and chromium", "fundamentals:ferrochrome_ingot", pages_of(
         "Chromite is chromium's only ore, black seams in the gabbro of the deep layered intrusion. A millstone or crushing wheels grind it to a brown powder, and a wash under an encased fan "
         "leaves the heavy chromite behind as concentrate, five eighths of what goes in. Iron in chromite reduces along with the chromium, so smelting gives not chromium but ferrochrome: "
@@ -1236,15 +1236,20 @@ def chemicals():
         "Sulfuric acid is made in greater tonnage than any other chemical, some 270 million tonnes a year. The Factory Must Grow's way, three sulfur dust and a nitrate dust "
         "with 1,000 mB of water in a vat for 500 mB, is the lead chamber process in small, nitre carrying oxygen to the burning sulfur as in Roebuck's chambers of 1746. "
         "It is hard on sulfur and on nitre. Phillips patented the contact process in 1831, and from about 1900, when Knietsch made it work at BASF, it took over.", "Sulfuric acid") + pages_of(
-        "First, sulfur dioxide. A sulfur dust burnt in 1,000 mB of air in a heated basin gives 500 mB. Or catch it off the roasters: two raw sphalerite, chalcopyrite, pentlandite or galena "
-        "with 500 mB of air in a heated basin roast to their oxide or calcine and give 250 mB of it, and two molybdenite with 1,000 mB give 500. "
+        "First, sulfur dioxide. A sulfur dust burnt in 1,000 mB of air in a heated basin gives 500 mB. Or catch it off the roasters: the fluid-bed roaster gives 125 mB for each sphalerite, chalcopyrite "
+        "or copper sulfide it burns and 250 for each pyrite; two raw pentlandite or two galena concentrate with 500 mB of air in a heated basin give 250 mB, "
+        "and two molybdenite with 1,000 mB give 500. "
         "Every modern copper, zinc and nickel smelter runs an acid plant on its roaster gas, which pays for the plant and keeps the gas out of the valleys downwind. "
         "Roasted on a campfire, it goes into the air. It is a heavy, choking gas; pipe it away before it boils out of the basin.", "Sulfur dioxide") + pages_of(
         "Sulfur dioxide will not take a second oxygen by itself. Over vanadium pentoxide at about 430 °C it does, and the cooler the bed the further it goes, "
-        "so a converter is three or four catalyst beds with coolers between. A heated vat with no machine in it is the bed: a vanadium pentoxide, 500 mB of sulfur dioxide and 500 mB of air give 500 mB of sulfur trioxide, "
-        "and the catalyst back 49 times in 50. Platinum was the first catalyst; vanadium, cheaper and not poisoned by arsenic, replaced it from the 1920s.", "The converter") + pages_of(
-        "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it: 500 mB of trioxide stirred into 500 mB of sulfuric acid give 500 mB of oleum, "
-        "fuming sulfuric acid, and oleum let down with 500 mB of water gives 1,000 mB of sulfuric acid. That is 500 mB more for every sulfur dust, three times the lead chamber's, and no nitre. "
+        "so a converter is three or four catalyst beds with coolers between. Stack catalyst beds into a converter and load each with a vanadium pentoxide. "
+        "Sulfur dioxide and air piped into the top bed, 100 mB of each, leave the bottom as sulfur trioxide: 63 mB through one bed, 88 through two, 95 through three, "
+        "97.5 through four, the rest going up the stack. The catalyst will not strike below 400 °C: a burner under the bottom bed lights it and the reaction's heat keeps it lit. "
+        "A charge of pentoxide converts 25,000 mB. Platinum was the first catalyst; vanadium, cheaper and not poisoned by arsenic, replaced it from the 1920s.", "The converter") + pages_of(
+        "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower: "
+        "prime the tower with 1,000 mB of sulfuric acid, from the lead chamber's vat or anywhere, and it takes 100 mB of trioxide and 100 mB of water at a time into its circulating acid "
+        "for 100 mB more, drawn off above the heel. Or stir 500 mB of trioxide into 500 mB of sulfuric acid for 500 mB of oleum, fuming sulfuric acid, "
+        "which lets down with 500 mB of water to 1,000 mB of acid. That is 500 mB more for every sulfur dust, three times the lead chamber's, and no nitre. "
         "The trioxide and oleum fume and are poison to breathe.", "Absorption") + pages_of(
         "Vanadium rides in magnetite, a fraction of a per cent of it, and most of the world's comes out of titanomagnetite. Four raw magnetite with a soda ash and 500 mB of water, superheated, "
         "are the salt roast and the water leach: 250 mB of sodium vanadate liquor, and three crushed iron ore still good to smelt. 250 mB of the liquor and an ammonium chloride, heated, "
@@ -1255,8 +1260,8 @@ def chemicals():
         "The Claus unit burns a third of that and lets the rest react with it: 1,000 mB of hydrogen sulfide and 500 mB of air, heated, drop two sulfur dust. "
         "Texas, Louisiana and the Persian Gulf make their sulfur this way and ship it to acid plants that have no sulfur of their own.", "Sulfur from oil") + pages_of(
         "Before the oil, pyrite. A pyrite lode is a lens of iron sulfide with a little chalcopyrite, sphalerite and galena through it, a massive sulfide, as at Rio Tinto, "
-        "and for a century the acid works of Europe roasted it: two raw pyrite with 1,000 mB of air in a heated basin give 500 mB of sulfur dioxide and two raw hematite, "
-        "the cinder, which the blast furnace still takes. Huelva, downstream of Rio Tinto, is a copper-smelting acid hub to this day.", "Pyrite") + pages_of(
+        "and for a century the acid works of Europe roasted it: a raw pyrite burnt in the fluid-bed roaster at 850 °C on 500 mB of air gives 250 mB of sulfur dioxide "
+        "and a raw hematite, the cinder, which the blast furnace still takes. Huelva, downstream of Rio Tinto, is a copper-smelting acid hub to this day.", "Pyrite") + pages_of(
         "The Nether has the one ore with a reason to be there. Native sulfur is the yellow crust a fumarole leaves, on the basalt deltas and in the soul sand valleys, "
         "as the vents of Kawah Ijen leave it, where it is still carried down the crater by the basketful. A millstone or crushing wheels grind the raw crust to sulfur dust, "
         "and three sulfur dust with a nitrate in The Factory Must Grow's vat are its own acid.", "Native sulfur") + pages_of(
