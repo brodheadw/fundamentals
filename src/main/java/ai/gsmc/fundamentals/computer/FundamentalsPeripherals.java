@@ -147,17 +147,17 @@ public final class FundamentalsPeripherals implements GenericPeripheral {
     }
 
     @LuaFunction(mainThread = true)
-    public final int getPowerUsage(IElectric electric) {
+    public final float getPowerUsage(IElectric electric) {
         return electric.getPowerUsage();
     }
 
     @LuaFunction(mainThread = true)
-    public final int getPowerGeneration(IElectric electric) {
+    public final float getPowerGeneration(IElectric electric) {
         return electric.powerGeneration();
     }
 
     @LuaFunction(mainThread = true)
-    public final int getNetworkPowerUsage(IElectric electric) {
+    public final float getNetworkPowerUsage(IElectric electric) {
         return electric.getNetworkPowerUsage();
     }
 

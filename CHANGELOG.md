@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.0-community
+
+- Fundamentals runs on Create: TFMG Community Edition (1.3.3a and on) in place of The Factory Must Grow, and on Chemica 0.7.0 and on, the first built for it. Every vat recipe is in its format: the vat types are steel, fireproof and cast iron, and a vat's heat is the sum of the burners on its floor, a kindled blaze 1 and a seething one 2.
+- Molten metal is counted as Community Edition and Create Big Cannons count it, 90 mB to an ingot, 10 to a nugget and 810 to a block, and slag 80 mB to a blast furnace charge; every melt, cast and furnace output here moved with it, so an ingot of metal still casts an ingot.
+- Its own recipes that it moved are put right where they moved to: galena crushes to raw galena, lead, lithium and nickel never come straight out of a furnace, and its galena and bauxite no longer generate. Chemica 0.7.1's ore-doubling acid leaching is switched off.
+- The capacitor and transistor are Community Edition's renamed ones; its smokestack takes furnace gas by its exhaustable tag.
+
 ## 0.45.0-spodumene
 
 - Spodumene is mined as rock, as every modern lithium mine mines it: spodumene ore breaks into lumps of spodumene pegmatite, two or three from the core of a body, one from the edge, and crushing wheels or a millstone free the raw spodumene from them along with the rest of the rock, plagioclase feldspar, quartz and muscovite, and once in fifty a raw columbite. Nothing is picked out by hand. Beryl and columbite pockets still drop their crystals.

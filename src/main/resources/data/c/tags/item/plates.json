@@ -14,5 +14,23 @@
     "#c:plates/titanium",
     "#c:plates/zircaloy",
     "#c:plates/zirconium"
+  ],
+  "remove": [
+    {
+      "id": "chemica:silver_sheet",
+      "required": false
+    },
+    {
+      "id": "chemica:titanium_sheet",
+      "required": false
+    },
+    {
+      "id": "chemica:polyethylene_sheet",
+      "required": false
+    },
+    {
+      "id": "chemica:polyvinyl_chloride_sheet",
+      "required": false
+    }
   ]
 }

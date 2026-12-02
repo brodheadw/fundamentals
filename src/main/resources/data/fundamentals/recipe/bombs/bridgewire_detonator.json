@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "tfmg:capacitor_item"
+      "item": "tfmg:capacitor"
     },
     {
       "tag": "c:nuggets/gold"

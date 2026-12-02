@@ -1,5 +1,5 @@
 {
-  "type": "tfmg:vat_machine_recipe",
+  "type": "tfmg:vat",
   "ingredients": [
     {
       "item": "tfmg:coated_circuit_board"
@@ -15,6 +15,10 @@
       "fluid": "tfmg:air"
     }
   ],
+  "machines": [
+    "tfmg:mixer"
+  ],
+  "min_size": 1,
   "processing_time": 100,
   "results": [
     {

@@ -10,7 +10,6 @@ import com.drmangotea.tfmg.content.electricity.lights.neon_tube.NeonTubeBlockEnt
 import com.drmangotea.tfmg.content.electricity.network.large_switch.LargeSwitchBlockEntity;
 import com.drmangotea.tfmg.content.electricity.network.transformer.large.LargeTransformerBlockEntity;
 import com.drmangotea.tfmg.content.electricity.storage.AccumulatorBlockEntity;
-import com.drmangotea.tfmg.content.electricity.utilities.converter.ConverterBlockEntity;
 import com.drmangotea.tfmg.content.electricity.utilities.electric_motor.ElectricMotorBlockEntity;
 import com.drmangotea.tfmg.content.electricity.utilities.electric_pump.ElectricPumpBlockEntity;
 import com.drmangotea.tfmg.content.machinery.vat.electrode_holder.ElectrodeHolderBlockEntity;
@@ -31,7 +30,7 @@ public final class Losses {
         return block instanceof ElectricMotorBlockEntity ? 0.9
                 : block instanceof VoltageAlteringBlockEntity || block instanceof LargeTransformerBlockEntity ? 0.98
                 : block instanceof LargeSwitchBlockEntity ? 1
-                : block instanceof ConverterBlockEntity || block instanceof AccumulatorBlockEntity ? 0.95
+                : block instanceof AccumulatorBlockEntity ? 0.95
                 : block instanceof ai.gsmc.fundamentals.storage.StoreBlockEntity store ? store.efficiency()
                 : block instanceof PowerSupplyBlockEntity ? 0.85
                 : block instanceof ElectricPumpBlockEntity ? 0.7
@@ -50,7 +49,7 @@ public final class Losses {
 
     public static void report(IElectric block) {
         if (block.getLevelAccessor() instanceof ServerLevel level) {
-            Energy.dissipate(level, block.getBlockPos(), watts(block) * PERIOD);
+            Energy.dissipate(level, block.getPos(), watts(block) * PERIOD);
         }
     }
 }

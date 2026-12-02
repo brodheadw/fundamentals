@@ -47,7 +47,7 @@ public class SolarPanelBlockEntity extends ElectricBlockEntity implements com.si
     }
 
     @Override
-    public int powerGeneration() {
+    public float powerGeneration() {
         return WATTS * sun / 15;
     }
 }

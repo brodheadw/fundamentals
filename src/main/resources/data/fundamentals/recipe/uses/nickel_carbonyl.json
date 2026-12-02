@@ -1,8 +1,8 @@
 {
-  "type": "tfmg:vat_machine_recipe",
+  "type": "tfmg:vat",
   "allowed_vat_types": [
-    "tfmg:steel_vat",
-    "tfmg:firebrick_lined_vat"
+    "tfmg:steel",
+    "tfmg:fireproof"
   ],
   "machines": [],
   "min_size": 1,
@@ -30,5 +30,5 @@
       "chance": 0.1
     }
   ],
-  "heat_requirement": "heated"
+  "heat_level": 1
 }

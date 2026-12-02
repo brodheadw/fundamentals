@@ -1,6 +1,6 @@
 package ai.gsmc.fundamentals.plastics;
 
-import com.drmangotea.tfmg.content.decoration.pipes.TFMGPipeBlock;
+import com.drmangotea.tfmg.content.decoration.pipes.block.TFMGPipeBlock;
 import com.drmangotea.tfmg.content.decoration.pipes.TFMGPipes;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
 import net.minecraft.core.BlockPos;

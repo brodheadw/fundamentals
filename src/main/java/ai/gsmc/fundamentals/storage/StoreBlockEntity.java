@@ -4,7 +4,6 @@ import ai.gsmc.fundamentals.goggles.Readout;
 import com.drmangotea.tfmg.content.electricity.base.ElectricBlockEntity;
 import com.drmangotea.tfmg.content.electricity.base.IElectric;
 import com.drmangotea.tfmg.content.electricity.storage.AccumulatorBlockEntity;
-import com.drmangotea.tfmg.content.electricity.utilities.converter.ConverterBlockEntity;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -100,7 +99,7 @@ public abstract class StoreBlockEntity extends ElectricBlockEntity implements IH
         if (!isHead() || getData().getVoltage() <= Math.round(volts()) || energy() >= capacity()) return 0;
         double others = 0;
         for (IElectric member : getOrCreateElectricNetwork().members) {
-            if (!(member instanceof StoreBlockEntity || member instanceof AccumulatorBlockEntity || member instanceof ConverterBlockEntity)) {
+            if (!(member instanceof StoreBlockEntity || member instanceof AccumulatorBlockEntity)) {
                 others += member.getPowerUsage();
             }
         }
@@ -121,8 +120,8 @@ public abstract class StoreBlockEntity extends ElectricBlockEntity implements IH
     }
 
     @Override
-    public int powerGeneration() {
-        return canPower() ? (int) Math.min(maxDischargeWatts(), Integer.MAX_VALUE) : 0;
+    public float powerGeneration() {
+        return canPower() ? (float) maxDischargeWatts() : 0;
     }
 
     @Override

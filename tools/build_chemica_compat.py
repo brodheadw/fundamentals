@@ -12,7 +12,7 @@ from paint_separation import CREATE_JAR
 C_TAGS = DATA.parent / "c/tags"
 CHEMICA = DATA.parent / "chemica/recipe"
 CRUSHING = DATA.parent / "create/recipe/crushing"
-CHEMICA_JAR = next(Path.home().glob(".gradle/caches/modules-2/files-2.1/maven.modrinth/chemica/*/*/chemica-*.jar"))
+CHEMICA_JAR = common.modrinth_jar("chemica", "chemica")
 LOADED = [{"type": "neoforge:mod_loaded", "modid": "chemica"}]
 
 SHARED = {
@@ -35,9 +35,13 @@ ITEMS = {"salt": ("salt", "dusts/salt"), "soda_ash": ("soda_ash", "dusts/soda_as
 STOOD_IN = {"chemica:salt", "chemica:purified_graphite_flakes", "chemica:silver_sheet", "chemica:titanium_sheet",
             "chemica:polyethylene_sheet", "chemica:polyvinyl_chloride_sheet"}
 SHEETS = {"pvc": "fundamentals:pvc_sheet", "polyethylene": "tfmg:plastic_sheet"}
+THEIR_SHEETS = {"pvc": "chemica:polyvinyl_chloride_sheet", "polyethylene": "chemica:polyethylene_sheet"}
 CHEMICA_SHEETS = ["chemica:polyethylene_sheet", "chemica:polyvinyl_chloride_sheet", "chemica:polytetrafluoroethylene_sheet"]
 
 SWITCHED_OFF = {
+    # Chemica 0.7.1's acid leaching dissolves a crushed ore straight to twice its metal; each of these metals has its real chain here
+    **{f"vat_machine_recipe/leaching_{metal}": "ore doubling: a crushed ore leached straight to twice its metal; ours runs the metal's own chain"
+       for metal in ("antimony", "chromium", "cobalt", "fervorite", "gold", "molybdenum", "platinum", "silver", "tin", "vanadium", "zelosite")},
     "mixing/salt": "salt boiled out of fresh water; it comes from seawater or halite",
     "mixing/brine": "our brine, from the same salt and water",
     "hot_blast/nitrogen": "ammonia from nitrogen and hydrogen in a hot blast stove, with no catalyst; Haber's wants iron, as ours has",
@@ -249,10 +253,12 @@ def main():
         ours = [f"fundamentals:{name}"] + ([f"fundamentals:{name}_flowing"] if name in ACIDS else [])
         write(C_TAGS / f"fluid/{tag}.json", {"replace": False, "values": ours + optional([f"chemica:{theirs}", f"chemica:flowing_{theirs}"])})
         write(DATA / f"tags/fluid/{name}.json", {"replace": False, "values": [f"#c:{tag}"]})
-    for ours, (_, tag) in ITEMS.items():
-        write(C_TAGS / f"item/{tag}.json", {"replace": False, "values": [f"fundamentals:{ours}"]})
+    for ours, (theirs, tag) in ITEMS.items():
+        # Chemica's salt is a hidden duplicate of ours, so it comes out of the shared tag; its soda ash is still made and stays
+        removed = {"remove": optional([f"chemica:{theirs}"])} if ours == "salt" else {}
+        write(C_TAGS / f"item/{tag}.json", {"replace": False, "values": [f"fundamentals:{ours}"], **removed})
     for plastic, sheet in SHEETS.items():
-        write(C_TAGS / f"item/plates/{plastic}.json", {"replace": False, "values": [sheet]})
+        write(C_TAGS / f"item/plates/{plastic}.json", {"replace": False, "values": [sheet], "remove": optional([THEIR_SHEETS[plastic]])})
     for modifier in ("add_ores", "add_striated_ores_overworld", "add_striated_ores_nether"):
         write(CHEMICA.parent / f"neoforge/biome_modifier/{modifier}.json", {"neoforge:conditions": LOADED, "type": "neoforge:none"})
 
@@ -303,6 +309,18 @@ def main():
     with zipfile.ZipFile(CHEMICA_JAR) as jar:
         # its ores no longer generate and our recipes stand in for its metals
         hidden = common.hide_dead(jar, "chemica", lambda i: bool(ORE_ITEM.fullmatch(i)) or i in metals or i in STOOD_IN)
+        # a hidden duplicate left in any shared c: tag cycles beside ours wherever a recipe takes the tag, so it comes out of each
+        dead = {v["id"] for v in json.loads((DATA / "tags/item/hidden/chemica.json").read_text())["values"]}
+        for entry in jar.namelist():
+            if not (entry.startswith("data/c/tags/item/") and entry.endswith(".json")):
+                continue
+            leaked = [v for v in json.loads(jar.read(entry))["values"] if isinstance(v, str) and v in dead]
+            if leaked:
+                ours = DATA.parent / entry[len("data/"):]
+                tag = json.loads(ours.read_text()) if ours.exists() else {"replace": False, "values": []}
+                removed = {r["id"] if isinstance(r, dict) else r for r in tag.get("remove", [])}
+                tag["remove"] = tag.get("remove", []) + optional([i for i in leaked if i not in removed])
+                write(ours, tag)
     print(f"wrote {len(SHARED)} shared reagents, {rewritten} of Chemica's recipes rewritten, {off} switched off, {repaired} crushing repaired, {hidden} dead items hidden")
 
 

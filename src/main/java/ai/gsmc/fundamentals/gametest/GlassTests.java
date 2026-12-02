@@ -117,7 +117,7 @@ public class GlassTests {
         helper.setBlock(tube.above(), Blocks.STONE);
         helper.setBlock(tube, Glass.block("alarm_tube"));
         helper.setBlock(generator, creative);
-        int[] running = new int[1];
+        float[] running = new float[1];
         helper.startSequence()
                 .thenWaitUntil(() -> {
                     helper.assertTrue(helper.getBlockState(tube).getValue(AlarmTubeBlock.LIT), "the alarm tube on the ceiling blinks as the door unseals");

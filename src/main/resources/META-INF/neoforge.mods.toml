@@ -64,7 +64,8 @@ side = "BOTH"
 [[dependencies.${id}]]
 modId = "chemica"
 type = "optional"
-versionRange = "*"
+# 0.7.0 is the first Chemica built on TFMG Community Edition; older ones crash on it
+versionRange = "[0.7.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

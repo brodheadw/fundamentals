@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tfmg:furnace_gas",
+    {
+      "id": "tfmg:flowing_furnace_gas",
+      "required": false
+    }
+  ]
+}

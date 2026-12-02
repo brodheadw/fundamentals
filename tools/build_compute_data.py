@@ -176,7 +176,7 @@ def shaped(result, pattern, key, count=1, kind="minecraft:crafting_shaped"):
 
 
 recipe("compute/power_supply", shaped(m("power_supply"), ["PWP", "CTD", "PWP"],
-                              {"P": "#c:plates/iron", "W": "#c:wires/copper", "C": "tfmg:capacitor_item", "T": "tfmg:electromagnetic_coil", "D": "tfmg:electric_diode"}))
+                              {"P": "#c:plates/iron", "W": "#c:wires/copper", "C": "tfmg:capacitor", "T": "tfmg:electromagnetic_coil", "D": "tfmg:electric_diode"}))
 
 # --- CC: Tweaked, rebuilt from real parts ---------------------------------
 CC = {}

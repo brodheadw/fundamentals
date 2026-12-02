@@ -7,7 +7,7 @@ import ai.gsmc.fundamentals.power.LampBlock;
 import ai.gsmc.fundamentals.plastics.Plastics;
 import ai.gsmc.fundamentals.separation.PlasticTankBlock;
 import ai.gsmc.fundamentals.separation.Separation;
-import com.drmangotea.tfmg.content.decoration.pipes.TFMGPipeAttachmentModel;
+import com.drmangotea.tfmg.content.decoration.pipes.rendering.TFMGPipeAttachmentModel;
 import com.drmangotea.tfmg.content.decoration.pipes.TFMGPipes;
 import com.simibubi.create.CreateClient;
 import net.minecraft.client.renderer.RenderType;

@@ -103,7 +103,7 @@ public class ReactorBlockEntity extends ElectricBlockEntity implements PlantCont
     public int voltageGeneration() { return 0; }
 
     @Override
-    public int powerGeneration() { return 0; }
+    public float powerGeneration() { return 0; }
 
     public double pumpSpeed() {
         int volts = getData().getVoltage();

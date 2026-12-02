@@ -84,11 +84,19 @@ public class FirstPowerTests {
         return amount;
     }
 
-    private static String readings(List<GeneratorBlockEntity> generators, List<ElectrodeHolderBlockEntity> holders) {
+    private static String readings(List<GeneratorBlockEntity> generators, List<ElectrodeHolderBlockEntity> holders, List<TransformerBlockEntity> transformers) {
         return "generators " + generators.stream().map(g -> g.voltageGeneration() + " V/" + g.powerGeneration() + " W").toList()
                 + ", source network " + generators.getFirst().getNetworkPowerGeneration() + " W"
-                + ", electrodes " + holders.stream().map(h -> h.getData().getVoltage() + " V/" + h.getCurrent()
-                + " A/" + h.getPowerUsage() + " W, powered=" + h.canWork()).toList();
+                + ", electrodes " + holders.stream().map(h -> h.getData().getVoltage() + " V/" + h.getCurrent() + " A/" + h.getPowerUsage() + " W, powered="
+                        + h.canWork() + ", net " + h.getData().getId() + " use " + h.getNetworkPowerUsage() + " W of " + h.getNetworkPowerGeneration()).toList()
+                + ", transformers " + transformers.stream().map(FirstPowerTests::reading).toList();
+    }
+
+    private static String reading(TransformerBlockEntity t) {
+        var hub = t.getControlledBlock();
+        String out = t.getOutputVoltage() + " V " + t.getOutputPower() + " W, net " + t.getData().getId();
+        return hub == null ? out + ", no hub" : out + ", hub gen " + hub.powerGeneration() + " W, hub net " + hub.getData().getId() + " gen "
+                + hub.getNetworkPowerGeneration() + " use " + hub.getNetworkPowerUsage() + " at " + hub.getData().getVoltage() + " V";
     }
 
     @GameTest(template = "battery", timeoutTicks = 2400)
@@ -101,7 +109,7 @@ public class FirstPowerTests {
         helper.assertTrue(transformerItem.is(TFMGBlocks.TRANSFORMER.asItem()), "the iron-core recipe must make a working transformer");
         ItemStack unfinishedCoil = recipeResult(helper, "fundamentals:uses/electromagnetic_coil_with_iron_core");
         helper.assertTrue(unfinishedCoil.is(TFMGItems.UNFINISHED_ELECTROMAGNETIC_COIL.get()), "iron cores must still need winding");
-        ItemStack spool = recipeResult(helper, "tfmg:copper_spool");
+        ItemStack spool = recipeResult(helper, "tfmg:crafting/copper_spool");
 
         List<CreativeMotorBlockEntity> motors = new ArrayList<>();
         List<GeneratorBlockEntity> generators = new ArrayList<>();
@@ -135,7 +143,7 @@ public class FirstPowerTests {
             BlockPos holderPos = VAT.offset(branch, 1, branch);
             helper.setBlock(holderPos, TFMGBlocks.ELECTRODE_HOLDER.getDefaultState());
             ElectrodeHolderBlockEntity holder = helper.getBlockEntity(holderPos);
-            holder.setElectrode(TFMGItems.GRAPHITE_ELECTRODE.asStack(), false);
+            holder.setElectrode(com.drmangotea.tfmg.registry.TFMGElectrodes.GRAPHITE.get());
             holders.add(holder);
             BlockPos outputPos = holderPos.above();
             hub(helper, outputPos);
@@ -170,12 +178,27 @@ public class FirstPowerTests {
             sequence.thenExecute(() -> {
                 for (WindingMachineBlockEntity winder : winders) {
                     BlockEntityBehaviour.get(winder, ScrollValueBehaviour.TYPE).setValue(target / 10);
-                    winder.spool = spool.copy();
+                    winder.setSpool(spool.copy());
                     helper.assertTrue(winder.inventory.insertItem(0, unfinishedCoil.copyWithCount(1), false).isEmpty(), "winder rejected an iron core");
                 }
-            }).thenWaitUntil(() -> {
+            });
+            if (target > 100) {
+                // the winding recipe makes a coil of 100 turns; wound again, the coil takes a turn at a time up to the setting
+                sequence.thenWaitUntil(() -> {
+                    for (WindingMachineBlockEntity winder : winders) {
+                        helper.assertTrue(winder.getOutput().getOrDefault(TFMGDataComponents.COIL_TURNS, 0) == 100, "the first winding should give 100 turns");
+                    }
+                }).thenExecute(() -> {
+                    for (WindingMachineBlockEntity winder : winders) {
+                        ItemStack first = winder.outputInventory.extractItem(0, 1, false);
+                        winder.setSpool(spool.copy());
+                        helper.assertTrue(winder.inventory.insertItem(0, first, false).isEmpty(), "winder rejected a coil to wind on");
+                    }
+                });
+            }
+            sequence.thenWaitUntil(() -> {
                 for (WindingMachineBlockEntity winder : winders) {
-                    ItemStack coil = winder.inventory.getStackInSlot(0);
+                    ItemStack coil = winder.getOutput();
                     helper.assertTrue(coil.is(TFMGItems.ELECTROMAGNETIC_COIL.get())
                                     && coil.getOrDefault(TFMGDataComponents.COIL_TURNS, 0) == target,
                             "the kinetic winder should produce " + target + " turns, got "
@@ -183,7 +206,7 @@ public class FirstPowerTests {
                 }
             }).thenExecute(() -> {
                 for (int branch = 0; branch < 3; branch++) {
-                    ItemStack coil = winders.get(branch).inventory.extractItem(0, 1, false);
+                    ItemStack coil = winders.get(branch).outputInventory.extractItem(0, 1, false);
                     TransformerBlockEntity transformer = (index < 2 ? firstStage : secondStage).get(branch);
                     if (index % 2 == 0) {
                         transformer.primaryCoil = coil;
@@ -191,6 +214,7 @@ public class FirstPowerTests {
                         transformer.secondaryCoil = coil;
                     }
                     transformer.updateCoils();
+                    transformer.updateNetwork();
                 }
             });
         }
@@ -206,18 +230,18 @@ public class FirstPowerTests {
                     VatBlockEntity vat = vat(helper);
                     helper.assertTrue(generators.stream().allMatch(g -> g.powerGeneration() > 0)
                                     && holders.stream().allMatch(h -> h.getCurrent() >= 5 && h.canWork() && h.canOperate(vat)),
-                            "the steel generators must power all three real electrode circuits: " + readings(generators, holders));
+                            "the steel generators must power all three real electrode circuits: " + readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList()));
                 })
-                .thenWaitUntil(() -> helper.assertTrue(output(vat(helper), "tfmg:liquid_silicon") == 144
+                .thenWaitUntil(() -> helper.assertTrue(output(vat(helper), "tfmg:liquid_silicon") == 90
                                 && output(vat(helper), "tfmg:furnace_gas") == 250,
-                        "the powered vat must finish one silicon batch: " + readings(generators, holders)))
+                        "the powered vat must finish one silicon batch: " + readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList())))
                 .thenExecute(() -> {
                     VatBlockEntity vat = vat(helper);
                     helper.assertTrue(vat.inputInventory.getStackInSlot(0).isEmpty() && vat.inputInventory.getStackInSlot(1).isEmpty(),
                             "making silicon must consume three quartz and one charcoal");
                     helper.assertTrue(holders.stream().allMatch(h -> h.getCurrent() >= 5 && h.canWork()),
-                            "power must remain sufficient through completion: " + readings(generators, holders));
-                    Fundamentals.LOGGER.info("First power verified: 144 mB silicon, 250 mB carbon dioxide; {}", readings(generators, holders));
+                            "power must remain sufficient through completion: " + readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList()));
+                    Fundamentals.LOGGER.info("First power verified: 90 mB silicon, 250 mB carbon dioxide; {}", readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList()));
                 })
                 .thenSucceed();
     }

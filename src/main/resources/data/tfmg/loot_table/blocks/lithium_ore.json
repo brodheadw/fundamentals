@@ -31,7 +31,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "fundamentals:raw_spodumene",
+              "name": "fundamentals:spodumene_pegmatite",
               "functions": [
                 {
                   "function": "minecraft:set_count",

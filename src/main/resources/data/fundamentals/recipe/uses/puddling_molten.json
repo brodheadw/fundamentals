@@ -3,7 +3,7 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "amount": 288,
+      "amount": 180,
       "fluid": "fundamentals:molten_pig_iron"
     },
     {
