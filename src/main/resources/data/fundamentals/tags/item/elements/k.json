@@ -8,6 +8,7 @@
     "fundamentals:raw_sylvite",
     "fundamentals:sylvite_ore",
     "minecraft:gunpowder",
-    "tfmg:nitrate_dust"
+    "tfmg:nitrate_dust",
+    "fundamentals:muscovite"
   ]
 }

@@ -70,6 +70,7 @@
     "tfmg:bauxite",
     "tfmg:bauxite_powder",
     "tfmg:lithium_charge",
-    "tfmg:thermite_powder"
+    "tfmg:thermite_powder",
+    "fundamentals:muscovite"
   ]
 }

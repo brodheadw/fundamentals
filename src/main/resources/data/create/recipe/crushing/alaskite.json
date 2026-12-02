@@ -1,0 +1,30 @@
+{
+  "type": "create:crushing",
+  "processing_time": 250,
+  "ingredients": [
+    {
+      "item": "fundamentals:alaskite"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:plagioclase_feldspar"
+    },
+    {
+      "id": "fundamentals:plagioclase_feldspar",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.75
+    },
+    {
+      "id": "fundamentals:muscovite",
+      "chance": 0.25
+    },
+    {
+      "id": "fundamentals:raw_garnet",
+      "chance": 0.05
+    }
+  ]
+}

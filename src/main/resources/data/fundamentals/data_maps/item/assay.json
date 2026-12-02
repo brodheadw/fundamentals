@@ -5220,6 +5220,23 @@
       "elements": {
         "S": 100.0
       }
+    },
+    "fundamentals:high_purity_quartz": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
+    "fundamentals:muscovite": {
+      "elements": {
+        "O": 48.2,
+        "Si": 21.15,
+        "Al": 20.32,
+        "K": 9.82,
+        "H": 0.51
+      },
+      "formula": "KAl3Si3O10(OH)2"
     }
   }
 }

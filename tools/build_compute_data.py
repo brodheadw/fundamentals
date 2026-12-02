@@ -42,7 +42,7 @@ def m(x):
 # --- materials -------------------------------------------------------------
 # Fused silica: quartz melted past 1,700 C, the only glass that passes deep UV and holds still under a projection lens.
 recipe("compute/fused_quartz", {"type": "create:mixing", "heat_requirement": "superheated",
-                            "ingredients": [ing("minecraft:quartz_block")], "results": [out(m("fused_quartz"), 2)]})
+                            "ingredients": [ing(m("high_purity_quartz")), ing(m("high_purity_quartz"))], "results": [out(m("fused_quartz"))]})
 # Novolac: phenol condensed with formaldehyde under an acid catalyst, a little short of one to one; the resin every positive photoresist is built on.
 recipe("compute/novolac_resin", {"neoforge:conditions": CHEMICA_LOADED, "type": "tfmg:vat_machine_recipe", "heat_requirement": "heated",
                              "allowed_vat_types": ["tfmg:steel_vat", "tfmg:firebrick_lined_vat"], "machines": ["tfmg:mixing"], "min_size": 1, "processing_time": 100,

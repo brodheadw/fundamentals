@@ -75,6 +75,7 @@ public class MineralTests {
             new Case("gold_quartz_vein", "native_gold", Biomes.JAGGED_PEAKS),
             new Case("carbonatite_plug", "pyrochlore", Biomes.BADLANDS),
             new Case("spodumene_pegmatite", "columbite", Biomes.BADLANDS),
+            new Case("alaskite_body", "garnet", Biomes.JAGGED_PEAKS),
             new Case("evaporite_bed", "sylvite", Biomes.DESERT));
 
     private static boolean generates(ServerLevel level, ResourceKey<Biome> biome, String feature) {

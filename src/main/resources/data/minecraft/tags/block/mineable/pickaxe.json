@@ -242,6 +242,7 @@
     "fundamentals:cooling_tower",
     "fundamentals:plant_part",
     "fundamentals:plant_shell",
-    "fundamentals:corium"
+    "fundamentals:corium",
+    "fundamentals:alaskite"
   ]
 }
