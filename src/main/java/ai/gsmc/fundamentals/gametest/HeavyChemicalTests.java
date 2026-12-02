@@ -59,16 +59,14 @@ public class HeavyChemicalTests {
     @GameTest(template = "empty")
     public void theContactProcessRunsOverVanadiumPentoxide(GameTestHelper helper) {
         helper.assertTrue(takes(processing(helper, "fundamentals:uses/sulfur_dioxide"), "tfmg:sulfur_dust"), "sulfur burns to sulfur dioxide");
-        ProcessingRecipe<?, ?> converter = processing(helper, "fundamentals:uses/sulfur_trioxide");
-        helper.assertTrue(takes(converter, "fundamentals:vanadium_pentoxide") && takesFluid(converter, "fundamentals:sulfur_dioxide")
-                && givesFluid(converter, "fundamentals:sulfur_trioxide"), "the converter takes sulfur dioxide over vanadium pentoxide to the trioxide");
+        helper.assertTrue(recipe(helper, "fundamentals:uses/sulfur_trioxide").isEmpty(), "the converter is a column of catalyst beds, not a heated vat");
         helper.assertTrue(takesFluid(processing(helper, "fundamentals:uses/oleum"), "fundamentals:sulfur_trioxide"), "the trioxide is absorbed to oleum");
         helper.assertTrue(givesFluid(processing(helper, "fundamentals:uses/sulfuric_acid_from_oleum"), "tfmg:sulfuric_acid"), "oleum lets down to The Factory's sulfuric acid");
         helper.assertTrue(takes(processing(helper, "fundamentals:uses/sodium_vanadate_liquor"), "fundamentals:raw_magnetite")
                 && takes(processing(helper, "fundamentals:uses/vanadium_pentoxide"), "fundamentals:ammonium_chloride"),
                 "vanadium pentoxide comes from magnetite without Chemica");
-        helper.assertTrue(givesFluid(processing(helper, "fundamentals:uses/zinc_oxide_from_sphalerite_with_sulfur_dioxide"), "fundamentals:sulfur_dioxide"),
-                "a sulfide roasted in a basin gives its sulfur dioxide up");
+        helper.assertTrue(((ai.gsmc.fundamentals.roast.RoasterRecipe) recipe(helper, "fundamentals:roaster/zinc_oxide_from_sphalerite").orElseThrow()).sulfurDioxide() > 0,
+                "a sulfide roasted in the fluid-bed roaster gives its sulfur dioxide up");
         helper.succeed();
     }
 
@@ -80,8 +78,8 @@ public class HeavyChemicalTests {
                 "hydrotreating takes heavy oil's sulfur off as hydrogen sulfide");
         ProcessingRecipe<?, ?> claus = processing(helper, "fundamentals:uses/claus_sulfur");
         helper.assertTrue(takesFluid(claus, "fundamentals:hydrogen_sulfide") && gives(claus, "tfmg:sulfur_dust"), "the Claus unit drops sulfur");
-        ProcessingRecipe<?, ?> pyrite = processing(helper, "fundamentals:uses/raw_hematite_from_pyrite_with_sulfur_dioxide");
-        helper.assertTrue(takes(pyrite, "fundamentals:raw_pyrite") && gives(pyrite, "fundamentals:raw_hematite") && givesFluid(pyrite, "fundamentals:sulfur_dioxide"),
+        var pyrite = (ai.gsmc.fundamentals.roast.RoasterRecipe) recipe(helper, "fundamentals:roaster/raw_hematite_from_pyrite").orElseThrow();
+        helper.assertTrue(pyrite.result().is(BuiltInRegistries.ITEM.get(ResourceLocation.parse("fundamentals:raw_hematite"))) && pyrite.sulfurDioxide() > 0,
                 "pyrite roasts to cinder and sulfur dioxide");
         helper.assertTrue(takes(processing(helper, "fundamentals:uses/sulfur_dust_from_native_sulfur_milling"), "fundamentals:raw_native_sulfur"),
                 "the Nether's fumarole crust grinds to sulfur dust");
@@ -161,8 +159,8 @@ public class HeavyChemicalTests {
                 "fundamentals:roasting/roasted_pentlandite_campfire_cooking", "fundamentals:roasting/roasted_galena_smoking"}) {
             helper.assertTrue(recipe(helper, id).isEmpty(), id + " skips the zinc circuit");
         }
-        helper.assertTrue(gives(processing(helper, "fundamentals:uses/zinc_oxide_from_sphalerite_with_sulfur_dioxide"), "fundamentals:calomel"),
-                "the roaster gas gives up the ore's mercury as calomel");
+        helper.assertTrue(((ai.gsmc.fundamentals.roast.RoasterRecipe) recipe(helper, "fundamentals:roaster/zinc_oxide_from_sphalerite").orElseThrow()).byproduct()
+                .is(BuiltInRegistries.ITEM.get(ResourceLocation.parse("fundamentals:calomel"))), "the roaster gas gives up the ore's mercury as calomel");
         ProcessingRecipe<?, ?> purification = processing(helper, "fundamentals:uses/zinc_sulfate_liquor");
         for (String cake : new String[] {"fundamentals:copper_cement", "fundamentals:cobalt_cake", "fundamentals:cadmium_sponge"}) {
             helper.assertTrue(gives(purification, cake), "zinc dust cements out " + cake);

@@ -1,0 +1,32 @@
+{
+  "name": "Fluid-bed roaster",
+  "category": "fundamentals:ironworking",
+  "icon": "fundamentals:fluid_bed_roaster",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A sulfide is roasted by burning its own sulfur. A fluid-bed roaster is a tall firebrick-lined shaft with air blown up through a grate in its floor, hard enough that the concentrate on the grate lifts and boils like a liquid. Every zinc plant roasts this way, since Lurgi and Vieille Montagne built the first in the 1950s, and many copper and pyrite plants too.",
+      "title": "Fluid-bed roaster"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stack two to six roaster blocks. The bottom one is the bed: pipe air into it and feed it concentrate by hand, funnel or chute, or into any block of the shaft. The blocks above are the freeboard, where the fines finish burning, and the roaster gas is drawn off the top block. Calcine comes out of the bed to a funnel or a hopper."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Nothing roasts in a cold bed. A burner under the bed brings it up: a blaze burner kindled to 1,000 °C, a firebox to 1,500. Once sulfide is burning the bed holds itself, for each item roasted heats it, and a roaster fed two a second settles near 1,000 °C with no fuel at all, as real ones do. Starve it and it cools until nothing in it will roast; let the air run out and the bed slumps and stops.",
+      "title": "Lighting it"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sphalerite to zinc oxide at 950 °C, now and then a calomel scrubbed from its gas; pyrite to a raw hematite cinder at 850; chalcopyrite part-roasted for the matte at 600; bornite, chalcocite and covellite to copper calcine at 680. Each takes 250 mB of air and gives 125 mB of sulfur dioxide, pyrite twice that. The gas goes to the acid plant: see Sulfuric acid.",
+      "title": "What it roasts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sources: Ullmann's Encyclopedia of Industrial Chemistry, \"Zinc\"; Sinclair, The Extractive Metallurgy of Zinc (AusIMM, 2005); Schlesinger, King, Sole and Davenport, Extractive Metallurgy of Copper, 5th ed. (2011); King, Davenport and Moats, Sulfuric Acid Manufacture, 2nd ed. (2013).",
+      "title": "Sources"
+    }
+  ]
+}

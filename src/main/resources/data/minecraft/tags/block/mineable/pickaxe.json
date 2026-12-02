@@ -243,6 +243,9 @@
     "fundamentals:plant_part",
     "fundamentals:plant_shell",
     "fundamentals:corium",
-    "fundamentals:alaskite"
+    "fundamentals:alaskite",
+    "fundamentals:fluid_bed_roaster",
+    "fundamentals:catalyst_bed",
+    "fundamentals:absorption_tower"
   ]
 }

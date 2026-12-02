@@ -20,7 +20,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Siderite from 500 °C; smithsonite from 400 and hemimorphite from 600, to zinc oxide; bastnäsite and tin concentrate from 600; aluminium hydroxide to alumina from 950; spodumene to its beta form from 1,050; cement raw meal to clinker from 1,450. Spodumene needs a seething blaze; clinker a firebox or a seething blaze. Sulfides do not go in a kiln: they roast in a heated basin with air, where their sulfur dioxide is caught.",
+      "text": "Siderite from 500 °C; smithsonite from 400 and hemimorphite from 600, to zinc oxide; bastnäsite and tin concentrate from 600; aluminium hydroxide to alumina from 950; spodumene to its beta form from 1,050; cement raw meal to clinker from 1,450. Spodumene needs a seething blaze; clinker a firebox or a seething blaze. Sulfides do not go in a kiln: they roast in the fluid-bed roaster, or a heated basin with air, where their sulfur dioxide is caught.",
       "title": "What it roasts"
     }
   ]

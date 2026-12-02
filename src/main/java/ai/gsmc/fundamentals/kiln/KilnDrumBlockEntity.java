@@ -91,7 +91,11 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
     }
 
     private int burner(BlockPos end) {
-        BlockState below = level.getBlockState(end.below());
+        return burnerCelsius(level.getBlockState(end.below()));
+    }
+
+    /** How hot a fire standing below makes what it heats: a lit firebox or a blaze burner by its level; anything else, nothing. */
+    public static int burnerCelsius(BlockState below) {
         // a firebox only ever reads fading once lit; the fire it holds is a real gas or oil flame
         if (below.getBlock() instanceof FireboxBlock) return below.getValue(FireboxBlock.HEAT_LEVEL) == BlazeBurnerBlock.HeatLevel.NONE ? 0 : FIREBOX;
         if (!(below.getBlock() instanceof BlazeBurnerBlock)) return 0;
