@@ -1,0 +1,14 @@
+{
+  "type": "fundamentals:flotation",
+  "ingredient": {
+    "item": "fundamentals:raw_galena"
+  },
+  "result": {
+    "id": "fundamentals:galena_concentrate",
+    "count": 1
+  },
+  "collector": "tfmg:creosote",
+  "reagent": 25,
+  "water": 125,
+  "recovery": 0.92
+}

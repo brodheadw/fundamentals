@@ -246,6 +246,7 @@
     "fundamentals:alaskite",
     "fundamentals:fluid_bed_roaster",
     "fundamentals:catalyst_bed",
-    "fundamentals:absorption_tower"
+    "fundamentals:absorption_tower",
+    "fundamentals:flotation_cell"
   ]
 }

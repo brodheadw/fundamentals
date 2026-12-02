@@ -180,7 +180,7 @@ public class MineralTests {
 
     @GameTest(template = "empty")
     public void graphiteRunsToAnElectrode(GameTestHelper helper) {
-        step(helper, "fundamentals:uses/graphite_concentrate", "fundamentals:raw_graphite", "fundamentals:graphite_concentrate");
+        helper.assertTrue(recipe(helper, "fundamentals:flotation/graphite_concentrate").isPresent(), "graphite should float to concentrate");
         step(helper, "fundamentals:uses/graphite", "fundamentals:graphite_concentrate", "fundamentals:graphite");
         step(helper, "fundamentals:uses/wolframite_concentrate", "fundamentals:raw_wolframite", "fundamentals:wolframite_concentrate");
         helper.assertTrue(takes(processing(helper, "fundamentals:uses/sodium_tungstate_liquor_from_soda_ash"), "fundamentals:wolframite_concentrate"),

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.0-flotation
+
+- A bank of flotation cells: cells in a row on one shaft, each a self-aerating tank whose impeller draws its own air, as Denver's and Wemco's do. Pipe in water and the collector, tip in ground ore, and the concentrate comes off the lip. Each cell floats about half of what reaches it, so a longer bank recovers more, up to what the mineral ever floats: galena on creosote 92 per cent, graphite on kerosene 90, bastnäsite on naphthenic acid 70, as at Mountain Pass. What does not rise goes to the tailings. Galena, graphite and bastnäsite no longer float in a basin under a mixer.
+
 ## 0.43.0-roaster
 
 - A fluid-bed roaster: a firebrick shaft two to six blocks tall with air piped into its bed. A burner under it lights the bed, and once sulfide is burning the roast holds its own heat, near 1,000 °C at full feed, as real zinc roasters run with no fuel; starve it or cut its air and it goes out. Sphalerite (950 °C, a little calomel scrubbed from the gas), pyrite (850), chalcopyrite (600) and bornite, chalcocite and covellite (680) roast in it now, not in a heated basin under a mixer. Its sulfur dioxide is drawn off the top.

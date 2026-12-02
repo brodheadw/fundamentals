@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fundamentals:block/flotation_cell",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "fundamentals:block/flotation_cell"
+    }
+  }
+}

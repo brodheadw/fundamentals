@@ -1,0 +1,32 @@
+{
+  "name": "Flotation",
+  "category": "fundamentals:ironworking",
+  "icon": "fundamentals:flotation_cell",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Froth flotation",
+      "text": "Most of the world's metal ore is floated. Ground fine in water with a little oil, a collector that coats one mineral and makes it shun water, the ore is stirred with air; the coated grains cling to the bubbles and ride up into a froth that spills over the cell's lip, and the rock sinks. Broken Hill made it work on its zinc tailings around 1905, and within thirty years it had remade mining."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lay flotation cells in a row along one axis and turn them with a shaft: the row is one bank. Each impeller draws its own air down the shaft, as Denver's and Wemco's self-aerating cells do, so no blower is needed. Pipe water and the collector into any cell, and tip in ground ore by hand, funnel or chute; the concentrate comes off any cell's lip. At 32 RPM a bank floats an item every four seconds, at 256 every half second."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A longer bank",
+      "text": "No cell floats everything. Each takes about half of what reaches it, so one cell recovers half of what a mineral can give, two three quarters, four fifteen sixteenths. What never rises goes out with the tailings. Engineer's goggles show the bank's length and how much it has floated and lost."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What it floats",
+      "text": "Raw galena on creosote, up to 92 per cent; raw graphite on kerosene, up to 90; bastnäsite dust on naphthenic acid, up to 70, as Mountain Pass floats 65 to 70. Each item takes 125 mB of water and 25 mB of collector, bastnäsite 50."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sources",
+      "text": "Sources: Wills and Finch, Wills' Mineral Processing Technology, 8th ed. (2016); Fuerstenau, Jameson and Yoon, Froth Flotation: A Century of Innovation (SME, 2007); Ullmann's Encyclopedia of Industrial Chemistry, \"Flotation\"."
+    }
+  ]
+}

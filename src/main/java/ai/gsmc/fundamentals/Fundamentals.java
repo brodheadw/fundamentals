@@ -84,6 +84,7 @@ public class Fundamentals {
                 IronWorking.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.flotation.Flotation.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlocks(helper::register);
                 MaterialItems.registerBlocks(helper::register);
                 Electricity.registerBlocks(helper::register);
@@ -112,6 +113,7 @@ public class Fundamentals {
                 IronWorking.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerBlockEntities(helper::register);
+                ai.gsmc.fundamentals.flotation.Flotation.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlockEntities(helper::register);
                 Electricity.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlockEntities(helper::register);
@@ -137,12 +139,14 @@ public class Fundamentals {
                 IronWorking.registerRecipeTypes(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerRecipeTypes(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerRecipeTypes(helper::register);
+                ai.gsmc.fundamentals.flotation.Flotation.registerRecipeTypes(helper::register);
                 Separation.registerRecipeTypes(helper::register);
             });
             event.register(Registries.RECIPE_SERIALIZER, helper -> {
                 IronWorking.registerRecipeSerializers(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerRecipeSerializers(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerRecipeSerializers(helper::register);
+                ai.gsmc.fundamentals.flotation.Flotation.registerRecipeSerializers(helper::register);
                 Separation.registerRecipeSerializers(helper::register);
                 Magnets.registerRecipeSerializers(helper::register);
             });
@@ -170,6 +174,7 @@ public class Fundamentals {
                 IronWorking.registerItems(helper::register);
                 ai.gsmc.fundamentals.kiln.Kiln.registerItems(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerItems(helper::register);
+                ai.gsmc.fundamentals.flotation.Flotation.registerItems(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerItems(helper::register);
                 ai.gsmc.fundamentals.anchor.Anchor.registerItems(helper::register);
                 HandTools.registerItems(helper::register);
@@ -268,6 +273,7 @@ public class Fundamentals {
             ai.gsmc.fundamentals.fission.Fission.registerCapabilities(event);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ai.gsmc.fundamentals.kiln.Kiln.drumEntity(), ai.gsmc.fundamentals.kiln.KilnDrumBlockEntity::handler);
             ai.gsmc.fundamentals.roast.Roast.registerCapabilities(event);
+            ai.gsmc.fundamentals.flotation.Flotation.registerCapabilities(event);
         });
         modBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, ai.gsmc.fundamentals.building.Building::adoptDoors);
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
@@ -277,6 +283,7 @@ public class Fundamentals {
             Titanium.commonSetup();
             ai.gsmc.fundamentals.building.Building.commonSetup();
             ai.gsmc.fundamentals.kiln.Kiln.commonSetup();
+            ai.gsmc.fundamentals.flotation.Flotation.commonSetup();
             ai.gsmc.fundamentals.arm.ProgrammableArm.commonSetup();
             Separation.adoptCastIron();
             if (ModList.get().isLoaded("createnuclear")) {
@@ -316,6 +323,7 @@ public class Fundamentals {
                     IronWorking.items().forEach(output::accept);
                     ai.gsmc.fundamentals.kiln.Kiln.items().forEach(output::accept);
                     ai.gsmc.fundamentals.roast.Roast.items().forEach(output::accept);
+                    ai.gsmc.fundamentals.flotation.Flotation.items().forEach(output::accept);
                     output.accept(ai.gsmc.fundamentals.arm.ProgrammableArm.item());
                     ai.gsmc.fundamentals.anchor.Anchor.items().forEach(output::accept);
                     Separation.items().forEach(output::accept);

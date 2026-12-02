@@ -8,13 +8,13 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /** A pipe connection on a vessel: fills whichever inlet takes the fluid, and drains its outlet down to {@code keep}, never below. */
-record FluidPort(List<FluidTank> inlets, @Nullable FluidTank outlet, int keep) implements IFluidHandler {
+public record FluidPort(List<FluidTank> inlets, @Nullable FluidTank outlet, int keep) implements IFluidHandler {
 
-    static FluidPort in(FluidTank... inlets) {
+    public static FluidPort in(FluidTank... inlets) {
         return new FluidPort(List.of(inlets), null, 0);
     }
 
-    static FluidPort out(FluidTank outlet) {
+    public static FluidPort out(FluidTank outlet) {
         return new FluidPort(List.of(), outlet, 0);
     }
 

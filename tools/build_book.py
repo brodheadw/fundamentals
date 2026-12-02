@@ -886,7 +886,7 @@ def metals():
         "so it lies in schist and gneiss and marble: the flake mines of Heilongjiang, Mozambique's Balama and Madagascar work schist, and Sri Lanka's vein graphite fills cracks in gneiss. "
         "Here it is a band of deepslate deep in any country, the flakes scattered through it.", "Graphite") + pages_of(
         "Flake ore runs ten per cent carbon or so, and graphite floats: it repels water, so a little kerosene, the collector every graphite mill uses, carries the flakes up in the froth. "
-        "Two raw graphite, 250 mB of water and 50 mB of kerosene under a mixer give a graphite concentrate, half the time two. "
+        "In a bank of flotation cells each raw graphite takes 125 mB of water and 25 mB of kerosene, and a long bank floats up to nine in ten to graphite concentrate. "
         "A concentrate is about 95 per cent carbon, the rest silicate. Hydrofluoric acid eats the silicate: two concentrate and 250 mB of it, heated, give two graphite, "
         "the 99.95 per cent the Chinese plants make. Or burn it out: four concentrate under 100 mB of argon between three graphite electrodes in a firebrick-lined vat, "
         "past 2,500 °C, give four.", "Flotation and purification") + pages_of(

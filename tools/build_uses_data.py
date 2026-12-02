@@ -849,8 +849,7 @@ def uranium():
 
 
 def graphite():
-    mixing("graphite_concentrate", item("raw_graphite", 2) + [fluid("minecraft:water", 250), fluid("tfmg:kerosene", 50)],
-           [result("graphite_concentrate"), {"id": "fundamentals:graphite_concentrate", "chance": 0.5}])
+    # graphite is floated in the flotation bank, on kerosene; see recipe/flotation
     mixing("graphite", item("graphite_concentrate", 2) + [fluid("hydrofluoric_acid", 250)], [result("graphite", 2)], "heated")
     write(USES / "graphite_thermal.json", {**ARC, "ingredients": item("graphite_concentrate", 4) + argon(), "results": [result("graphite", 4)]})
     write(USES / "graphite_acheson.json", {**ARC, "ingredients": item("tfmg:coal_coke", 2), "results": [result("graphite", 2)]})
