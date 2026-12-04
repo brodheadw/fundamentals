@@ -1,4 +1,4 @@
-"""Audits our recipes against the whole Wildspell pack: overlaps, dupe loops and shaped-pattern symmetry.
+"""Audits our recipes against the whole Pleroma pack: overlaps, dupe loops and shaped-pattern symmetry.
 
 Loads every recipe and item/fluid tag from vanilla, NeoForge and the pack's mod jars, with our mods read
 from their source trees instead of their jars, then reports:
@@ -25,9 +25,9 @@ HOME = Path.home()
 PROFILE = HOME / "Library/Application Support/ModrinthApp/profiles/Wildspell/mods"
 VANILLA = HOME / ".gradle/caches/fabric-loom/1.21.1/minecraft-merged.jar"
 NEOFORGE = sorted((HOME / "Library/Application Support/ModrinthApp/meta/libraries/net/neoforged/neoforge").glob("21.1.*/neoforge-*-universal.jar"))
-WILL = {"fundamentals": "fundamentals", "wildspellmagic": "wildspell/wildspell-magic", "wildspellmobs": "wildspell/wildspell-mobs",
+WILL = {"fundamentals": "fundamentals", "pleroma": "wildspell/wildspell-magic", "wildspellmobs": "wildspell/wildspell-mobs",
         "fundamentalmagic": "wildspell/fundamental-magic"}
-JAR_PREFIX = {"fundamentals": "fundamentals-", "wildspellmagic": "wildspellmagic-", "wildspellmobs": "wildspellmobs-",
+JAR_PREFIX = {"fundamentals": "fundamentals-", "pleroma": "pleroma-", "wildspellmobs": "wildspellmobs-",
               "fundamentalmagic": "fundamentalmagic-"}
 
 SHAPED = {"minecraft:crafting_shaped", "wildspellmobs:soulseeker"}
