@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.46.1
+- The rotary kiln is a round, hollow drum: an off-white steel shell over a firebrick lining, open down its bore, with a dark riding ring on every other length
+
 ## 0.46.0
 - Moved to TFMG Community Edition (1.3.3a+) and Chemica 0.7+
 - Vat recipes converted to CE's format
