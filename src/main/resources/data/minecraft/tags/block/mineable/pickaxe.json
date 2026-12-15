@@ -157,6 +157,8 @@
     "fundamentals:tesla_coil",
     "fundamentals:kiln_drum",
     "fundamentals:kiln_hood",
+    "fundamentals:arc_furnace",
+    "fundamentals:arc_furnace_electrodes",
     "fundamentals:kiln_support",
     "fundamentals:programmable_arm",
     "fundamentals:seismometer",

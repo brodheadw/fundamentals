@@ -85,6 +85,7 @@ public class Fundamentals {
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.flotation.Flotation.registerBlocks(helper::register);
+                ai.gsmc.fundamentals.arc.ArcFurnace.registerBlocks(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlocks(helper::register);
                 MaterialItems.registerBlocks(helper::register);
                 Electricity.registerBlocks(helper::register);
@@ -114,6 +115,7 @@ public class Fundamentals {
                 ai.gsmc.fundamentals.kiln.Kiln.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.flotation.Flotation.registerBlockEntities(helper::register);
+                ai.gsmc.fundamentals.arc.ArcFurnace.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerBlockEntities(helper::register);
                 Electricity.registerBlockEntities(helper::register);
                 ai.gsmc.fundamentals.storage.Storage.registerBlockEntities(helper::register);
@@ -175,6 +177,7 @@ public class Fundamentals {
                 ai.gsmc.fundamentals.kiln.Kiln.registerItems(helper::register);
                 ai.gsmc.fundamentals.roast.Roast.registerItems(helper::register);
                 ai.gsmc.fundamentals.flotation.Flotation.registerItems(helper::register);
+                ai.gsmc.fundamentals.arc.ArcFurnace.registerItems(helper::register);
                 ai.gsmc.fundamentals.arm.ProgrammableArm.registerItems(helper::register);
                 ai.gsmc.fundamentals.anchor.Anchor.registerItems(helper::register);
                 HandTools.registerItems(helper::register);
@@ -275,6 +278,7 @@ public class Fundamentals {
             event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> ai.gsmc.fundamentals.kiln.KilnHoodBlock.handler(level, pos), ai.gsmc.fundamentals.kiln.Kiln.hood());
             ai.gsmc.fundamentals.roast.Roast.registerCapabilities(event);
             ai.gsmc.fundamentals.flotation.Flotation.registerCapabilities(event);
+            ai.gsmc.fundamentals.arc.ArcFurnace.registerCapabilities(event);
         });
         modBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, ai.gsmc.fundamentals.building.Building::adoptDoors);
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
@@ -324,6 +328,7 @@ public class Fundamentals {
                     ai.gsmc.fundamentals.kiln.Kiln.items().forEach(output::accept);
                     ai.gsmc.fundamentals.roast.Roast.items().forEach(output::accept);
                     ai.gsmc.fundamentals.flotation.Flotation.items().forEach(output::accept);
+                    ai.gsmc.fundamentals.arc.ArcFurnace.items().forEach(output::accept);
                     output.accept(ai.gsmc.fundamentals.arm.ProgrammableArm.item());
                     ai.gsmc.fundamentals.anchor.Anchor.items().forEach(output::accept);
                     Separation.items().forEach(output::accept);

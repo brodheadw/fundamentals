@@ -1,0 +1,28 @@
+{
+  "name": "Electric arc furnace",
+  "category": "fundamentals:steel",
+  "icon": "fundamentals:arc_furnace_electrodes",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Electric arc furnace",
+      "text": "An arc furnace is a squat steel shell lined with refractory, its upper walls water-cooled panels, under a roof three graphite electrodes come down through. Current arcs from the electrodes into the charge and melts it past 1,600 °C with no fuel burnt for the heat. Most of the world's ferroalloys, stainless and remelted steel are made in one."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Building one",
+      "text": "Fill a box three across and two high with eighteen arc furnace blocks: it becomes one round furnace. Set the electrodes on the middle of its roof and wire them to The Factory's grid at 100 V or more. While they arc they draw a heavy load, about 3.6 kW at 120 V; idle, almost nothing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Charging and tapping",
+      "text": "Put the charge into any block by hand, funnel or chute, and pipe argon, air or chlorine into any block; each gas keeps a tank of its own. A heat takes five seconds. Metal and slag tap out of any block to a funnel or chute, and off-gas such as sulfur dioxide is drawn off by pipe."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What it melts",
+      "text": "Every superheated mix that makes a metal or slag: ferrochrome, ferromanganese, ferronickel and ferroniobium; stainless, manganese, HSLA and molybdenum steels; superalloys and MCrAlY; samarium-cobalt, alnico and neodymium magnets; titania slag and the aluminothermic metals. Glass, liquors and phosphors stay in the mixer."
+    }
+  ]
+}

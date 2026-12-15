@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "fundamentals:block/arc_furnace_panel",
+    "top": "fundamentals:block/arc_furnace_roof",
+    "bottom": "fundamentals:block/arc_furnace_hearth"
+  }
+}
