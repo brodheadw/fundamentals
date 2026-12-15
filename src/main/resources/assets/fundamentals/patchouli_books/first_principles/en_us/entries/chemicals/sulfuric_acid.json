@@ -33,7 +33,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower: prime the tower with 1,000 mB of sulfuric acid, from the lead chamber's vat or anywhere, and it takes 100 mB of trioxide and 100 mB of water at a time into its circulating acid for 100 mB more, drawn off above the heel. Or stir 500 mB of trioxide into 500 mB of sulfuric acid for 500 mB of oleum, fuming sulfuric acid, which lets down with 500 mB of water to 1,000 mB of acid.",
+      "text": "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower, a column packed with ceramic Raschig rings that the acid trickles over as the gas rises through them: prime the tower with 1,000 mB of sulfuric acid, from the lead chamber's vat or anywhere, and it takes 100 mB of trioxide and 100 mB of water at a time into its circulating acid for 100 mB more, drawn off above the heel. Or stir 500 mB of trioxide into 500 mB of sulfuric acid for 500 mB of oleum, fuming sulfuric acid, which lets down with 500 mB of water to 1,000 mB of acid.",
       "title": "Absorption"
     },
     {

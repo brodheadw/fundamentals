@@ -38,6 +38,8 @@ public final class Roast {
     public static BlockEntityType<AbsorptionTowerBlockEntity> absorptionTowerEntity() { return absorptionTowerEntity; }
     public static List<Item> items() { return items; }
     public static Block roaster() { return roaster; }
+    public static Block catalystBed() { return catalystBed; }
+    public static Block absorptionTower() { return absorptionTower; }
 
     public static Fluid air() { return BuiltInRegistries.FLUID.get(ResourceLocation.parse("tfmg:air")); }
     static Fluid sulfuricAcid() { return BuiltInRegistries.FLUID.get(ResourceLocation.parse("tfmg:sulfuric_acid")); }
@@ -82,7 +84,11 @@ public final class Roast {
         registry.accept(Fundamentals.id("fluid_bed_roaster"), roasterItem);
         registry.accept(Fundamentals.id("catalyst_bed"), bedItem);
         registry.accept(Fundamentals.id("absorption_tower"), towerItem);
-        items = List.of(roasterItem, bedItem, towerItem);
+        // the ceramic packing an absorption tower's acid trickles over
+        Item unfired = new Item(new Item.Properties()), rings = new Item(new Item.Properties());
+        registry.accept(Fundamentals.id("unfired_raschig_rings"), unfired);
+        registry.accept(Fundamentals.id("raschig_rings"), rings);
+        items = List.of(roasterItem, bedItem, towerItem, unfired, rings);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

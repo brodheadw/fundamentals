@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "fundamentals:block/fluid_bed_roaster"
+    "part=bottom": {
+      "model": "fundamentals:block/fluid_bed_roaster_bottom"
+    },
+    "part=middle": {
+      "model": "fundamentals:block/fluid_bed_roaster_middle"
+    },
+    "part=top": {
+      "model": "fundamentals:block/fluid_bed_roaster_top"
+    },
+    "part=single": {
+      "model": "fundamentals:block/fluid_bed_roaster_single"
     }
   }
 }

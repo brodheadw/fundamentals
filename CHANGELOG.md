@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.0
+- The fluid-bed roaster, converter (catalyst beds) and absorption tower are drawn as real vessels: round shells with a base, banded or flanged sections, a domed head and their ducts, each block drawing its part of the stack
+- The absorption tower is packed with Raschig rings: clay cut on a saw, fired in a furnace
+
 ## 0.47.0
 - Kiln drums side by side join into one wide kiln, two or three across, drawn as one big drum; turn any length and it all turns, a burner under the bottom layer fires it all
 - The girth gear is a Create large cogwheel on one length in four of a narrow kiln and meshes with small cogwheels on its diagonals

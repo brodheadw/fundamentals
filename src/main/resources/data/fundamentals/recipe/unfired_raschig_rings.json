@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "fundamentals:unfired_raschig_rings",
+      "count": 4
+    }
+  ]
+}
