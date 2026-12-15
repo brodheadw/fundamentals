@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.50.2
+- Flotation cells look like tank cells: stiffened steel walls, a bubbly mineral froth crowding the rim, and a launder trough round the outside that the froth spills into; partitions between cells carry no launder
+
 ## 0.50.1
 - Flotation cells stand two to four blocks deep (were one to three), about as tall as they are wide, as real tank cells are
 

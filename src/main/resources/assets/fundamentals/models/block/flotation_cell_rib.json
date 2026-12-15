@@ -1,0 +1,41 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "fundamentals:block/flotation_tank",
+    "tank": "fundamentals:block/flotation_tank",
+    "froth": "fundamentals:block/flotation_froth",
+    "inner": "fundamentals:block/kiln_tyre"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        -1
+      ],
+      "to": [
+        9,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tank"
+        },
+        "east": {
+          "texture": "#tank"
+        },
+        "west": {
+          "texture": "#tank"
+        },
+        "up": {
+          "texture": "#tank"
+        },
+        "down": {
+          "texture": "#tank"
+        }
+      }
+    }
+  ]
+}

@@ -108,6 +108,8 @@ public class FlotationTests {
             helper.assertBlockProperty(new BlockPos(2, 1, 1), FlotationCellBlock.JOINED.get(Direction.EAST), false);
             helper.assertBlockProperty(new BlockPos(3, 1, 1), FlotationCellBlock.JOINED.get(Direction.WEST), false);
             helper.assertBlockProperty(new BlockPos(1, 1, 1), FlotationCellBlock.JOINED.get(Direction.SOUTH), true);
+            helper.assertBlockProperty(new BlockPos(2, 1, 1), FlotationCellBlock.PARTITION, FlotationCellBlock.Partition.EAST);
+            helper.assertBlockProperty(new BlockPos(1, 1, 1), FlotationCellBlock.PARTITION, FlotationCellBlock.Partition.NONE);
         });
     }
 

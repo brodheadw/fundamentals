@@ -1,5 +1,6 @@
 {
   "parent": "block/block",
+  "ambientocclusion": false,
   "textures": {
     "particle": "fundamentals:block/flotation_tank",
     "tank": "fundamentals:block/flotation_tank",
