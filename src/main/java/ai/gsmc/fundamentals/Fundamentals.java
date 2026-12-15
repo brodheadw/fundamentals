@@ -272,6 +272,7 @@ public class Fundamentals {
             Titanium.registerCapabilities(event);
             ai.gsmc.fundamentals.fission.Fission.registerCapabilities(event);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ai.gsmc.fundamentals.kiln.Kiln.drumEntity(), ai.gsmc.fundamentals.kiln.KilnDrumBlockEntity::handler);
+            event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> ai.gsmc.fundamentals.kiln.KilnHoodBlock.handler(level, pos), ai.gsmc.fundamentals.kiln.Kiln.hood());
             ai.gsmc.fundamentals.roast.Roast.registerCapabilities(event);
             ai.gsmc.fundamentals.flotation.Flotation.registerCapabilities(event);
         });
