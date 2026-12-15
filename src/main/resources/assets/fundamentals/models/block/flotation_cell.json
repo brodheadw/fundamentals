@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "tfmg:block/steel_vat",
-    "top": "tfmg:block/steel_vat_top",
-    "bottom": "tfmg:block/steel_vat_top"
-  }
-}

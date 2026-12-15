@@ -3,22 +3,16 @@
   "category": "misc",
   "pattern": [
     "P P",
-    "PSP",
-    "PIP"
+    "P P",
+    "PPP"
   ],
   "key": {
     "P": {
       "item": "tfmg:heavy_plate"
-    },
-    "S": {
-      "item": "create:shaft"
-    },
-    "I": {
-      "item": "create:propeller"
     }
   },
   "result": {
     "id": "fundamentals:flotation_cell",
-    "count": 1
+    "count": 4
   }
 }

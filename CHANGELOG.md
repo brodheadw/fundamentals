@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.49.0
+- Flotation cells are tanks built from blocks: a square two to four across and one to three deep, stirred by a mechanical mixer on top; cells side by side along the box are one bank, with walls drawn round each cell and a froth surface on top
+- Only cells whose mixer turns count toward recovery; tank blocks craft four from seven heavy plates
+
 ## 0.48.0
 - The fluid-bed roaster, converter (catalyst beds) and absorption tower are drawn as real vessels: round shells with a base, banded or flanged sections, a domed head and their ducts, each block drawing its part of the stack
 - The absorption tower is packed with Raschig rings: clay cut on a saw, fired in a furnace

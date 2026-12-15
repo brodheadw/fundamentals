@@ -11,12 +11,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Lay flotation cells in a row along one axis and turn them with a shaft: the row is one bank. Each impeller draws its own air down the shaft, as Denver's and Wemco's self-aerating cells do, so no blower is needed. Pipe water and the collector into any cell, and tip in ground ore by hand, funnel or chute; the concentrate comes off any cell's lip. At 32 RPM a bank floats an item every four seconds, at 256 every half second."
+      "text": "Build a cell as a tank of flotation blocks, a square two to four across and one to three deep, and stand a mechanical mixer on its top for the impeller, turned by a cogwheel as a mixer always is. Cells side by side along the tank's length are one bank: a box three across and nine long is three cells. Each impeller draws its own air, as Denver's and Wemco's self-aerating cells do, so no blower is needed. Pipe water and the collector into any block, tip in ground ore by hand, funnel or chute, and draw the concentrate off any block."
     },
     {
       "type": "patchouli:text",
       "title": "A longer bank",
-      "text": "No cell floats everything. Each takes about half of what reaches it, so one cell recovers half of what a mineral can give, two three quarters, four fifteen sixteenths. What never rises goes out with the tailings. Engineer's goggles show the bank's length and how much it has floated and lost."
+      "text": "No cell floats everything. Each turning cell takes about half of what reaches it, so one cell recovers half of what a mineral can give, two three quarters, four fifteen sixteenths; a cell whose mixer stands still floats nothing. What never rises goes out with the tailings. Engineer's goggles show the bank's cells and how much it has floated and lost."
     },
     {
       "type": "patchouli:text",
