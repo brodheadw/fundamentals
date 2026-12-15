@@ -15,6 +15,16 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Wider kilns",
+      "text": "Lay kiln drums side by side as well, in a square two or three across, and they are one wide kiln, as tanks join: one drum turning about its middle. Turn any length and the whole kiln turns. A burner under any block of the bottom layer at an end fires all of it, and every row walks its own charge down to the hot end."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Rings, gear and hood",
+      "text": "A narrow kiln rides on steel rings on every other length; set a kiln support under them, its rollers along the drum. One length in four carries the girth gear, a large cogwheel: a small cogwheel on its diagonal meshes with it, to drive the kiln or be driven by it. A firing hood at the hot end lets what comes out fall to whatever stands below it, as clinker drops into a cooler."
+    },
+    {
+      "type": "patchouli:text",
       "text": "A charge roasts only while it lies in lengths hot enough for it, and the turn sets how long it lies there: at 32 RPM it crosses a length in four seconds, at 256 in half a second. Too fast or too cool and it comes out raw. Engineer's goggles show each length's heat and what it holds.",
       "title": "Hot enough, long enough"
     },

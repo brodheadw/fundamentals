@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fundamentals:block/kiln_hood"
+    },
+    "facing=east": {
+      "model": "fundamentals:block/kiln_hood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fundamentals:block/kiln_hood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fundamentals:block/kiln_hood",
+      "y": 270
+    }
+  }
+}
