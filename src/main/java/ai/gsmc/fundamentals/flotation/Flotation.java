@@ -1,7 +1,6 @@
 package ai.gsmc.fundamentals.flotation;
 
 import ai.gsmc.fundamentals.Fundamentals;
-import com.simibubi.create.api.stress.BlockStressValues;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -18,7 +17,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-/** A bank of froth flotation cells, turned by one shaft. */
+/** A bank of froth flotation cells: tanks of blocks, each stirred by a mechanical mixer on top. */
 public final class Flotation {
 
     private static Block cell;
@@ -35,11 +34,6 @@ public final class Flotation {
         cell = new FlotationCellBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
                 .strength(5.0F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion());
         registry.accept(Fundamentals.id("flotation_cell"), cell);
-    }
-
-    public static void commonSetup() {
-        // an impeller stirring a tank of pulp
-        BlockStressValues.IMPACTS.register(cell, () -> 4.0);
     }
 
     public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> registry) {

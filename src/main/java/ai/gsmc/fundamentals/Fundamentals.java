@@ -284,7 +284,6 @@ public class Fundamentals {
             Titanium.commonSetup();
             ai.gsmc.fundamentals.building.Building.commonSetup();
             ai.gsmc.fundamentals.kiln.Kiln.commonSetup();
-            ai.gsmc.fundamentals.flotation.Flotation.commonSetup();
             ai.gsmc.fundamentals.arm.ProgrammableArm.commonSetup();
             Separation.adoptCastIron();
             if (ModList.get().isLoaded("createnuclear")) {

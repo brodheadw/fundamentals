@@ -1,8 +1,7 @@
 package ai.gsmc.fundamentals.flotation;
 
 import ai.gsmc.fundamentals.roast.FluidPort;
-import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,6 +12,12 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -30,10 +35,11 @@ import javax.annotation.Nullable;
  * One cell of a flotation bank: a tank of ground ore and water stirred by an impeller that draws air down its shaft and shears it
  * into bubbles, as Denver's and Wemco's self-aerating cells do, so no blower is needed. The collector oil coats the one mineral
  * wanted and makes it shun water; it rides the bubbles up into the froth and over the lip, and the rest of the rock sinks and
- * passes on. Cells in a row on one shaft are one bank. Each floats about half of what reaches it, so a longer bank recovers more,
- * up to what that mineral ever floats. The cell at the bank's west or north end holds the bank's feed, reagents and concentrate.
+ * passes on. Each cell is a tank of blocks with a mechanical mixer on top for its impeller drive ({@link FlotationShape}), and
+ * cells in a row are one bank. Each turning cell floats about half of what reaches it, so a longer bank recovers more, up to
+ * what that mineral ever floats. The bank's first block holds its feed, reagents and concentrate.
  */
-public class FlotationCellBlockEntity extends KineticBlockEntity {
+public class FlotationCellBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     /** Cells in one bank, at most. */
     public static final int LONGEST = 8;
@@ -57,8 +63,8 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
             setChanged();
         }
     };
-    final FluidTank water = tank(2000, true);
-    final FluidTank reagent = tank(1000, false);
+    final FluidTank water = tank(8000, true);
+    final FluidTank reagent = tank(2000, false);
     float work;
     int floated, sunk;
 
@@ -75,27 +81,16 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
         };
     }
 
-    private Direction.Axis axis() {
-        return getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS);
-    }
-
-    /** The cell at the bank's negative end. */
+    /** The block that holds the bank's stock: the bank's first block once it is whole, else this one. */
     FlotationCellBlockEntity root() {
-        Direction back = Direction.fromAxisAndDirection(axis(), Direction.AxisDirection.NEGATIVE);
-        FlotationCellBlockEntity root = this;
-        for (int i = 1; i < LONGEST && level != null; i++) {
-            if (!(level.getBlockEntity(worldPosition.relative(back, i)) instanceof FlotationCellBlockEntity cell) || cell.axis() != axis()) break;
-            root = cell;
-        }
-        return root;
+        if (level == null) return this;
+        FlotationShape shape = FlotationShape.of(level, worldPosition);
+        return shape.formed() && level.getBlockEntity(shape.root()) instanceof FlotationCellBlockEntity root ? root : this;
     }
 
+    /** Cells in this block's bank, turning or not. */
     public int length() {
-        FlotationCellBlockEntity root = root();
-        Direction ahead = Direction.fromAxisAndDirection(axis(), Direction.AxisDirection.POSITIVE);
-        int length = 1;
-        while (length < LONGEST && level.getBlockEntity(root.worldPosition.relative(ahead, length)) instanceof FlotationCellBlockEntity cell && cell.axis() == axis()) length++;
-        return length;
+        return level == null ? 0 : Math.max(0, FlotationShape.of(level, worldPosition).cells());
     }
 
     /** The share of a mineral a bank of {@code cells} floats: each cell takes half of what reaches it, up to the mineral's best. */
@@ -107,25 +102,35 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
         return level == null ? Optional.empty() : level.getRecipeManager().getRecipeFor(FlotationRecipe.TYPE, new SingleRecipeInput(stack), level);
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        if (level == null || level.isClientSide || root() != this) return;
-        float rpm = isOverStressed() ? 0 : Math.abs(getSpeed());
-        if (rpm == 0) return;
-        work += rpm;
-        if (work < WORK) return;
-        work -= WORK;
-        floatOne();
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FlotationCellBlockEntity cell) {
+        // walls follow the bank as it is built; looked at once a second
+        if (level.getGameTime() % 20 == Math.floorMod(pos.asLong(), 20)) {
+            BlockState joined = ((FlotationCellBlock) state.getBlock()).joined(level, pos, state);
+            if (joined != state) level.setBlock(pos, joined, Block.UPDATE_CLIENTS);
+        }
+        FlotationShape shape = FlotationShape.of(level, pos);
+        if (!shape.formed() || !shape.root().equals(pos)) return;
+        float total = 0;
+        int turning = 0;
+        for (float speed : shape.impellers(level)) {
+            if (speed <= 0) continue;
+            total += speed;
+            turning++;
+        }
+        if (turning == 0) return;
+        cell.work += total / turning;
+        if (cell.work < WORK) return;
+        cell.work -= WORK;
+        cell.floatOne(turning);
     }
 
-    private void floatOne() {
+    private void floatOne(int cells) {
         for (int slot = 0; slot < feed.getSlots(); slot++) {
             ItemStack stack = feed.getStackInSlot(slot);
             FlotationRecipe recipe = stack.isEmpty() ? null : recipe(stack).map(RecipeHolder::value).orElse(null);
             if (recipe == null) continue;
             if (water.getFluidAmount() < recipe.water() || !reagent.getFluid().getFluid().isSame(recipe.collector()) || reagent.getFluidAmount() < recipe.reagent()) return;
-            boolean rises = level.random.nextDouble() < recovered(recipe, length());
+            boolean rises = level.random.nextDouble() < recovered(recipe, cells);
             if (rises && !ItemHandlerHelper.insertItem(froth, recipe.result().copy(), true).isEmpty()) return;
             feed.extractItem(slot, 1, false);
             water.drain(recipe.water(), IFluidHandler.FluidAction.EXECUTE);
@@ -167,8 +172,8 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         FlotationCellBlockEntity root = root();
+        tooltip.add(Component.literal("    ").append(Component.translatable("block.fundamentals.flotation_cell")));
         int length = length();
         tooltip.add(Component.literal("    ").append(Component.translatable("goggles.fundamentals.flotation.bank", length,
                 Math.round(100 * (1 - Math.pow(0.5, length))))).withStyle(ChatFormatting.GOLD));
@@ -188,17 +193,30 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
         return true;
     }
 
-    @Override
-    public void destroy() {
-        super.destroy();
+    void spill() {
         for (ItemStackHandler items : List.of(feed, froth)) {
             for (int slot = 0; slot < items.getSlots(); slot++) Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), items.getStackInSlot(slot));
         }
     }
 
+    void sendData() {
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.put("feed", feed.serializeNBT(registries));
         tag.put("froth", froth.serializeNBT(registries));
         tag.put("water", water.getFluid().saveOptional(registries));
@@ -209,8 +227,8 @@ public class FlotationCellBlockEntity extends KineticBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         feed.deserializeNBT(registries, tag.getCompound("feed"));
         froth.deserializeNBT(registries, tag.getCompound("froth"));
         water.setFluid(net.neoforged.neoforge.fluids.FluidStack.parseOptional(registries, tag.getCompound("water")));
