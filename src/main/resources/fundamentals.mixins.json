@@ -10,6 +10,7 @@
 		"CompoundContainerAccessor",
 		"ElectricLossMixin",
 		"FishingHookAccessor",
+		"KilnGearMeshMixin",
 		"FluidInvoker",
 		"FluidNetworkMixin",
 		"GeneratorMagnetMixin",

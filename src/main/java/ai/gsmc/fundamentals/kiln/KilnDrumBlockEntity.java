@@ -2,7 +2,9 @@ package ai.gsmc.fundamentals.kiln;
 
 import com.drmangotea.tfmg.content.machinery.misc.firebox.FireboxBlock;
 import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.simpleRelays.ICogWheel;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -28,7 +30,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A length of kiln drum. Lengths in a row along one axis are one kiln; the end with a burner under it is the hot end, and
+ * A length of kiln drum. Lengths in a row along one axis are one kiln, and rows side by side that fill a square cross-section
+ * of up to three are one wide kiln ({@link KilnShape}); the end with a burner under it is the hot end, and
  * the turning drum walks its charge from the far end down to it, as a real kiln's tilt does. The burner heats the end it stands
  * under and the gas cools as it runs up the tube, so each length is {@link #DROP} degrees cooler than the one below it. A charge
  * roasts while it lies in lengths hot enough for its recipe, and the turn sets how long it lies there: a slow kiln roasts more.
@@ -67,27 +70,23 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
 
     Line line() {
         if (level == null) return null;
-        Direction.Axis axis = getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS);
-        Direction up = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
-        BlockPos low = end(up.getOpposite(), axis), high = end(up, axis);
-        int lowHeat = burner(low), highHeat = burner(high);
+        KilnShape shape = KilnShape.of(level, worldPosition);
+        int lowHeat = endHeat(shape, false), highHeat = endHeat(shape, true);
         if (lowHeat <= 0 && highHeat <= 0) return null;
         boolean towardLow = lowHeat >= highHeat;
-        BlockPos hot = towardLow ? low : high;
-        Direction flow = towardLow ? up.getOpposite() : up;
-        int distance = Math.abs(axis.choose(hot.getX(), hot.getY(), hot.getZ()) - axis.choose(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()));
-        return new Line(hot, flow, distance, towardLow ? high : low, Math.max(0, (towardLow ? lowHeat : highHeat) - DROP * distance));
+        BlockPos hot = shape.end(worldPosition, !towardLow);
+        Direction flow = Direction.fromAxisAndDirection(shape.axis(), towardLow ? Direction.AxisDirection.NEGATIVE : Direction.AxisDirection.POSITIVE);
+        int distance = Math.abs(shape.along(hot) - shape.along(worldPosition));
+        return new Line(hot, flow, distance, shape.end(worldPosition, towardLow), Math.max(0, (towardLow ? lowHeat : highHeat) - DROP * distance));
     }
 
-    private BlockPos end(Direction toward, Direction.Axis axis) {
-        BlockPos pos = worldPosition;
-        for (int i = 1; i < LONGEST; i++) {
-            BlockPos next = pos.relative(toward);
-            BlockState state = level.getBlockState(next);
-            if (!(state.getBlock() instanceof KilnDrumBlock) || state.getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS) != axis) break;
-            pos = next;
+    /** A wide kiln is fired from under its bottom layer: the hottest fire under either end heats the whole tube. */
+    private int endHeat(KilnShape shape, boolean high) {
+        int best = 0;
+        for (int side = 0; side < shape.size(); side++) {
+            best = Math.max(best, burner(shape.at(high ? shape.length() - 1 : 0, side, 0)));
         }
-        return pos;
+        return best;
     }
 
     private int burner(BlockPos end) {
@@ -196,6 +195,55 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
 
     public List<ItemStack> contents() {
         return charges.stream().map(c -> c.stack).toList();
+    }
+
+    /** Every length across a wide kiln turns as one drum; a narrow kiln's geared length meshes like a large cogwheel. */
+    @Override
+    public List<BlockPos> addPropagationLocations(IRotate block, BlockState state, List<BlockPos> neighbours) {
+        if (level == null) return neighbours;
+        KilnShape shape = KilnShape.of(level, worldPosition);
+        Direction.Axis axis = shape.axis();
+        for (Direction side : Direction.values()) {
+            if (side.getAxis() == axis) continue;
+            BlockPos next = worldPosition.relative(side);
+            if (shape.size() > 1 && shape.contains(next)) neighbours.add(next);
+        }
+        if (meshes()) neighbours.addAll(diagonals());
+        return neighbours;
+    }
+
+    @Override
+    public float propagateRotationTo(KineticBlockEntity target, BlockState stateFrom, BlockState stateTo, BlockPos diff, boolean connectedViaAxes, boolean connectedViaCogs) {
+        if (level == null) return 0;
+        KilnShape shape = KilnShape.of(level, worldPosition);
+        if (target instanceof KilnDrumBlockEntity && shape.size() > 1 && shape.contains(target.getBlockPos())
+                && shape.axis().choose(diff.getX(), diff.getY(), diff.getZ()) == 0) return 1;
+        // as a large cogwheel drives a small one: twice as fast, the other way
+        if (meshes() && meshesWith(target.getBlockPos(), stateTo)) return -2;
+        return 0;
+    }
+
+    /** Whether this length carries a girth gear that meshes: a narrow kiln's geared length. */
+    public boolean meshes() {
+        if (level == null) return false;
+        KilnShape shape = KilnShape.of(level, worldPosition);
+        return shape.size() == 1 && KilnShape.geared(shape.axis(), worldPosition);
+    }
+
+    /** A small cogwheel on the same axis at one of the four diagonals across the kiln meets the girth gear's teeth. */
+    public boolean meshesWith(BlockPos cog, BlockState cogState) {
+        if (!ICogWheel.isSmallCog(cogState) || ((IRotate) cogState.getBlock()).getRotationAxis(cogState) != getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS)) return false;
+        return diagonals().contains(cog);
+    }
+
+    private List<BlockPos> diagonals() {
+        Direction.Axis axis = getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS);
+        Direction.Axis across = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+        List<BlockPos> out = new ArrayList<>();
+        for (int up : new int[] {-1, 1}) {
+            for (int side : new int[] {-1, 1}) out.add(worldPosition.above(up).relative(across, side));
+        }
+        return out;
     }
 
     @Override

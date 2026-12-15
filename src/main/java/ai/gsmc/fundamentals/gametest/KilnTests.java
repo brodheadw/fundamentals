@@ -3,6 +3,9 @@ package ai.gsmc.fundamentals.gametest;
 import ai.gsmc.fundamentals.Fundamentals;
 import ai.gsmc.fundamentals.kiln.Kiln;
 import ai.gsmc.fundamentals.kiln.KilnDrumBlockEntity;
+import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import ai.gsmc.fundamentals.kiln.KilnShape;
 import com.drmangotea.tfmg.registry.TFMGBlocks;
 import com.drmangotea.tfmg.registry.TFMGFluids;
 import com.simibubi.create.AllBlocks;
@@ -103,5 +106,78 @@ public class KilnTests {
         feed(helper, feed, item("cement_raw_meal"));
         helper.succeedWhen(() -> helper.assertTrue(inChest(helper, 1, item("cement_clinker")) == 4,
                 "four clinker out of a propane-fired kiln, not " + inChest(helper, 1, item("cement_clinker"))));
+    }
+    private static void drum(GameTestHelper helper, int x, int y, int z) {
+        helper.setBlock(new BlockPos(x, y, z), Kiln.drum().defaultBlockState().setValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS, Direction.Axis.X));
+    }
+
+    private static void motor(GameTestHelper helper, BlockPos at, int rpm) {
+        helper.setBlock(at, AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(DirectionalKineticBlock.FACING, Direction.EAST));
+        ((CreativeMotorBlockEntity) helper.getBlockEntity(at)).generatedSpeed.setValue(rpm);
+    }
+
+    private static float speed(GameTestHelper helper, int x, int y, int z) {
+        return ((KineticBlockEntity) helper.getBlockEntity(new BlockPos(x, y, z))).getSpeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aTwoWideKilnTurnsAsOneFromOneDrivenLength(GameTestHelper helper) {
+        for (int x = 2; x <= 4; x++) for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) drum(helper, x, y, z);
+        motor(helper, new BlockPos(1, 2, 2), 32);
+        helper.succeedWhen(() -> {
+            for (int x = 2; x <= 4; x++) for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) {
+                helper.assertTrue(speed(helper, x, y, z) == 32, "every length of the wide kiln turns at 32, not " + speed(helper, x, y, z) + " at " + x + "," + y + "," + z);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public void aWideKilnIsFiredFromUnderItsBottomLayer(GameTestHelper helper) {
+        for (int x = 2; x <= 5; x++) for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) drum(helper, x, y, z);
+        BlockPos burner = new BlockPos(5, 1, 3);
+        helper.setBlock(burner, AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED));
+        ((BlazeBurnerBlockEntity) helper.getBlockEntity(burner)).isCreative = true;
+        motor(helper, new BlockPos(1, 2, 2), 32);
+        helper.setBlock(new BlockPos(6, 3, 2), Blocks.CHEST);
+        // the top row has no fire under it; the drum's gas heats it all the same
+        helper.runAfterDelay(2, () -> helper.assertTrue(((KilnDrumBlockEntity) helper.getBlockEntity(new BlockPos(2, 3, 2)))
+                .insert(new ItemStack(item("bastnasite_concentrate"), 4), false).isEmpty(), "the top row's feed end takes four"));
+        helper.succeedWhen(() -> {
+            ChestBlockEntity chest = helper.getBlockEntity(new BlockPos(6, 3, 2));
+            int roasted = 0;
+            for (int i = 0; i < chest.getContainerSize(); i++) if (chest.getItem(i).is(item("roasted_bastnasite"))) roasted += chest.getItem(i).getCount();
+            helper.assertTrue(roasted == 4, "four roasted bastnasite out of the top row's hot end, not " + roasted);
+        });
+    }
+
+    /** The length of a row at x 2 to 5 that carries the girth gear, by world position. */
+    private static int gearedX(GameTestHelper helper) {
+        for (int x = 2; x <= 5; x++) if (KilnShape.geared(Direction.Axis.X, helper.absolutePos(new BlockPos(x, 2, 2)))) return x;
+        throw new IllegalStateException("four lengths always hold one geared");
+    }
+
+    private static void cog(GameTestHelper helper, BlockPos at) {
+        helper.setBlock(at, AllBlocks.COGWHEEL.getDefaultState().setValue(RotatedPillarKineticBlock.AXIS, Direction.Axis.X));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void theGirthGearDrivesASmallCogwheelOnItsDiagonal(GameTestHelper helper) {
+        for (int x = 2; x <= 5; x++) drum(helper, x, 2, 2);
+        int geared = gearedX(helper);
+        cog(helper, new BlockPos(geared, 3, 3));
+        motor(helper, new BlockPos(1, 2, 2), 32);
+        helper.succeedWhen(() -> helper.assertTrue(speed(helper, geared, 3, 3) == -64,
+                "a large gear turns a small cog twice as fast the other way: -64, not " + speed(helper, geared, 3, 3)));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aSmallCogwheelOnItsDiagonalDrivesTheKiln(GameTestHelper helper) {
+        for (int x = 2; x <= 5; x++) drum(helper, x, 2, 2);
+        int geared = gearedX(helper);
+        cog(helper, new BlockPos(geared, 3, 3));
+        motor(helper, new BlockPos(geared - 1, 3, 3), 64);
+        helper.succeedWhen(() -> {
+            for (int x = 2; x <= 5; x++) helper.assertTrue(speed(helper, x, 2, 2) == -32, "the whole kiln turns at -32, not " + speed(helper, x, 2, 2));
+        });
     }
 }
