@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.0
+- Kiln drums side by side join into one wide kiln, two or three across, drawn as one big drum; turn any length and it all turns, a burner under the bottom layer fires it all
+- The girth gear is a Create large cogwheel on one length in four of a narrow kiln and meshes with small cogwheels on its diagonals
+- Kiln support (concrete pier with rollers) and kiln firing hood (passes the output down to whatever is below)
+
 ## 0.46.1
 - The rotary kiln is a round, hollow drum: an off-white steel shell over a firebrick lining, open down its bore, with a dark riding ring on every other length
 
