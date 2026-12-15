@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "lit=false,part=loose": {
+      "model": "fundamentals:block/arc_furnace"
+    },
+    "lit=true,part=loose": {
+      "model": "fundamentals:block/arc_furnace"
+    },
+    "lit=false,part=core": {
+      "model": "fundamentals:block/arc_furnace_core"
+    },
+    "lit=true,part=core": {
+      "model": "fundamentals:block/arc_furnace_core_lit"
+    },
+    "lit=false,part=hidden": {
+      "model": "fundamentals:block/arc_furnace_hidden"
+    },
+    "lit=true,part=hidden": {
+      "model": "fundamentals:block/arc_furnace_hidden"
+    }
+  }
+}

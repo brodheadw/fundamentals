@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "F F",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "tfmg:heavy_plate"
+    },
+    "F": {
+      "item": "tfmg:fireproof_bricks"
+    }
+  },
+  "result": {
+    "id": "fundamentals:arc_furnace",
+    "count": 4
+  }
+}

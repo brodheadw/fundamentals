@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.0
+- Electric arc furnace: eighteen shell blocks in a box three across and two high are one round furnace, with water-cooled upper panels, a refractory roof and a tapping spout; three graphite electrodes on its roof draw from The Factory's grid at 100 V or more
+- It melts the superheated mixer's metal recipes (any that make an ingot, a metal block or slag): ferroalloys, stainless and alloy steels, superalloys, magnet alloys, titania slag and the aluminothermic metals; glass and liquors stay in the mixer
+
 ## 0.49.0
 - Flotation cells are tanks built from blocks: a square two to four across and one to three deep, stirred by a mechanical mixer on top; cells side by side along the box are one bank, with walls drawn round each cell and a froth surface on top
 - Only cells whose mixer turns count toward recovery; tank blocks craft four from seven heavy plates

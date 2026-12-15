@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "CPC"
+  ],
+  "key": {
+    "G": {
+      "item": "tfmg:graphite_electrode"
+    },
+    "C": {
+      "item": "tfmg:cable_connector"
+    },
+    "P": {
+      "item": "tfmg:heavy_plate"
+    }
+  },
+  "result": {
+    "id": "fundamentals:arc_furnace_electrodes"
+  }
+}
