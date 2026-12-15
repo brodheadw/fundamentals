@@ -19,7 +19,9 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Map;
@@ -27,17 +29,19 @@ import java.util.Map;
 /**
  * A block of a flotation tank. Blocks fill a box: a square of two to four across is one cell, a row of them along the box's
  * length is a bank, and a mechanical mixer standing on a cell's top turns its impeller. Each block records which of its sides
- * join its own cell, so walls are drawn round each cell and nowhere inside one.
+ * join its own cell, so walls are drawn round each cell and nowhere inside one, and which side is the partition to the next
+ * cell, where no launder or stiffener is hung.
  */
 public class FlotationCellBlock extends BaseEntityBlock {
     public static final Map<Direction, BooleanProperty> JOINED = PipeBlock.PROPERTY_BY_DIRECTION;
+    public static final EnumProperty<Partition> PARTITION = EnumProperty.create("partition", Partition.class);
     private static final MapCodec<FlotationCellBlock> CODEC = simpleCodec(FlotationCellBlock::new);
 
     public FlotationCellBlock(Properties properties) {
         super(properties);
         BlockState state = defaultBlockState();
         for (BooleanProperty joined : JOINED.values()) state = state.setValue(joined, false);
-        registerDefaultState(state);
+        registerDefaultState(state.setValue(PARTITION, Partition.NONE));
     }
 
     @Override
@@ -48,6 +52,7 @@ public class FlotationCellBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         JOINED.values().forEach(builder::add);
+        builder.add(PARTITION);
     }
 
     @Override
@@ -58,12 +63,15 @@ public class FlotationCellBlock extends BaseEntityBlock {
     /** This block's sides as they join its cell: within a whole bank only to its own cell, otherwise to any tank block. */
     BlockState joined(Level level, BlockPos pos, BlockState state) {
         FlotationShape shape = FlotationShape.of(level, pos);
+        Partition partition = Partition.NONE;
         for (Map.Entry<Direction, BooleanProperty> side : JOINED.entrySet()) {
             BlockPos next = pos.relative(side.getKey());
             boolean tank = level.getBlockState(next).getBlock() instanceof FlotationCellBlock;
-            state = state.setValue(side.getValue(), tank && (!shape.formed() || shape.sameCell(pos, next)));
+            boolean joined = tank && (!shape.formed() || shape.sameCell(pos, next));
+            state = state.setValue(side.getValue(), joined);
+            if (tank && !joined && side.getKey().getAxis().isHorizontal()) partition = Partition.valueOf(side.getKey().name());
         }
-        return state;
+        return state.setValue(PARTITION, partition);
     }
 
     @Override
@@ -78,7 +86,9 @@ public class FlotationCellBlock extends BaseEntityBlock {
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         // a whole bank's inner walls are worked out on the block's next tick; here only whether a tank block is there
-        return neighbour.getBlock() instanceof FlotationCellBlock ? state : state.setValue(JOINED.get(side), false);
+        if (neighbour.getBlock() instanceof FlotationCellBlock) return state;
+        if (state.getValue(PARTITION).name().equals(side.name())) state = state.setValue(PARTITION, Partition.NONE);
+        return state.setValue(JOINED.get(side), false);
     }
 
     // ground ore can be tipped in by hand, as well as by funnel or chute
@@ -106,5 +116,15 @@ public class FlotationCellBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, Flotation.cellEntity(), FlotationCellBlockEntity::serverTick);
+    }
+
+    /** The side of a block that stands against the next cell of its bank: a cell is at least two across, so a block has one at most. */
+    public enum Partition implements StringRepresentable {
+        NONE, NORTH, SOUTH, EAST, WEST;
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase();
+        }
     }
 }

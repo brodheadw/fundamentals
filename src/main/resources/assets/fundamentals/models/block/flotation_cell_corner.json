@@ -1,0 +1,107 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "fundamentals:block/flotation_tank",
+    "tank": "fundamentals:block/flotation_tank",
+    "froth": "fundamentals:block/flotation_froth",
+    "inner": "fundamentals:block/kiln_tyre"
+  },
+  "elements": [
+    {
+      "from": [
+        -5,
+        10,
+        -5
+      ],
+      "to": [
+        0,
+        11,
+        0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tank"
+        },
+        "up": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#tank"
+        },
+        "west": {
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "from": [
+        -5,
+        11,
+        -5
+      ],
+      "to": [
+        0,
+        16,
+        -4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tank"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "up": {
+          "texture": "#tank"
+        },
+        "west": {
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "from": [
+        -5,
+        11,
+        -4
+      ],
+      "to": [
+        -4,
+        16,
+        0
+      ],
+      "faces": {
+        "west": {
+          "texture": "#tank"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "up": {
+          "texture": "#tank"
+        },
+        "south": {
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "from": [
+        -4,
+        12,
+        -4
+      ],
+      "to": [
+        0,
+        13,
+        0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#froth"
+        }
+      }
+    }
+  ]
+}
