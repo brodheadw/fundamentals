@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PCP",
-    "C C",
+    "CRC",
     "PCP"
   ],
   "key": {
@@ -12,6 +12,9 @@
     },
     "C": {
       "item": "minecraft:brick"
+    },
+    "R": {
+      "item": "fundamentals:raschig_rings"
     }
   },
   "result": {

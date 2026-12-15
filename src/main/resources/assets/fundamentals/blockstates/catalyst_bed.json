@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "fundamentals:block/catalyst_bed"
+    "part=bottom": {
+      "model": "fundamentals:block/catalyst_bed_bottom"
+    },
+    "part=middle": {
+      "model": "fundamentals:block/catalyst_bed_middle"
+    },
+    "part=top": {
+      "model": "fundamentals:block/catalyst_bed_top"
+    },
+    "part=single": {
+      "model": "fundamentals:block/catalyst_bed_single"
     }
   }
 }

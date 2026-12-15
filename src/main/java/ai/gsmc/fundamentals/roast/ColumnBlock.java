@@ -2,6 +2,12 @@ package ai.gsmc.fundamentals.roast;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +27,17 @@ import java.util.function.Supplier;
 
 /** A block of an upright vessel: a roaster's shaft, a converter's bed or an absorption tower. Stack them to make the vessel. */
 public class ColumnBlock<T extends ColumnBlockEntity> extends BaseEntityBlock {
+    /** Where in its stack a block stands, so each draws its part of one vessel: base, shell or head. */
+    public enum Part implements StringRepresentable {
+        SINGLE, BOTTOM, MIDDLE, TOP;
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(java.util.Locale.ROOT);
+        }
+    }
+
+    public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
 
     private final BiFunction<BlockPos, BlockState, T> factory;
     private final Supplier<BlockEntityType<T>> type;
@@ -31,6 +48,27 @@ public class ColumnBlock<T extends ColumnBlockEntity> extends BaseEntityBlock {
         this.factory = factory;
         this.type = type;
         this.codec = simpleCodec(p -> new ColumnBlock<>(p, factory, type));
+        registerDefaultState(defaultBlockState().setValue(PART, Part.SINGLE));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(PART);
+    }
+
+    private Part part(LevelAccessor level, BlockPos pos) {
+        boolean below = level.getBlockState(pos.below()).is(this), above = level.getBlockState(pos.above()).is(this);
+        return below ? above ? Part.MIDDLE : Part.TOP : above ? Part.BOTTOM : Part.SINGLE;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(PART, part(context.getLevel(), context.getClickedPos()));
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+        return side.getAxis() == Direction.Axis.Y ? state.setValue(PART, part(level, pos)) : state;
     }
 
     @Override
@@ -77,6 +115,10 @@ public class ColumnBlock<T extends ColumnBlockEntity> extends BaseEntityBlock {
 
     @Override
     public <E extends BlockEntity> BlockEntityTicker<E> getTicker(Level level, BlockState state, BlockEntityType<E> type) {
-        return level.isClientSide ? null : createTickerHelper(type, this.type.get(), ColumnBlockEntity::serverTick);
+        return level.isClientSide ? null : createTickerHelper(type, this.type.get(), (l, pos, st, be) -> {
+            // columns built before blocks knew their part take it up on their next tick
+            if (l.getGameTime() % 20 == 0 && st.getValue(PART) != part(l, pos)) l.setBlock(pos, st.setValue(PART, part(l, pos)), Block.UPDATE_CLIENTS);
+            ColumnBlockEntity.serverTick(l, pos, st, be);
+        });
     }
 }

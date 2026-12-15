@@ -118,4 +118,22 @@ public class RoastTests {
                     "a primed tower should make acid that can be drawn off"));
         });
     }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void everyVesselDrawsItsPartOfTheStack(GameTestHelper helper) {
+        Block[] vessels = {Roast.roaster(), Roast.catalystBed(), Roast.absorptionTower()};
+        for (int i = 0; i < vessels.length; i++) {
+            for (int y = 1; y <= 3; y++) helper.setBlock(new BlockPos(1 + i * 2, y, 1), vessels[i]);
+            helper.setBlock(new BlockPos(1 + i * 2, 1, 4), vessels[i]);
+        }
+        helper.succeedWhen(() -> {
+            for (int i = 0; i < vessels.length; i++) {
+                int x = 1 + i * 2;
+                helper.assertBlockProperty(new BlockPos(x, 1, 1), ColumnBlock.PART, ColumnBlock.Part.BOTTOM);
+                helper.assertBlockProperty(new BlockPos(x, 2, 1), ColumnBlock.PART, ColumnBlock.Part.MIDDLE);
+                helper.assertBlockProperty(new BlockPos(x, 3, 1), ColumnBlock.PART, ColumnBlock.Part.TOP);
+                helper.assertBlockProperty(new BlockPos(x, 1, 4), ColumnBlock.PART, ColumnBlock.Part.SINGLE);
+            }
+        });
+    }
 }

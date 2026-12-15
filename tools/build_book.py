@@ -1247,7 +1247,7 @@ def chemicals():
         "Sulfur dioxide and air piped into the top bed, 100 mB of each, leave the bottom as sulfur trioxide: 63 mB through one bed, 88 through two, 95 through three, "
         "97.5 through four, the rest going up the stack. The catalyst will not strike below 400 °C: a burner under the bottom bed lights it and the reaction's heat keeps it lit. "
         "A charge of pentoxide converts 25,000 mB. Platinum was the first catalyst; vanadium, cheaper and not poisoned by arsenic, replaced it from the 1920s.", "The converter") + pages_of(
-        "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower: "
+        "The trioxide is never put into water, which turns it to a fog of acid no scrubber catches. Strong acid absorbs it, in an absorption tower, a column packed with ceramic Raschig rings that the acid trickles over as the gas rises through them: "
         "prime the tower with 1,000 mB of sulfuric acid, from the lead chamber's vat or anywhere, and it takes 100 mB of trioxide and 100 mB of water at a time into its circulating acid "
         "for 100 mB more, drawn off above the heel. Or stir 500 mB of trioxide into 500 mB of sulfuric acid for 500 mB of oleum, fuming sulfuric acid, "
         "which lets down with 500 mB of water to 1,000 mB of acid. That is 500 mB more for every sulfur dust, three times the lead chamber's, and no nitre. "

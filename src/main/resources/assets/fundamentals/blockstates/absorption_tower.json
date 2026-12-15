@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
-      "model": "fundamentals:block/absorption_tower"
+    "part=bottom": {
+      "model": "fundamentals:block/absorption_tower_bottom"
+    },
+    "part=middle": {
+      "model": "fundamentals:block/absorption_tower_middle"
+    },
+    "part=top": {
+      "model": "fundamentals:block/absorption_tower_top"
+    },
+    "part=single": {
+      "model": "fundamentals:block/absorption_tower_single"
     }
   }
 }
