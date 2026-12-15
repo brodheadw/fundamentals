@@ -15,12 +15,12 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * A bank of flotation cells built from tank blocks: a box {@code width} across (2 to 4), {@code depth} high (1 to 3) and
+ * A bank of flotation cells built from tank blocks: a box {@code width} across (2 to 4), {@code depth} high (2 to 4, as deep as a real cell is wide) and
  * a whole number of widths long, split into square cells along its length. {@code min} is its lowest corner; {@code along}
  * runs the length of the bank.
  */
 public record FlotationShape(BlockPos min, Direction.Axis along, int width, int depth, int cells) {
-    public static final int NARROWEST = 2, WIDEST = 4, DEEPEST = 3;
+    public static final int NARROWEST = 2, WIDEST = 4, SHALLOWEST = 2, DEEPEST = 4;
 
     private static final Map<Level, Map<BlockPos, FlotationShape>> CACHE = new WeakHashMap<>();
     private static final Map<Level, Long> CACHED_AT = new WeakHashMap<>();
@@ -114,7 +114,7 @@ public record FlotationShape(BlockPos min, Direction.Axis along, int width, int 
         // the shorter side is a cell's width; the longer must hold whole cells
         Direction.Axis along = dx >= dz ? Direction.Axis.X : Direction.Axis.Z;
         int width = Math.min(dx, dz), length = Math.max(dx, dz);
-        boolean whole = found.size() == dx * dz * depth && width >= NARROWEST && width <= WIDEST && depth <= DEEPEST
+        boolean whole = found.size() == dx * dz * depth && width >= NARROWEST && width <= WIDEST && depth >= SHALLOWEST && depth <= DEEPEST
                 && length % width == 0 && length / width <= FlotationCellBlockEntity.LONGEST;
         return whole ? new FlotationShape(min, along, width, depth, length / width) : new FlotationShape(min, along, width, depth, NONE);
     }

@@ -26,16 +26,16 @@ public class FlotationTests {
         return BuiltInRegistries.ITEM.get(Fundamentals.id(id));
     }
 
-    /** A bank of {@code cells} two-by-two cells along x from x = 1, each stirred by a mixer turned through a cogwheel; returns the root. */
+    /** A bank of {@code cells} two-by-two cells, two deep, along x from x = 1, each stirred by a mixer turned through a cogwheel; returns the root. */
     private static BlockPos bank(GameTestHelper helper, int cells, int rpm) {
         for (int x = 1; x <= 2 * cells; x++) {
-            for (int z = 1; z <= 2; z++) helper.setBlock(new BlockPos(x, 1, z), Flotation.cell());
+            for (int z = 1; z <= 2; z++) for (int y = 1; y <= 2; y++) helper.setBlock(new BlockPos(x, y, z), Flotation.cell());
         }
         for (int c = 0; c < cells; c++) {
-            helper.setBlock(new BlockPos(1 + 2 * c, 2, 1), AllBlocks.MECHANICAL_MIXER.getDefaultState());
+            helper.setBlock(new BlockPos(1 + 2 * c, 3, 1), AllBlocks.MECHANICAL_MIXER.getDefaultState());
             // a mixer is a cog: an upright cogwheel beside it, off the tank, turns it
-            helper.setBlock(new BlockPos(1 + 2 * c, 2, 0), AllBlocks.COGWHEEL.getDefaultState());
-            BlockPos motor = new BlockPos(1 + 2 * c, 3, 0);
+            helper.setBlock(new BlockPos(1 + 2 * c, 3, 0), AllBlocks.COGWHEEL.getDefaultState());
+            BlockPos motor = new BlockPos(1 + 2 * c, 4, 0);
             helper.setBlock(motor, AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(DirectionalKineticBlock.FACING, Direction.DOWN));
             ((CreativeMotorBlockEntity) helper.getBlockEntity(motor)).generatedSpeed.setValue(rpm);
         }
@@ -109,5 +109,12 @@ public class FlotationTests {
             helper.assertBlockProperty(new BlockPos(3, 1, 1), FlotationCellBlock.JOINED.get(Direction.WEST), false);
             helper.assertBlockProperty(new BlockPos(1, 1, 1), FlotationCellBlock.JOINED.get(Direction.SOUTH), true);
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20)
+    public void aOneBlockDeepTankIsNoCell(GameTestHelper helper) {
+        for (int x = 1; x <= 2; x++) for (int z = 1; z <= 2; z++) helper.setBlock(new BlockPos(x, 1, z), Flotation.cell());
+        helper.assertFalse(FlotationShape.of(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1))).formed(), "a cell stands at least two deep");
+        helper.succeed();
     }
 }
