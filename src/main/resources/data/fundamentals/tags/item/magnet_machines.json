@@ -4,6 +4,7 @@
     "tfmg:electric_motor",
     "tfmg:electric_pump",
     "tfmg:generator",
+    "tfmg:heavy_electric_motor",
     "tfmg:stator",
     "tfmg:voltmeter"
   ]
