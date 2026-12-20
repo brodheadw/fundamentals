@@ -1,5 +1,7 @@
 package ai.gsmc.fundamentals.gametest;
 
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import ai.gsmc.fundamentals.Fundamentals;
 import ai.gsmc.fundamentals.magnet.Magnets;
 import com.drmangotea.tfmg.content.electricity.generators.GeneratorBlockEntity;
@@ -243,6 +245,50 @@ public class FirstPowerTests {
                             "power must remain sufficient through completion: " + readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList()));
                     Fundamentals.LOGGER.info("First power verified: 90 mB silicon, 250 mB carbon dioxide; {}", readings(generators, holders, java.util.stream.Stream.concat(firstStage.stream(), secondStage.stream()).toList()));
                 })
+                .thenSucceed();
+    }
+
+
+    /** Electrolysis is low-voltage work: Moissan's fluorine cell runs on steel generators wired straight to two copper electrodes. */
+    @GameTest(template = "battery", timeoutTicks = 900)
+    public void steelGeneratorsElectrolyseFluorineWithoutATransformer(GameTestHelper helper) {
+        ItemStack generatorItem = recipeResult(helper, "fundamentals:uses/generator_with_steel_magnet");
+        for (int x = 1; x <= 8; x++) {
+            motor(helper, new BlockPos(x, 2, 1), Direction.UP, 256);
+            BlockPos pos = new BlockPos(x, 3, 1);
+            helper.setBlock(pos, TFMGBlocks.GENERATOR.getDefaultState().setValue(DirectionalKineticBlock.FACING, Direction.DOWN));
+            GeneratorBlockEntity generator = helper.getBlockEntity(pos);
+            generator.applyComponentsFromItemStack(generatorItem.copy());
+        }
+        for (int x = 9; x <= 16; x++) {
+            hub(helper, new BlockPos(x, 3, 1));
+        }
+        for (BlockPos pos : List.of(new BlockPos(16, 3, 2), new BlockPos(16, 3, 3), new BlockPos(17, 3, 3), new BlockPos(18, 3, 3))) {
+            hub(helper, pos);
+        }
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                helper.setBlock(VAT.offset(x, 0, z), TFMGBlocks.FIREPROOF_CHEMICAL_VAT.getDefaultState());
+            }
+        }
+        BlockPos burner = VAT.offset(1, -1, 1);
+        helper.setBlock(burner, AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED));
+        ((BlazeBurnerBlockEntity) helper.getBlockEntity(burner)).isCreative = true;
+        for (int corner : new int[]{0, 2}) {
+            BlockPos holderPos = VAT.offset(corner, 1, corner);
+            helper.setBlock(holderPos, TFMGBlocks.ELECTRODE_HOLDER.getDefaultState());
+            ElectrodeHolderBlockEntity holder = helper.getBlockEntity(holderPos);
+            holder.setElectrode(com.drmangotea.tfmg.registry.TFMGElectrodes.COPPER.get());
+        }
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(vat(helper) != null && vat(helper).machineMap.size() == 2, "the vat must form and find both electrodes"))
+                .thenExecute(() -> {
+                    VatBlockEntity vat = vat(helper);
+                    vat.inputInventory.insertItem(0, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("fundamentals:potassium_bifluoride"))), false);
+                    vat.inputTank.getCapability().fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse("fundamentals:hydrofluoric_acid")), 500),
+                            IFluidHandler.FluidAction.EXECUTE);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(output(vat(helper), "fundamentals:fluorine") == 250, "the cell should give 250 mB of fluorine"))
                 .thenSucceed();
     }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.3
+- Fluorine (Moissan's cell) and aluminium (Hall-Héroult) are electrolysed on two electrolysis electrodes, not arc electrodes. They run at a few volts, so steel generators wired straight to the vat drive them; graphite arc electrodes need a stepped-up supply that TFMG's transformers do not yet deliver
+- Correction to 0.51.0: the electric-furnace white phosphorus already ran on electrolysis electrodes, so the retort is a second route, not the only one
+
 ## 0.51.2
 - The heavy electric motor is built round a graded magnet like the motor it starts from; it still asked for TFMG's own magnet, which nothing makes
 
