@@ -31,6 +31,20 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public class MagnetTests {
 
+    /** Nothing makes TFMG's own magnet any more, so a recipe that takes only it can never run. */
+    @GameTest(template = "empty")
+    public void noRecipeStillWaitsOnTfmgsMagnet(GameTestHelper helper) {
+        ItemStack theirs = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tfmg:magnet")));
+        for (var holder : helper.getLevel().getRecipeManager().getRecipes()) {
+            List<net.minecraft.world.item.crafting.Ingredient> ingredients = new java.util.ArrayList<>(holder.value().getIngredients());
+            if (holder.value() instanceof com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe assembly) {
+                assembly.getSequence().forEach(step -> ingredients.addAll(step.getRecipe().getIngredients()));
+            }
+            helper.assertFalse(ingredients.stream().anyMatch(i -> !i.isEmpty() && java.util.Arrays.stream(i.getItems()).allMatch(stack -> stack.is(theirs.getItem()))), holder.id() + " still takes tfmg:magnet");
+        }
+        helper.succeed();
+    }
+
     private static Recipe<?> recipe(GameTestHelper helper, String id) {
         var found = helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse(id));
         helper.assertTrue(found.isPresent(), id + " did not load");

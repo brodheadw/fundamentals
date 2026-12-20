@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.51.2
+- The heavy electric motor is built round a graded magnet like the motor it starts from; it still asked for TFMG's own magnet, which nothing makes
+
 ## 0.51.1
 - TFMG's plastic pipe can be made: polyethylene and PVC sheet both count as plastic plate
 - The vanadium flow stack and flywheel store show their models instead of the missing-model cube
