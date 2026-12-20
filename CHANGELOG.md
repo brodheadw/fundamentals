@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.1
+- TFMG's plastic pipe can be made: polyethylene and PVC sheet both count as plastic plate
+- The vanadium flow stack and flywheel store show their models instead of the missing-model cube
+
 ## 0.51.0
 - White phosphorus by the retort process, as it was made before the electric furnace: 500 mB phosphoric acid and two charcoal in a superheated mixer. P507, P204 and the rest of the extractants no longer wait on electrodes
 

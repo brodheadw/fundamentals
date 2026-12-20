@@ -358,8 +358,8 @@ def main():
     write(ASSETS / "models/block/vanadium_flow_stack.json", stack)
     write(ASSETS / "models/item/vanadium_flow_stack.json", {"parent": "fundamentals:block/vanadium_flow_stack"})
     write(ASSETS / "blockstates/vanadium_flow_stack.json", {"variants": {
-        "horizontal_axis=x": {"model": "fundamentals:block/vanadium_flow_stack"},
-        "horizontal_axis=z": {"model": "fundamentals:block/vanadium_flow_stack", "y": 90}}})
+        "axis=x": {"model": "fundamentals:block/vanadium_flow_stack"},
+        "axis=z": {"model": "fundamentals:block/vanadium_flow_stack", "y": 90}}})
 
     flywheel_frame().save(BLOCK / "flywheel_store_frame.png")
     flywheel_face().save(BLOCK / "flywheel_store_face.png")
@@ -373,8 +373,8 @@ def main():
     write(ASSETS / "models/item/flywheel_store.json", {"parent": "minecraft:block/block", "textures": {**wheel, "axle": "create:block/axis"},
                                                         "elements": flywheel_frame_model() + rotor() + [shaft]})
     write(ASSETS / "blockstates/flywheel_store.json", {"variants": {
-        "horizontal_axis=x": {"model": "fundamentals:block/flywheel_store"},
-        "horizontal_axis=z": {"model": "fundamentals:block/flywheel_store", "y": 90}}})
+        "axis=x": {"model": "fundamentals:block/flywheel_store"},
+        "axis=z": {"model": "fundamentals:block/flywheel_store", "y": 90}}})
 
     lfp_cell().save(ITEM / "lfp_cell.png")
     supercapacitor_cell().save(ITEM / "supercapacitor_cell.png")
