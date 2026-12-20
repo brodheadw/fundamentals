@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.3
+- TFMG's casting basin casts molten bronze to our bronze ingot, not Big Cannons' own
+- Big Cannons' bronze scrap converts to our bronze nugget (the recipe named a bronze nugget Big Cannons does not have, so it failed to load)
+
 ## 0.50.2
 - Flotation cells look like tank cells: stiffened steel walls, a bubbly mineral froth crowding the rim, and a launder trough round the outside that the froth spills into; partitions between cells carry no launder
 

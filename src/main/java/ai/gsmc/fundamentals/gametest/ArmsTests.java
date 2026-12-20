@@ -73,4 +73,16 @@ public class ArmsTests {
                 "bronze is mixed from copper and tin");
         helper.succeed();
     }
+
+    /** Big Cannons has no bronze nugget; its scrap is the nugget, so every form it holds converts to ours. */
+    @GameTest(template = "empty")
+    public void bigCannonsBronzeInEveryFormConvertsToOurs(GameTestHelper helper) {
+        if (ModList.get().isLoaded("createbigcannons")) {
+            for (String form : new String[]{"block", "ingot", "nugget"}) {
+                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("fundamentals:uses/bronze_" + form + "_from_big_cannons")).isPresent(),
+                        "Big Cannons' bronze " + form + " converts to ours");
+            }
+        }
+        helper.succeed();
+    }
 }
