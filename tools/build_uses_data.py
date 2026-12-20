@@ -807,7 +807,6 @@ def beryllium():
 
 
 def uranium():
-    graphite = ("tfmg:graphite_electrode", "tfmg:graphite_electrode")
     mixing("uranyl_sulfate_liquor", item("uraninite_dust", 2) + item("raw_pyrolusite") + [fluid("tfmg:sulfuric_acid", 500)],
            [result_fluid("uranyl_sulfate_liquor", 500)], "heated")
     mixing("yellowcake", [fluid("uranyl_sulfate_liquor", 500), fluid("ammonia", 250)], [result("yellowcake", 2)])
@@ -816,7 +815,7 @@ def uranium():
            [result("potassium_bifluoride", 2), result_fluid("tfmg:carbon_dioxide", 250)], "heated")
     pgm_vat("fluorine", item("potassium_bifluoride") + [fluid("hydrofluoric_acid", 500)],
             [result_fluid("fluorine", 250), result_fluid("tfmg:hydrogen", 250), {"id": "fundamentals:potassium_bifluoride", "chance": 0.95}],
-            machines=graphite, folder=USES)
+            machines=("tfmg:electrode", "tfmg:electrode"), folder=USES)  # Moissan's cell is electrolysis at ~10 V, not an arc
     pgm_vat("uranium_hexafluoride", item("uranium_tetrafluoride") + [fluid("fluorine", 250)], [result_fluid("uranium_hexafluoride", 500)], folder=USES)
     write(USES / "uranium_enrichment.json", {
         "type": "tfmg:vat_machine_recipe", "ingredients": [fluid("uranium_hexafluoride", 1000)], "machines": ["tfmg:centrifuge"], "min_size": 1,
@@ -1044,7 +1043,7 @@ def aluminium():
     disabled(TFMG / "vat/aluminum.json")
     pgm_vat("aluminium_ingot", item("alumina", 2) + item("cryolite") + item("tfmg:coal_coke"),
             [result("tfmg:aluminum_ingot"), {"id": "fundamentals:cryolite", "chance": 0.95}, result_fluid("tfmg:carbon_dioxide", 250)],
-            machines=("tfmg:graphite_electrode", "tfmg:graphite_electrode"), folder=USES)
+            machines=("tfmg:electrode", "tfmg:electrode"), folder=USES)  # Hall-Heroult is electrolysis at ~4 V, not an arc
     write(TFMG / "mechanical_crafting/spark_plug.json", {"type": "create:mechanical_crafting", "accept_mirrored": False, "category": "misc",
                                                          "pattern": ["N", "A", "S"], "key": {"N": {"tag": "c:nuggets/nickel"}, "A": {"item": "fundamentals:alumina"},
                                                                                              "S": {"tag": "c:nuggets/steel"}},
