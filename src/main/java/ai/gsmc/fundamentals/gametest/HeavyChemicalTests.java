@@ -56,6 +56,17 @@ public class HeavyChemicalTests {
         return recipe.getFluidResults().stream().anyMatch(f -> f.getFluid() == fluid(id));
     }
 
+    /** The retort process: phosphoric acid distilled with charcoal at white heat, so the extractants never wait on electrodes. */
+    @GameTest(template = "empty")
+    public void whitePhosphorusDistilsFromPhosphoricAcidAndCharcoal(GameTestHelper helper) {
+        var retort = processing(helper, "fundamentals:solvents/white_phosphorus_retort");
+        helper.assertTrue(takes(retort, "minecraft:charcoal") && takesFluid(retort, "fundamentals:phosphoric_acid")
+                        && gives(retort, "fundamentals:white_phosphorus")
+                        && retort.getRequiredHeat() == com.simibubi.create.content.processing.recipe.HeatCondition.SUPERHEATED,
+                "phosphoric acid and charcoal, superheated, should distil white phosphorus");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public void theContactProcessRunsOverVanadiumPentoxide(GameTestHelper helper) {
         helper.assertTrue(takes(processing(helper, "fundamentals:uses/sulfur_dioxide"), "tfmg:sulfur_dust"), "sulfur burns to sulfur dioxide");

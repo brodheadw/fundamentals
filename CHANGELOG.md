@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.51.0
+- White phosphorus by the retort process, as it was made before the electric furnace: 500 mB phosphoric acid and two charcoal in a superheated mixer. P507, P204 and the rest of the extractants no longer wait on electrodes
+
 ## 0.50.3
 - TFMG's casting basin casts molten bronze to our bronze ingot, not Big Cannons' own
 - Big Cannons' bronze scrap converts to our bronze nugget (the recipe named a bronze nugget Big Cannons does not have, so it failed to load)
