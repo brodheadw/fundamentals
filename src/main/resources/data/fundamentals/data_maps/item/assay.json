@@ -3242,6 +3242,20 @@
         "Li"
       ]
     },
+    "fundamentals:raw_lepidolite": {
+      "elements": {
+        "O": 40.99,
+        "Si": 28.78,
+        "K": 10.02,
+        "F": 9.74,
+        "Al": 6.91,
+        "Li": 3.56
+      },
+      "formula": "KLi2AlSi4O10F2",
+      "grade": [
+        "Li"
+      ]
+    },
     "fundamentals:raw_stibnite": {
       "elements": {
         "Sb": 71.69,
@@ -3817,6 +3831,29 @@
         "Li"
       ],
       "mineral": 0.17
+    },
+    "fundamentals:lepidolite_ore": {
+      "elements": {
+        "O": 45.54,
+        "Si": 28.26,
+        "Al": 8.09,
+        "Fe": 5.01,
+        "Ca": 3.69,
+        "K": 2.96,
+        "Na": 2.1,
+        "Mg": 2.07,
+        "F": 1.07,
+        "Ti": 0.5,
+        "Li": 0.39,
+        "H": 0.12,
+        "P": 0.0934,
+        "Mn": 0.0846
+      },
+      "formula": "KLi2AlSi4O10F2",
+      "grade": [
+        "Li"
+      ],
+      "mineral": 0.11
     },
     "fundamentals:sponge_lead_plate": {
       "elements": {

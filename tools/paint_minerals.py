@@ -96,6 +96,7 @@ P = {
     "braggite": ((88, 88, 82), (138, 138, 128), (182, 182, 170), (228, 228, 218)),
     "cinnabar": ((104, 16, 20), (160, 30, 30), (202, 58, 46), (240, 132, 112)),
     "spodumene": ((98, 106, 94), (162, 170, 156), (210, 216, 202), (244, 246, 238)),
+    "lepidolite": ((78, 54, 98), (138, 104, 164), (190, 160, 208), (234, 220, 242)),
     "fluorite": ((58, 32, 104), (112, 72, 168), (164, 128, 212), (224, 204, 244)),
     "borax": ((146, 142, 134), (198, 196, 190), (232, 232, 228), (252, 252, 250)),
     "trona": ((150, 140, 116), (204, 196, 174), (230, 224, 206), (250, 246, 234)),
@@ -168,6 +169,7 @@ RECIPES = {
     "braggite": [("blob", 2, 2, 4), ("companion", "pentlandite", 3), ("speck", 5)],
     "cinnabar": [("blob", 6, 4, 7), ("speck", 5)],
     "spodumene": [("crystals", "prism", 5, 1), ("speck", 3)],
+    "lepidolite": [("crystals", "plate", 5, 1), ("speck", 4)],
     "fluorite": [("crystals", "cube", 4, 1), ("speck", 2)],
     "borax": [("crystals", "prism", 3, 1), ("speck", 3)],
     "trona": [("crystals", "prism", 4, 1), ("speck", 2)],
@@ -565,7 +567,7 @@ HABITS = {
     "octa": ["magnetite", "pyrochlore", "cuprite", "chromite", "scheelite", "garnet", "native_sulfur"],
     "prism": ["beryl", "cassiterite", "xenotime", "thortveitite", "spodumene", "zircon", "tourmaline", "topaz", "sapphire",
               "azurite", "borax", "trona", "rutile", "euxenite", "monazite"],
-    "plate": ["molybdenite", "graphite", "covellite", "wolframite", "columbite", "ruby", "bertrandite", "ilmenite", "bastnasite"],
+    "plate": ["molybdenite", "graphite", "covellite", "wolframite", "columbite", "ruby", "bertrandite", "ilmenite", "bastnasite", "lepidolite"],
     "botryoid": ["malachite", "smithsonite", "hemimorphite", "hematite", "uraninite", "goethite"],
     "dendrite": ["native_silver", "pyrolusite"],
 }
@@ -751,7 +753,7 @@ SHEET_ORDER = [
     "bauxite", "galena", "sphalerite", "smithsonite", "hemimorphite", "cassiterite",
     "hematite", "magnetite", "goethite", "siderite", "pyrite", "native_sulfur", "pyrolusite", "pentlandite", "nickel_laterite",
     "chromite", "wolframite", "scheelite", "molybdenite", "cobaltite", "ilmenite", "rutile",
-    "native_silver", "argentite", "sperrylite", "cooperite", "braggite", "cinnabar", "spodumene", "fluorite", "borax", "trona", "halite",
+    "native_silver", "argentite", "sperrylite", "cooperite", "braggite", "cinnabar", "spodumene", "lepidolite", "fluorite", "borax", "trona", "halite",
     "zircon", "beryl", "bertrandite", "uraninite", "graphite", "stibnite", "pyrochlore", "columbite", "sylvite", "native_gold",
     "garnet", "ruby", "sapphire", "emery", "tourmaline", "topaz", "bismuthinite", "native_bismuth",
 ]

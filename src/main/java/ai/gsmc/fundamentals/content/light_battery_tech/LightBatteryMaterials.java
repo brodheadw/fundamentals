@@ -16,6 +16,8 @@ public final class LightBatteryMaterials {
     public static void register() {
         MaterialRegistry.defineMineral(GROUP, "spodumene", null, "LiAlSi2O6", "lithium", new MaterialForm[] {ORE, RAW},
                 MaterialProperties.builder().density(0.40).hardness(0.65));
+        MaterialRegistry.defineMineral(GROUP, "lepidolite", null, "KLi2AlSi4O10F2", "lithium", new MaterialForm[] {ORE, RAW},
+                MaterialProperties.builder().density(0.36).hardness(0.30));
         MaterialRegistry.define(GROUP, "lithium", null, MaterialType.ELEMENT, "Li", new MaterialForm[] {INGOT, NUGGET, BLOCK},
                 MaterialProperties.builder().density(0.07).conductivity(0.18).hardness(0.05));
         MaterialRegistry.define(GROUP, "magnesium", null, MaterialType.ELEMENT, "Mg", new MaterialForm[] {INGOT},

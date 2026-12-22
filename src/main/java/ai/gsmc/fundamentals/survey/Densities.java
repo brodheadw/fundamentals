@@ -32,7 +32,7 @@ public final class Densities {
             Map.entry("emery", 3.9), Map.entry("euxenite", 5.0), Map.entry("fluorite", 3.18), Map.entry("galena", 7.58),
             Map.entry("garnet", 3.9), Map.entry("goethite", 4.27), Map.entry("graphite", 2.16), Map.entry("halite", 2.17),
             Map.entry("hematite", 5.26), Map.entry("hemimorphite", 3.45), Map.entry("ilmenite", 4.72), Map.entry("ion_adsorption_clay", 2.6),
-            Map.entry("loparite", 4.75), Map.entry("magnetite", 5.18), Map.entry("malachite", 4.0), Map.entry("molybdenite", 4.73),
+            Map.entry("lepidolite", 2.84), Map.entry("loparite", 4.75), Map.entry("magnetite", 5.18), Map.entry("malachite", 4.0), Map.entry("molybdenite", 4.73),
             Map.entry("monazite", 5.15), Map.entry("native_bismuth", 9.75), Map.entry("native_copper", 8.94), Map.entry("native_gold", 17.5),
             Map.entry("native_silver", 10.5), Map.entry("native_sulfur", 2.07), Map.entry("nickel_laterite", 2.4), Map.entry("pentlandite", 4.8),
             Map.entry("pyrite", 5.01), Map.entry("pyrochlore", 4.3), Map.entry("pyrolusite", 5.06), Map.entry("ruby", 4.0),

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fundamentals:raw_lepidolite",
     "fundamentals:raw_spodumene"
   ]
 }

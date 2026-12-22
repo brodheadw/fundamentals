@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.52.0
+- Lepidolite, the lilac lithium mica, forms in the spodumene pegmatites (about one block in sixteen of a body). It crushes to raw lepidolite, and two raw lepidolite with 250 mB of sulfuric acid and 500 mB of water, heated, leach to 250 mB of lithium sulfate liquor without calcining, as in Lepidico's L-Max process; the liquor joins spodumene's on the way to lithium carbonate
+- The Rock Collection now asks for 65 minerals
+
 ## 0.51.3
 - Fluorine (Moissan's cell) and aluminium (Hall-Héroult) are electrolysed on two electrolysis electrodes, not arc electrodes. They run at a few volts, so steel generators wired straight to the vat drive them; graphite arc electrodes need a stepped-up supply that TFMG's transformers do not yet deliver
 - Correction to 0.51.0: the electric-furnace white phosphorus already ran on electrolysis electrodes, so the retort is a second route, not the only one

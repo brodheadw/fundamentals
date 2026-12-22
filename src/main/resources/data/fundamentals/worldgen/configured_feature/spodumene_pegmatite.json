@@ -12,6 +12,13 @@
       },
       {
         "state": {
+          "Name": "fundamentals:lepidolite_ore"
+        },
+        "fraction": 0.06,
+        "style": "pockets"
+      },
+      {
+        "state": {
           "Name": "fundamentals:beryl_ore"
         },
         "fraction": 0.02,
