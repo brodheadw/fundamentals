@@ -75,6 +75,7 @@ public class MineralTests {
             new Case("gold_quartz_vein", "native_gold", Biomes.JAGGED_PEAKS),
             new Case("carbonatite_plug", "pyrochlore", Biomes.BADLANDS),
             new Case("spodumene_pegmatite", "columbite", Biomes.BADLANDS),
+            new Case("spodumene_pegmatite", "lepidolite", Biomes.BADLANDS),
             new Case("alaskite_body", "garnet", Biomes.JAGGED_PEAKS),
             new Case("evaporite_bed", "sylvite", Biomes.DESERT));
 
@@ -243,6 +244,16 @@ public class MineralTests {
         helper.assertTrue(stack("fundamentals:potash").is(net.minecraft.tags.TagKey.create(Registries.ITEM, ResourceLocation.parse("c:dusts/potassium_chloride"))),
                 "potash should be #c:dusts/potassium_chloride");
         helper.assertTrue(takes(processing(helper, "fundamentals:lithium/lithium_ingot"), "fundamentals:potash"), "lithium is electrolysed from LiCl-KCl");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public void lepidoliteLeachesToTheLithiumChain(GameTestHelper helper) {
+        step(helper, "fundamentals:crushing/lepidolite_ore", "fundamentals:lepidolite_ore", "fundamentals:raw_lepidolite");
+        var leach = processing(helper, "fundamentals:lithium/lithium_sulfate_liquor_from_lepidolite");
+        helper.assertTrue(takes(leach, "fundamentals:raw_lepidolite") && takesFluid(leach, "tfmg:sulfuric_acid")
+                && leach.getFluidResults().stream().anyMatch(f -> f.is(fluid("fundamentals:lithium_sulfate_liquor"))),
+                "lepidolite should leach in sulfuric acid to lithium sulfate liquor, uncalcined");
         helper.succeed();
     }
 }

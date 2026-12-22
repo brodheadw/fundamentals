@@ -308,6 +308,10 @@ def lithium():
     write(LITHIUM / "lithium_sulfate_liquor.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("calcined_spodumene", 2)
                                                     + [fluid("tfmg:sulfuric_acid", 250), fluid("minecraft:water", 500)],
                                                     "results": [result_fluid("lithium_sulfate_liquor", 500)]})
+    # lepidolite opens to hot sulfuric acid without calcining (Lepidico's L-Max leach), but it is leaner in lithium than spodumene
+    write(LITHIUM / "lithium_sulfate_liquor_from_lepidolite.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("raw_lepidolite", 2)
+                                                    + [fluid("tfmg:sulfuric_acid", 250), fluid("minecraft:water", 500)],
+                                                    "results": [result_fluid("lithium_sulfate_liquor", 250)]})
     write(LITHIUM / "lithium_carbonate.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("soda_ash", 2)
                                                + [fluid("lithium_sulfate_liquor", 500)], "results": [result("lithium_carbonate", 2)]})
     write(LITHIUM / "lithium_chloride.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("lithium_carbonate", 2)

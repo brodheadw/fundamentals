@@ -831,6 +831,9 @@ def metals():
         "Spodumene, LiAlSi2O6, is the pale pyroxene of the lithium pegmatites. A blast furnace calcines it at about 1,050 °C from alpha to beta-spodumene, which opens to acid where the alpha form will not. "
         "Two calcined spodumene, 250 mB of sulfuric acid and 500 mB of water, heated, are the acid roast at about 250 °C and the water leach, and give 500 mB of lithium sulfate liquor. "
         "Two soda ash in the hot liquor throw down two lithium carbonate, the sodium sulfate staying in solution.", "Spodumene") + pages_of(
+        "Lepidolite, KLi2AlSi4O10F2, is the lilac lithium mica of the same pegmatites, and of the Yichun granites that feed much of China's lithium. "
+        "It is leaner than spodumene but needs no calcining: hot sulfuric acid opens a mica at atmospheric pressure, as in Lepidico's L-Max process. "
+        "Two raw lepidolite, 250 mB of sulfuric acid and 500 mB of water, heated, give 250 mB of lithium sulfate liquor, which goes on to carbonate like spodumene's.", "Lepidolite") + pages_of(
         "Spodumene ore is not picked out by hand. A pegmatite runs fifteen to twenty-five per cent spodumene among feldspar, quartz and mica, and Greenbushes, Pilgangoora and Kings Mountain blast it whole and crush it. Mined, spodumene ore breaks into lumps of spodumene pegmatite, two or three from the core of a body, one from its edge. Crushed, a lump frees a raw spodumene, a plagioclase feldspar, sometimes a second, a quartz half the time, now and then a muscovite, and once in fifty a raw columbite, the tantalum Greenbushes was first mined for. None of it is waste.", "Mined as rock") + pages_of(
         "Lithium carbonate is what the trade sells. For the metal it goes to the chloride: two carbonate and 500 mB of hydrochloric acid, heated, give two lithium chloride and 250 mB of carbon dioxide. "
         "Lithium cannot be won from water, so the dry chloride is electrolysed molten. Alone it melts at 610 °C; with potassium chloride, the LiCl-KCl eutectic every lithium cell runs, "
@@ -838,7 +841,7 @@ def metals():
         "and the potash comes back nineteen times in twenty, as the bath does.", "Carbonate to metal") + pages_of(
         "About a third of the world's lithium comes not from rock but from the brines under the salt flats of Chile, Argentina and Tibet, evaporated in ponds and precipitated with soda ash; "
         "there is no such brine in the pack yet.") + pages_of(
-        "Sources: Ullmann's Encyclopedia of Industrial Chemistry, \"Lithium and Lithium Compounds\"; the Talison and Tianqi spodumene flowsheets; USGS, Mineral Commodity Summaries 2025, Lithium.", "Sources"), 13)
+        "Sources: Ullmann's Encyclopedia of Industrial Chemistry, \"Lithium and Lithium Compounds\"; the Talison and Tianqi spodumene flowsheets; Lepidico, L-Max process description; USGS, Mineral Commodity Summaries 2025, Lithium.", "Sources"), 13)
     entry("metals", "uranium", "Uranium", "fundamentals:yellowcake", pages_of(
         "Uraninite, UO2, is pitchblende: black, pitchy and heavy in the hand, about nine grams to the cubic centimetre against galena's 7.6. "
         "It lies in two kinds of ground. Calcite veins in mountain country carry it with native silver and cobaltite, the five-element veins of Joachimsthal (Jáchymov) in the Erzgebirge, "

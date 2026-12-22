@@ -528,6 +528,18 @@
         ]
       }
     },
+    "fundamentals:raw_lepidolite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fundamentals:raw_lepidolite"
+            ]
+          }
+        ]
+      }
+    },
     "fundamentals:raw_fluorite": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {

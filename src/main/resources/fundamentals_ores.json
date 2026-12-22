@@ -243,6 +243,11 @@
       "mineral": "spodumene"
     },
     {
+      "name": "lepidolite_ore",
+      "soft": false,
+      "mineral": "lepidolite"
+    },
+    {
       "name": "fluorite_ore",
       "soft": false,
       "mineral": "fluorite"
