@@ -1,7 +1,11 @@
 {
   "replace": false,
   "values": [
+    "fundamentals:caesium_alum",
+    "fundamentals:caesium_ampoule",
+    "fundamentals:caesium_chloride",
     "fundamentals:cooled_spent_fuel",
+    "fundamentals:mixed_alum",
     "fundamentals:spent_fuel_rod",
     "fundamentals:vitrified_waste",
     "fundamentals:waste_canister"

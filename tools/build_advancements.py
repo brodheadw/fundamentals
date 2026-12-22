@@ -61,7 +61,7 @@ ITEM_FORMULAS = {
     "mcraly_powder": "Ni-Co-Cr-Al-Y",
     "boric_acid": "H3BO3", "galvanized_steel_plate": "Fe-C,Zn", "roasted_siderite": "Fe2O3,Fe3O4",
     "yellowcake": "(NH4)2U2O7", "uranium_tetrafluoride": "UF4", "uranium_dioxide": "UO2", "uranium_fuel_pellet": "UO2", "depleted_uranium_oxide": "U3O8",
-    "zircaloy_tube": "Zr-Sn", "boron_carbide": "B4C", "potassium_bifluoride": "KHF2", "thorium_dioxide": "ThO2",
+    "zircaloy_tube": "Zr-Sn", "boron_carbide": "B4C", "potassium_bifluoride": "KHF2", "leached_silica": "SiO2", "mixed_alum": "KAl(SO4)2,RbAl(SO4)2,CsAl(SO4)2,H2O", "potassium_alum": "KAl(SO4)2,H2O", "rubidium_alum": "RbAl(SO4)2,H2O", "caesium_alum": "CsAl(SO4)2,H2O", "potassium_sulfate": "K2SO4", "rubidium_chloride": "RbCl", "caesium_chloride": "CsCl", "rubidium_ampoule": "Rb", "caesium_ampoule": "Cs", "thorium_dioxide": "ThO2",
     "puddle_ball": "Fe,Fe2SiO4",
     "graphite": "C", "potash": "KCl", "gold_amalgam": "Au,Hg", "potassium_fluorotantalate": "K2TaF7",
     "lead_grid": "Pb-Sb", "lead_paste": "3PbO·PbSO4·H2O", "pasted_lead_plate": "Pb,3PbO·PbSO4·H2O", "lead_dioxide_plate": "Pb,PbO2",

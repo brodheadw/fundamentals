@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:leached_silica"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:caustic_soda"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:sodium_silicate"
+    }
+  ],
+  "heat_requirement": "heated"
+}

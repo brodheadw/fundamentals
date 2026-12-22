@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:caesium_chloride"
+    },
+    {
+      "item": "fundamentals:caesium_chloride"
+    },
+    {
+      "item": "fundamentals:calcium_ingot"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 100,
+      "tag": "c:argon"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:caesium_ampoule"
+    },
+    {
+      "id": "fundamentals:calcium_chloride"
+    }
+  ],
+  "heat_requirement": "superheated"
+}

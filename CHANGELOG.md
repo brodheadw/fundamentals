@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.53.0
+- Lepidolite gives everything it carries. The sulfuric acid leach now leaves a leached silica and 50 mB of hydrofluoric acid; cooled, the liquor drops a mixed alum and keeps the lithium sulfate
+- The mixed alum parts into potassium, rubidium and caesium alum (caesium crystallises first). Lime turns potassium alum into potassium sulfate, a potash for NPK fertiliser, with aluminium hydroxide and gypsum; with calcium chloride, rubidium and caesium alum give their chlorides
+- Rubidium and caesium are won from their chlorides by calcium under argon, superheated, and sealed in glass ampoules; the calcium chloride comes back
+- Uses: either ampoule and an antimony nugget make an alkali-antimonide photocathode, two photomultiplier tubes a craft; leached silica dissolves in hot caustic soda to sodium silicate
+- The rubidium element advancement can be earned
+
 ## 0.52.0
 - Lepidolite, the lilac lithium mica, forms in the spodumene pegmatites (about one block in sixteen of a body). It crushes to raw lepidolite, and two raw lepidolite with 250 mB of sulfuric acid and 500 mB of water, heated, leach to 250 mB of lithium sulfate liquor without calcining, as in Lepidico's L-Max process; the liquor joins spodumene's on the way to lithium carbonate
 - The Rock Collection now asks for 65 minerals

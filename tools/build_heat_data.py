@@ -36,6 +36,7 @@ OURS = {
     "palladium_tetrammine_liquor": (1040, 1.1, -6, 100, None, None, None, {LIQUID}, "CRC", "palladium tetrammine chloride in dilute ammonia"),
     "beryllium_sulfate_liquor": (1280, 2.6, -8, 103, None, None, None, {LIQUID, "toxic"}, "SDS", "beryllium sulfate in sulfuric acid; its mist is fatal to breathe"),
     "lithium_sulfate_liquor": (1180, 1.6, -8, 102, None, None, None, {LIQUID}, "CRC", "lithium sulfate leach, about 25 g/L lithium"),
+    "lepidolite_leach_liquor": (1260, 1.9, -8, 103, None, None, None, {LIQUID}, "CRC", "sulfuric leach of lepidolite: lithium, potassium and aluminium sulfates, a little fluoride"),
     "uranyl_sulfate_liquor": (1060, 1.2, -4, 101, None, None, None, {LIQUID}, "Perry", "acid leach liquor, about 1 g/L uranium as uranyl sulfate in dilute sulfuric acid"),
     "p204": (850, 3.5, *EXTRACTANT[:-1], "30% D2EHPA (P204) in kerosene, flash point the diluent's"),
     "p507": (845, 3.2, *EXTRACTANT),

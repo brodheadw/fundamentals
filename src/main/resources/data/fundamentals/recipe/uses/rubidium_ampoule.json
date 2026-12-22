@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:rubidium_chloride"
+    },
+    {
+      "item": "fundamentals:rubidium_chloride"
+    },
+    {
+      "item": "fundamentals:calcium_ingot"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 100,
+      "tag": "c:argon"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:rubidium_ampoule"
+    },
+    {
+      "id": "fundamentals:calcium_chloride"
+    }
+  ],
+  "heat_requirement": "superheated"
+}

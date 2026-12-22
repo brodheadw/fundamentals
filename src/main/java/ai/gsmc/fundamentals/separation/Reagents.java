@@ -50,6 +50,7 @@ public final class Reagents {
             new Reagent("rhodium_liquor", 0xC85A6A, Kind.LIQUOR),
             new Reagent("beryllium_sulfate_liquor", 0xDCE6EC, Kind.LIQUOR),
             new Reagent("lithium_sulfate_liquor", 0xDCE6EC, Kind.LIQUOR),
+            new Reagent("lepidolite_leach_liquor", 0xDCD2E2, Kind.LIQUOR),
             new Reagent("uranyl_sulfate_liquor", 0xE2E070, Kind.LIQUOR),
             new Reagent("zinc_leach_liquor", 0xC6CCB0, Kind.LIQUOR),
             new Reagent("zinc_sulfate_liquor", 0xDCE6EC, Kind.LIQUOR),

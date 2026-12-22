@@ -137,6 +137,7 @@ PLATINUM_LIQUORS = {
     "rhodium_liquor": ("Rhodium Liquor", 0xC85A6A),
 }
 SULFATE_LIQUORS = {"beryllium_sulfate_liquor": ("Beryllium Sulfate Liquor", CLEAR), "lithium_sulfate_liquor": ("Lithium Sulfate Liquor", CLEAR),
+                   "lepidolite_leach_liquor": ("Lepidolite Leach Liquor", 0xDCD2E2),
                    "uranyl_sulfate_liquor": ("Uranyl Sulfate Liquor", 0xE2E070), "zinc_leach_liquor": ("Zinc Leach Liquor", 0xC6CCB0),
                    "zinc_sulfate_liquor": ("Zinc Sulfate Liquor", CLEAR), "indium_sulfate_liquor": ("Indium Sulfate Liquor", 0xC8B48C),
                    "vanadium_electrolyte": ("Vanadium Electrolyte", 0x2A4F66)}

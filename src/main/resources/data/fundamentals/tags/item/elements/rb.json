@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fundamentals:mixed_alum",
+    "fundamentals:rubidium_alum",
+    "fundamentals:rubidium_ampoule",
+    "fundamentals:rubidium_chloride"
+  ]
+}

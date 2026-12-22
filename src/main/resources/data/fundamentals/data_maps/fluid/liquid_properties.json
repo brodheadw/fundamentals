@@ -322,6 +322,14 @@
       "aqueous": true,
       "corrosive": true
     },
+    "fundamentals:lepidolite_leach_liquor": {
+      "density": 1260,
+      "viscosity": 1.9,
+      "freezes": -8,
+      "boils": 103,
+      "aqueous": true,
+      "corrosive": true
+    },
     "fundamentals:uranyl_sulfate_liquor": {
       "density": 1060,
       "viscosity": 1.2,

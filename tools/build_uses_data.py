@@ -41,7 +41,7 @@ ITEMS = {"phosphor": "Phosphor", "didymium_glass": "Didymium Glass", "roasted_co
          "galvanized_steel_plate": "Galvanized Steel Plate", "roasted_siderite": "Roasted Siderite",
          "yellowcake": "Yellowcake", "uranium_tetrafluoride": "Green Salt", "uranium_dioxide": "Enriched Uranium Dioxide",
          "uranium_fuel_pellet": "Uranium Fuel Pellet", "depleted_uranium_oxide": "Depleted Uranium Oxide", "zircaloy_tube": "Zircaloy Tube",
-         "boron_carbide": "Boron Carbide", "potassium_bifluoride": "Potassium Bifluoride", "thorium_dioxide": "Thorium Dioxide",
+         "boron_carbide": "Boron Carbide", "potassium_bifluoride": "Potassium Bifluoride", "leached_silica": "Leached Silica", "mixed_alum": "Mixed Alum", "potassium_alum": "Potassium Alum", "rubidium_alum": "Rubidium Alum", "caesium_alum": "Caesium Alum", "potassium_sulfate": "Potassium Sulfate", "rubidium_chloride": "Rubidium Chloride", "caesium_chloride": "Caesium Chloride", "rubidium_ampoule": "Rubidium Ampoule", "caesium_ampoule": "Caesium Ampoule", "thorium_dioxide": "Thorium Dioxide",
          "puddle_ball": "Puddle Ball",
          "graphite": "Graphite", "potash": "Potash", "gold_amalgam": "Gold Amalgam", "potassium_fluorotantalate": "Potassium Fluorotantalate",
          "lead_grid": "Lead Grid", "lead_paste": "Lead Paste", "pasted_lead_plate": "Pasted Lead Plate", "lead_dioxide_plate": "Lead Dioxide Plate",
@@ -109,6 +109,10 @@ def tag(name, count=1):
 
 def mixing(name, ingredients, results, heat=None):
     common.mixing(USES / f"{name}.json", ingredients, results, heat)
+
+
+def mixing_at(path, ingredients, results, heat=None):
+    common.mixing(path, ingredients, results, heat)
 
 
 def shaped(path, pattern, key, result):
@@ -302,16 +306,37 @@ def copper_sulfides():
                                                            "result": {"id": "minecraft:copper_ingot"}, "experience": 0.3, "cookingtime": 100})
 
 
+def alkali_alums():
+    # the caesium alum is the least soluble and crystallises first, rubidium's next, potassium's last (the Bunsen-Kirchhoff separation)
+    mixing("alkali_alums", item("mixed_alum", 4) + [fluid("minecraft:water", 500)],
+           [result("potassium_alum", 3), {"id": "fundamentals:rubidium_alum", "chance": 0.5}, {"id": "fundamentals:caesium_alum", "chance": 0.25}], "heated")
+    # lime takes the aluminium out as hydroxide and the sulfate as gypsum
+    mixing("potassium_sulfate", item("potassium_alum", 2) + item("tfmg:limesand") + [fluid("minecraft:water", 250)],
+           [result("potassium_sulfate"), result("aluminium_hydroxide"), result("gypsum")])
+    for metal in ("rubidium", "caesium"):
+        # calcium chloride trades its chloride for the sulfate, which drops out as gypsum
+        mixing(f"{metal}_chloride", item(f"{metal}_alum", 2) + item("tfmg:limesand") + item("calcium_chloride") + [fluid("minecraft:water", 250)],
+               [result(f"{metal}_chloride", 2), result("aluminium_hydroxide"), result("gypsum", 2)])
+        # 2 MCl + Ca -> 2 M + CaCl2 at about 700 C; the metal distils off and is sealed in glass under argon, as it is sold
+        mixing(f"{metal}_ampoule", item(f"{metal}_chloride", 2) + item("calcium_ingot") + item("minecraft:glass_bottle") + argon(),
+               [result(f"{metal}_ampoule"), result("calcium_chloride")], "superheated")
+    # amorphous leach silica dissolves in hot caustic, where quartz sand needs fusing with soda ash
+    mixing("sodium_silicate_from_leached_silica", item("leached_silica") + [fluid("caustic_soda", 250)], [result("sodium_silicate")], "heated")
+    tag_file(DATA / "tags/item/photocathode_alkalis.json", ["fundamentals:caesium_ampoule", "fundamentals:rubidium_ampoule"])
+
+
 def lithium():
     write(LITHIUM / "calcined_spodumene.json", {"type": "minecraft:blasting", "category": "misc", "ingredient": {"item": "fundamentals:raw_spodumene"},
                                                 "result": {"id": "fundamentals:calcined_spodumene"}, "experience": 0.2, "cookingtime": 100})
     write(LITHIUM / "lithium_sulfate_liquor.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("calcined_spodumene", 2)
                                                     + [fluid("tfmg:sulfuric_acid", 250), fluid("minecraft:water", 500)],
                                                     "results": [result_fluid("lithium_sulfate_liquor", 500)]})
-    # lepidolite opens to hot sulfuric acid without calcining (Lepidico's L-Max leach), but it is leaner in lithium than spodumene
-    write(LITHIUM / "lithium_sulfate_liquor_from_lepidolite.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("raw_lepidolite", 2)
-                                                    + [fluid("tfmg:sulfuric_acid", 250), fluid("minecraft:water", 500)],
-                                                    "results": [result_fluid("lithium_sulfate_liquor", 250)]})
+    # lepidolite opens to hot sulfuric acid without calcining (Lepidico's L-Max): the mica's silica is left behind and some of its fluorine comes off as HF
+    mixing_at(LITHIUM / "lepidolite_leach_liquor.json", item("raw_lepidolite", 2) + [fluid("tfmg:sulfuric_acid", 250), fluid("minecraft:water", 500)],
+              [result_fluid("lepidolite_leach_liquor", 500), result("leached_silica"), result_fluid("hydrofluoric_acid", 50)], "heated")
+    # cooled, the leach throws down its aluminium as alum with the potassium, rubidium and caesium; the lithium stays in solution
+    mixing_at(LITHIUM / "lithium_sulfate_liquor_from_lepidolite.json", [fluid("lepidolite_leach_liquor", 500)],
+              [result_fluid("lithium_sulfate_liquor", 250), result("mixed_alum")])
     write(LITHIUM / "lithium_carbonate.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("soda_ash", 2)
                                                + [fluid("lithium_sulfate_liquor", 500)], "results": [result("lithium_carbonate", 2)]})
     write(LITHIUM / "lithium_chloride.json", {"type": "create:mixing", "heat_requirement": "heated", "ingredients": item("lithium_carbonate", 2)
@@ -1249,7 +1274,7 @@ def fertilisers():
     mixing("superphosphate", item("minecraft:bone_meal", 3) + [fluid("tfmg:sulfuric_acid", 250)], [result("superphosphate", 3)])
     tag_file(DATA / "tags/item/nitrogen_fertilisers.json", ["fundamentals:ammonium_nitrate", "fundamentals:urea"])
     tag_file(DATA / "tags/item/phosphate_fertilisers.json", ["fundamentals:superphosphate", "fundamentals:ammonium_phosphate"])
-    potash = [{"tag": "c:dusts/potassium_chloride"}, {"item": "tfmg:nitrate_dust"}]
+    potash = [{"tag": "c:dusts/potassium_chloride"}, {"item": "fundamentals:potassium_sulfate"}, {"item": "tfmg:nitrate_dust"}]
     mixing("npk_fertiliser", tag("fundamentals:nitrogen_fertilisers") + tag("fundamentals:phosphate_fertilisers") + [potash], [result("npk_fertiliser", 3)])
 
 
@@ -1413,6 +1438,7 @@ def main():
     copper_molybdenum_rhenium()
     copper_sulfides()
     lithium()
+    alkali_alums()
     iron()
     zinc()
     nickel()
