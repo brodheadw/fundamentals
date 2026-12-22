@@ -1,0 +1,35 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:rubidium_alum"
+    },
+    {
+      "item": "fundamentals:rubidium_alum"
+    },
+    {
+      "item": "tfmg:limesand"
+    },
+    {
+      "item": "fundamentals:calcium_chloride"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:rubidium_chloride",
+      "count": 2
+    },
+    {
+      "id": "fundamentals:aluminium_hydroxide"
+    },
+    {
+      "id": "fundamentals:gypsum",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:potassium_alum"
+    },
+    {
+      "item": "fundamentals:potassium_alum"
+    },
+    {
+      "item": "tfmg:limesand"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "fundamentals:potassium_sulfate"
+    },
+    {
+      "id": "fundamentals:aluminium_hydroxide"
+    },
+    {
+      "id": "fundamentals:gypsum"
+    }
+  ]
+}

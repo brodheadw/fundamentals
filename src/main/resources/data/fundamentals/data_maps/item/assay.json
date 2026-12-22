@@ -732,6 +732,18 @@
         "Cd": 100.0
       }
     },
+    "fundamentals:caesium_ampoule": {
+      "elements": {
+        "Cs": 100.0
+      }
+    },
+    "fundamentals:caesium_chloride": {
+      "elements": {
+        "Cs": 78.94,
+        "Cl": 21.06
+      },
+      "formula": "CsCl"
+    },
     "fundamentals:calcined_spodumene": {
       "elements": {
         "O": 51.59,
@@ -1832,6 +1844,13 @@
       },
       "formula": "La2O3"
     },
+    "fundamentals:leached_silica": {
+      "elements": {
+        "O": 53.26,
+        "Si": 46.74
+      },
+      "formula": "SiO2"
+    },
     "fundamentals:lead_paste": {
       "elements": {
         "Pb": 83.64,
@@ -2481,6 +2500,14 @@
         "K": 19.94
       },
       "formula": "K2TaF7"
+    },
+    "fundamentals:potassium_sulfate": {
+      "elements": {
+        "K": 44.88,
+        "O": 36.73,
+        "S": 18.4
+      },
+      "formula": "K2SO4"
     },
     "fundamentals:praseodymium_block": {
       "elements": {
@@ -3442,6 +3469,18 @@
         "O": 7.17
       },
       "formula": "PbO"
+    },
+    "fundamentals:rubidium_ampoule": {
+      "elements": {
+        "Rb": 100.0
+      }
+    },
+    "fundamentals:rubidium_chloride": {
+      "elements": {
+        "Rb": 70.68,
+        "Cl": 29.32
+      },
+      "formula": "RbCl"
     },
     "fundamentals:ruby_ore": {
       "elements": {

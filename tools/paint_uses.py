@@ -343,6 +343,30 @@ def chip():
     return img
 
 
+def ampoule(dark, body, light):
+    # a sealed glass ampoule, the soft metal pooled in its foot under argon
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    rim, glass, shine = (96, 112, 120, 255), (198, 222, 230, 150), (246, 252, 255, 230)
+    for y in range(1, 5):
+        img.putpixel((7, y), rim)
+        img.putpixel((8, y), glass if y > 1 else rim)
+    for x in range(6, 10):
+        img.putpixel((x, 5), rim)
+    for y in range(6, 15):
+        inset = 1 if y in (6, 14) else 0
+        for x in range(4 + inset, 12 - inset):
+            edge = x in (4 + inset, 11 - inset) or y in (6, 14)
+            if edge:
+                img.putpixel((x, y), rim)
+            elif y >= 10:
+                img.putpixel((x, y), (light if y == 10 else dark if y == 13 or x == 10 else body) + (255,))
+            else:
+                img.putpixel((x, y), glass)
+    for y in (7, 8):
+        img.putpixel((5, y), shine)
+    return img
+
+
 def magnets():
     nickel = ((92, 96, 104, 255), (170, 174, 182, 255), (214, 218, 226, 255), (250, 252, 255, 255))
     bar(nickel).save(TEXTURES / "item/neodymium_iron_boron_magnet.png")
@@ -551,6 +575,15 @@ def main():
     prills("superphosphate", [((214, 208, 196), (172, 164, 150), (120, 112, 100))]).save(TEXTURES / "item/superphosphate.png")
     prills("ammonium_phosphate", [((232, 228, 218), (196, 190, 178), (140, 134, 122))]).save(TEXTURES / "item/ammonium_phosphate.png")
     prills("npk_fertiliser", [((255, 255, 255), (238, 238, 234), (190, 190, 184)), ((206, 200, 188), (164, 156, 142), (112, 104, 92)), ((236, 170, 160), (204, 122, 112), (146, 76, 70))]).save(TEXTURES / "item/npk_fertiliser.png")
+    heap("leached_silica", (255, 255, 255), (238, 238, 234), (188, 188, 182)).save(TEXTURES / "item/leached_silica.png")
+    heap("mixed_alum", (250, 246, 252), (226, 218, 232), (170, 160, 178)).save(TEXTURES / "item/mixed_alum.png")
+    for alum in ("potassium", "rubidium", "caesium"):
+        heap(alum + "_alum", (255, 255, 255), (236, 240, 244), (180, 188, 196)).save(TEXTURES / f"item/{alum}_alum.png")
+    heap("potassium_sulfate", (255, 255, 255), (242, 242, 240), (196, 196, 192)).save(TEXTURES / "item/potassium_sulfate.png")
+    heap("rubidium_chloride", (255, 255, 255), (240, 240, 244), (190, 190, 198)).save(TEXTURES / "item/rubidium_chloride.png")
+    heap("caesium_chloride", (255, 255, 255), (244, 242, 236), (196, 192, 182)).save(TEXTURES / "item/caesium_chloride.png")
+    ampoule((132, 132, 138), (184, 184, 190), (226, 226, 232)).save(TEXTURES / "item/rubidium_ampoule.png")
+    ampoule((150, 112, 40), (206, 164, 70), (240, 210, 130)).save(TEXTURES / "item/caesium_ampoule.png")
     magnets()
     batteries()
     print("uses textures written")

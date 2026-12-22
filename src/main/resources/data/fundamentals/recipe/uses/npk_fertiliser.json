@@ -12,6 +12,9 @@
         "tag": "c:dusts/potassium_chloride"
       },
       {
+        "item": "fundamentals:potassium_sulfate"
+      },
+      {
         "item": "tfmg:nitrate_dust"
       }
     ]

@@ -833,7 +833,15 @@ def metals():
         "Two soda ash in the hot liquor throw down two lithium carbonate, the sodium sulfate staying in solution.", "Spodumene") + pages_of(
         "Lepidolite, KLi2AlSi4O10F2, is the lilac lithium mica of the same pegmatites, and of the Yichun granites that feed much of China's lithium. "
         "It is leaner than spodumene but needs no calcining: hot sulfuric acid opens a mica at atmospheric pressure, as in Lepidico's L-Max process. "
-        "Two raw lepidolite, 250 mB of sulfuric acid and 500 mB of water, heated, give 250 mB of lithium sulfate liquor, which goes on to carbonate like spodumene's.", "Lepidolite") + pages_of(
+        "Two raw lepidolite, 250 mB of sulfuric acid and 500 mB of water, heated, give 500 mB of leach liquor, a leached silica and 50 mB of hydrofluoric acid from the mica's fluorine. "
+        "Left to cool, the liquor throws down its aluminium as alum with the potassium, rubidium and caesium, and 250 mB of lithium sulfate liquor goes on to carbonate like spodumene's.", "Lepidolite") + pages_of(
+        "The mixed alum is Bunsen and Kirchhoff's separation: dissolved hot and cooled, caesium alum crystallises first, rubidium's next and potassium's last. "
+        "Four mixed alum and 500 mB of water give three potassium alum, half the time a rubidium alum and a quarter of the time a caesium alum. "
+        "Lime takes the aluminium out as hydroxide and the sulfate as gypsum: two potassium alum leave a potassium sulfate, the potash farmers buy as sulfate of potash. "
+        "With a calcium chloride as well, two rubidium or caesium alum give two of their chlorides. "
+        "Two chlorides and a calcium ingot, superheated under argon, give the metal, which distils off and is sealed in a glass ampoule, as it is sold; the calcium chloride comes back. "
+        "Both metals give up electrons to light more readily than any other, so an alkali-antimonide photocathode makes two photomultiplier tubes where bare antimony makes one; "
+        "the leached silica dissolves in hot caustic soda to sodium silicate.", "Potash, rubidium and caesium") + pages_of(
         "Spodumene ore is not picked out by hand. A pegmatite runs fifteen to twenty-five per cent spodumene among feldspar, quartz and mica, and Greenbushes, Pilgangoora and Kings Mountain blast it whole and crush it. Mined, spodumene ore breaks into lumps of spodumene pegmatite, two or three from the core of a body, one from its edge. Crushed, a lump frees a raw spodumene, a plagioclase feldspar, sometimes a second, a quartz half the time, now and then a muscovite, and once in fifty a raw columbite, the tantalum Greenbushes was first mined for. None of it is waste.", "Mined as rock") + pages_of(
         "Lithium carbonate is what the trade sells. For the metal it goes to the chloride: two carbonate and 500 mB of hydrochloric acid, heated, give two lithium chloride and 250 mB of carbon dioxide. "
         "Lithium cannot be won from water, so the dry chloride is electrolysed molten. Alone it melts at 610 °C; with potassium chloride, the LiCl-KCl eutectic every lithium cell runs, "

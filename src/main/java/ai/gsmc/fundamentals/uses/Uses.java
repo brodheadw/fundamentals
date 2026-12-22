@@ -37,7 +37,8 @@ public final class Uses {
             "vanadium_pentoxide", "cement_clinker", "gypsum", "plagioclase_feldspar", "muscovite", "spodumene_pegmatite", "high_purity_quartz", "phosphogypsum",
             "calomel", "copper_cement", "cobalt_cake", "anode_mud", "jarosite", "lead_silver_residue", "hydrotreating_catalyst",
             "spent_fuel_rod", "cooled_spent_fuel", "vitrified_waste", "hot_steel", "hardened_steel", "galvanic_cell",
-            "sapphire_boule", "sapphire_wafer");
+            "sapphire_boule", "sapphire_wafer",
+            "leached_silica", "mixed_alum", "potassium_alum", "rubidium_alum", "caesium_alum", "potassium_sulfate", "rubidium_chloride", "caesium_chloride", "rubidium_ampoule", "caesium_ampoule");
 
     public static final List<String> PLATINUM_IDS = List.of(
             "ammonium_chloride", "insoluble_residue", "iridium_rhodium_residue", "ammonium_chloroplatinate",

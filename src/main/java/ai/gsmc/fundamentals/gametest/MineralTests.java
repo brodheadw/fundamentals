@@ -248,12 +248,32 @@ public class MineralTests {
     }
 
     @GameTest(template = "empty")
-    public void lepidoliteLeachesToTheLithiumChain(GameTestHelper helper) {
+    public void lepidoliteGivesLithiumPotashRubidiumAndCaesium(GameTestHelper helper) {
         step(helper, "fundamentals:crushing/lepidolite_ore", "fundamentals:lepidolite_ore", "fundamentals:raw_lepidolite");
-        var leach = processing(helper, "fundamentals:lithium/lithium_sulfate_liquor_from_lepidolite");
-        helper.assertTrue(takes(leach, "fundamentals:raw_lepidolite") && takesFluid(leach, "tfmg:sulfuric_acid")
-                && leach.getFluidResults().stream().anyMatch(f -> f.is(fluid("fundamentals:lithium_sulfate_liquor"))),
-                "lepidolite should leach in sulfuric acid to lithium sulfate liquor, uncalcined");
+        var leach = processing(helper, "fundamentals:lithium/lepidolite_leach_liquor");
+        helper.assertTrue(takes(leach, "fundamentals:raw_lepidolite") && takesFluid(leach, "tfmg:sulfuric_acid") && gives(leach, "fundamentals:leached_silica")
+                && leach.getFluidResults().stream().anyMatch(f -> f.is(fluid("fundamentals:hydrofluoric_acid"))),
+                "lepidolite should leach uncalcined in sulfuric acid, leaving silica and giving off HF");
+        var cooled = processing(helper, "fundamentals:lithium/lithium_sulfate_liquor_from_lepidolite");
+        helper.assertTrue(takesFluid(cooled, "fundamentals:lepidolite_leach_liquor") && gives(cooled, "fundamentals:mixed_alum")
+                && cooled.getFluidResults().stream().anyMatch(f -> f.is(fluid("fundamentals:lithium_sulfate_liquor"))),
+                "the cooled leach should drop its alum and keep the lithium");
+        var alums = processing(helper, "fundamentals:uses/alkali_alums");
+        for (String alum : new String[] {"potassium", "rubidium", "caesium"}) {
+            helper.assertTrue(gives(alums, "fundamentals:" + alum + "_alum"), "the mixed alum should part into " + alum + " alum");
+        }
+        step(helper, "fundamentals:uses/potassium_sulfate", "fundamentals:potassium_alum", "fundamentals:potassium_sulfate");
+        helper.assertTrue(takes(processing(helper, "fundamentals:uses/npk_fertiliser"), "fundamentals:potassium_sulfate"), "potassium sulfate is a potash fertiliser");
+        for (String metal : new String[] {"rubidium", "caesium"}) {
+            step(helper, "fundamentals:uses/" + metal + "_chloride", "fundamentals:" + metal + "_alum", "fundamentals:" + metal + "_chloride");
+            var reduction = processing(helper, "fundamentals:uses/" + metal + "_ampoule");
+            helper.assertTrue(takes(reduction, "fundamentals:calcium_ingot") && gives(reduction, "fundamentals:" + metal + "_ampoule")
+                    && gives(reduction, "fundamentals:calcium_chloride"), metal + " should be won from its chloride by calcium, the chloride returned");
+            helper.assertTrue(stack("fundamentals:" + metal + "_ampoule").is(net.minecraft.tags.TagKey.create(Registries.ITEM, Fundamentals.id("photocathode_alkalis"))),
+                    metal + " should make a photocathode");
+        }
+        step(helper, "fundamentals:uses/sodium_silicate_from_leached_silica", "fundamentals:leached_silica", "fundamentals:sodium_silicate");
+        helper.assertTrue(recipe(helper, "fundamentals:survey/photomultiplier_tube_alkali_antimonide").isPresent(), "an alkali antimonide photocathode makes photomultipliers");
         helper.succeed();
     }
 }
