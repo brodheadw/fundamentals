@@ -17,7 +17,7 @@ public final class FundamentalsPonderPlugin implements PonderPlugin {
         helper.forComponents(Fundamentals.id("mixer_settler"))
                 .addStoryBoard("mixer_settler", MixerSettlerScenes::battery)
                 .addStoryBoard("separation_plant", SeparationPlantScenes::plant);
-        helper.forComponents(Fundamentals.id("kiln_drum"), Fundamentals.id("kiln_hood"), Fundamentals.id("kiln_support"))
+        helper.forComponents(Fundamentals.id("kiln_drum"), Fundamentals.id("kiln_hood"), Fundamentals.id("kiln_support"), Fundamentals.id("girth_gear"))
                 .addStoryBoard("kiln", KilnScenes::kiln);
         helper.forComponents(Fundamentals.id("bloomery"))
                 .addStoryBoard("bloomery", BloomeryScenes::bloomery);

@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "fundamentals:models/block/kiln_girth_gear_2.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "tfmg:block/large_steel_cogwheel"
+  }
+}
