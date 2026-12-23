@@ -1,6 +1,6 @@
 package ai.gsmc.fundamentals.client.ponder;
 
-// Written by tools/build_ponder.py; edit the words there.
+// Written by tools/build_ponder.py; edit the words in tools/ponder/mixer_settler.py.
 public final class MixerSettlerPonderText {
 
     public static final String HEADER = "Parting the rare earths in a mixer-settler battery";
