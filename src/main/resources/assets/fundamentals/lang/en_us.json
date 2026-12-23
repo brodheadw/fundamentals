@@ -1880,7 +1880,7 @@
   "fundamentals.jei.bloomery.needs": "%s s, a charcoal a lump, %s lumps a burn",
   "fundamentals.jei.bloomery.hot": "%s charcoal a lump: cast iron instead",
   "fundamentals.jei.separation": "Solvent Extraction",
-  "fundamentals.jei.separation.stages": "%s mixer-settler stages in line",
+  "fundamentals.jei.separation.stages": "%s stages in line: %s casings, a mixer each",
   "fundamentals.jei.separation.batch": "Per 3×3 stage a cut; two tall doubles",
   "fundamentals.jei.separation.organic": "Charged once, %s mB in every stage; only %s mB lost a cut",
   "fundamentals.jei.separation.light": "Raffinate, out of the first stage",

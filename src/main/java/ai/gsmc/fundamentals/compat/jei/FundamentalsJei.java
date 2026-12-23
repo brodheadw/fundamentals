@@ -246,7 +246,7 @@ public class FundamentalsJei implements IModPlugin {
         public void draw(SeparationRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
             arrow.draw(graphics, 66, 5);
             var font = Minecraft.getInstance().font;
-            graphics.drawString(font, Component.translatable("fundamentals.jei.separation.stages", recipe.stages()), 4, 28, 0xFF808080, false);
+            graphics.drawString(font, Component.translatable("fundamentals.jei.separation.stages", recipe.stages(), recipe.stages() * 9), 4, 28, 0xFF808080, false);
             graphics.drawString(font, Component.translatable("fundamentals.jei.separation.batch"), 4, 38, 0xFF808080, false);
         }
     }
