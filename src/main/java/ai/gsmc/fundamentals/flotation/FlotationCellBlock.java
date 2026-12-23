@@ -1,6 +1,7 @@
 package ai.gsmc.fundamentals.flotation;
 
 import com.mojang.serialization.MapCodec;
+import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -30,18 +31,21 @@ import java.util.Map;
  * A block of a flotation tank. Blocks fill a box: a square of two to four across is one cell, a row of them along the box's
  * length is a bank, and a mechanical mixer standing on a cell's top turns its impeller. Each block records which of its sides
  * join its own cell, so walls are drawn round each cell and nowhere inside one, and which side is the partition to the next
- * cell, where no launder or stiffener is hung.
+ * cell, where no stiffener is hung. A whole bank's froth launder runs along one long side, and a block with a mixer on it
+ * carries the impeller's standpipe down into the pulp.
  */
 public class FlotationCellBlock extends BaseEntityBlock {
     public static final Map<Direction, BooleanProperty> JOINED = PipeBlock.PROPERTY_BY_DIRECTION;
     public static final EnumProperty<Partition> PARTITION = EnumProperty.create("partition", Partition.class);
+    public static final EnumProperty<Partition> LAUNDER = EnumProperty.create("launder", Partition.class);
+    public static final BooleanProperty IMPELLER = BooleanProperty.create("impeller");
     private static final MapCodec<FlotationCellBlock> CODEC = simpleCodec(FlotationCellBlock::new);
 
     public FlotationCellBlock(Properties properties) {
         super(properties);
         BlockState state = defaultBlockState();
         for (BooleanProperty joined : JOINED.values()) state = state.setValue(joined, false);
-        registerDefaultState(state.setValue(PARTITION, Partition.NONE));
+        registerDefaultState(state.setValue(PARTITION, Partition.NONE).setValue(LAUNDER, Partition.NONE).setValue(IMPELLER, false));
     }
 
     @Override
@@ -52,7 +56,7 @@ public class FlotationCellBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         JOINED.values().forEach(builder::add);
-        builder.add(PARTITION);
+        builder.add(PARTITION, LAUNDER, IMPELLER);
     }
 
     @Override
@@ -71,7 +75,8 @@ public class FlotationCellBlock extends BaseEntityBlock {
             state = state.setValue(side.getValue(), joined);
             if (tank && !joined && side.getKey().getAxis().isHorizontal()) partition = Partition.valueOf(side.getKey().name());
         }
-        return state.setValue(PARTITION, partition);
+        Partition launder = shape.formed() && shape.onLaunder(pos) ? Partition.valueOf(shape.launder().name()) : Partition.NONE;
+        return state.setValue(PARTITION, partition).setValue(LAUNDER, launder).setValue(IMPELLER, level.getBlockState(pos.above()).getBlock() instanceof MechanicalMixerBlock);
     }
 
     @Override
@@ -80,12 +85,13 @@ public class FlotationCellBlock extends BaseEntityBlock {
         for (Map.Entry<Direction, BooleanProperty> side : JOINED.entrySet()) {
             state = state.setValue(side.getValue(), context.getLevel().getBlockState(context.getClickedPos().relative(side.getKey())).getBlock() instanceof FlotationCellBlock);
         }
-        return state;
+        return state.setValue(IMPELLER, context.getLevel().getBlockState(context.getClickedPos().above()).getBlock() instanceof MechanicalMixerBlock);
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
-        // a whole bank's inner walls are worked out on the block's next tick; here only whether a tank block is there
+        // a whole bank's inner walls and launder are worked out on the block's next tick; here only whether a tank block is there
+        if (side == Direction.UP) state = state.setValue(IMPELLER, neighbour.getBlock() instanceof MechanicalMixerBlock);
         if (neighbour.getBlock() instanceof FlotationCellBlock) return state;
         if (state.getValue(PARTITION).name().equals(side.name())) state = state.setValue(PARTITION, Partition.NONE);
         return state.setValue(JOINED.get(side), false);
