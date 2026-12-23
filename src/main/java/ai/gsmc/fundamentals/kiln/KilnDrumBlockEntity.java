@@ -50,6 +50,8 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
     public static final float TRANSIT = 2560;
 
     private final List<Charge> charges = new ArrayList<>();
+    /** Read from a save made before girth gears were fitted by hand. */
+    private boolean oldSave;
 
     private static final class Charge {
         ItemStack stack;
@@ -127,6 +129,10 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
     @Override
     public void tick() {
         super.tick();
+        if (oldSave && level != null && !level.isClientSide) {
+            oldSave = false;
+            fitOldGear();
+        }
         if (level == null || level.isClientSide || charges.isEmpty()) return;
         Line line = line();
         float rpm = isOverStressed() ? 0 : Math.abs(getSpeed());
@@ -197,7 +203,7 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
         return charges.stream().map(c -> c.stack).toList();
     }
 
-    /** Every length across a wide kiln turns as one drum; a narrow kiln's geared length meshes like a large cogwheel. */
+    /** Every length across a wide kiln turns as one drum; a length with a girth gear round it meshes with its pinions. */
     @Override
     public List<BlockPos> addPropagationLocations(IRotate block, BlockState state, List<BlockPos> neighbours) {
         if (level == null) return neighbours;
@@ -208,7 +214,7 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
             BlockPos next = worldPosition.relative(side);
             if (shape.size() > 1 && shape.contains(next)) neighbours.add(next);
         }
-        if (meshes()) neighbours.addAll(diagonals());
+        if (meshes()) neighbours.addAll(shape.pinions(worldPosition));
         return neighbours;
     }
 
@@ -218,32 +224,42 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
         KilnShape shape = KilnShape.of(level, worldPosition);
         if (target instanceof KilnDrumBlockEntity && shape.size() > 1 && shape.contains(target.getBlockPos())
                 && shape.axis().choose(diff.getX(), diff.getY(), diff.getZ()) == 0) return 1;
-        // as a large cogwheel drives a small one: twice as fast, the other way
-        if (meshes() && meshesWith(target.getBlockPos(), stateTo)) return -2;
+        // as a large gear drives a small one: faster by the ratio of their teeth, the other way
+        if (meshes() && meshesWith(target.getBlockPos(), stateTo)) return -ratio();
         return 0;
     }
 
-    /** Whether this length carries a girth gear that meshes: a narrow kiln's geared length. */
+    /** Whether a girth gear is fitted round this length's cross-section. */
     public boolean meshes() {
-        if (level == null) return false;
-        KilnShape shape = KilnShape.of(level, worldPosition);
-        return shape.size() == 1 && KilnShape.geared(shape.axis(), worldPosition);
+        return level != null && KilnShape.of(level, worldPosition).geared(level, worldPosition);
     }
 
-    /** A small cogwheel on the same axis at one of the four diagonals across the kiln meets the girth gear's teeth. */
+    /** Turns of a pinion to one of the girth gear's. */
+    public int ratio() {
+        return level == null ? 1 : KilnShape.of(level, worldPosition).ratio();
+    }
+
+    /** A small cogwheel on the kiln's axis, at one of this length's pinion places, meets the girth gear's teeth. */
     public boolean meshesWith(BlockPos cog, BlockState cogState) {
         if (!ICogWheel.isSmallCog(cogState) || ((IRotate) cogState.getBlock()).getRotationAxis(cogState) != getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS)) return false;
-        return diagonals().contains(cog);
+        return KilnShape.of(level, worldPosition).pinions(worldPosition).contains(cog);
     }
 
-    private List<BlockPos> diagonals() {
-        Direction.Axis axis = getBlockState().getValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS);
-        Direction.Axis across = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-        List<BlockPos> out = new ArrayList<>();
-        for (int up : new int[] {-1, 1}) {
-            for (int side : new int[] {-1, 1}) out.add(worldPosition.above(up).relative(across, side));
+    /**
+     * Before girth gears were fitted by hand, one length in four of a narrow kiln, by world position, carried one: a kiln saved
+     * then and driven through it by a small cogwheel on a diagonal gets the gear fitted, once, when it first ticks.
+     */
+    private void fitOldGear() {
+        KilnShape shape = KilnShape.of(level, worldPosition);
+        if (shape.size() != 1 || Math.floorMod(shape.axis().choose(worldPosition.getX(), 0, worldPosition.getZ()), 4) != 1) return;
+        BlockState state = getBlockState();
+        if (state.getValue(KilnDrumBlock.GEARED)) return;
+        for (BlockPos cog : shape.pinions(worldPosition)) {
+            if (meshesWith(cog, level.getBlockState(cog))) {
+                level.setBlock(worldPosition, state.setValue(KilnDrumBlock.GEARED, true), 3);
+                return;
+            }
         }
-        return out;
     }
 
     @Override
@@ -265,11 +281,13 @@ public class KilnDrumBlockEntity extends KineticBlockEntity {
             list.add(entry);
         }
         tag.put("Charges", list);
+        if (!clientPacket) tag.putBoolean("FittedGears", true);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        if (!clientPacket) oldSave = !tag.contains("FittedGears");
         charges.clear();
         for (Tag entry : tag.getList("Charges", Tag.TAG_COMPOUND)) {
             CompoundTag charge = (CompoundTag) entry;

@@ -18,7 +18,24 @@
     },
     {
       "when": {
-        "north": "false"
+        "impeller": "true"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_impeller"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "up": "true"
+          },
+          {
+            "north": "false",
+            "launder": "none|east|south|west"
+          }
+        ]
       },
       "apply": {
         "model": "fundamentals:block/flotation_cell_wall"
@@ -26,8 +43,18 @@
     },
     {
       "when": {
-        "north": "false",
-        "partition": "none|south|east|west"
+        "OR": [
+          {
+            "north": "false",
+            "up": "true",
+            "partition": "none|east|south|west"
+          },
+          {
+            "north": "false",
+            "launder": "none|east|south|west",
+            "partition": "none|east|south|west"
+          }
+        ]
       },
       "apply": {
         "model": "fundamentals:block/flotation_cell_rib"
@@ -37,7 +64,8 @@
       "when": {
         "north": "false",
         "up": "false",
-        "partition": "none|south|east|west"
+        "launder": "none|east|south|west",
+        "partition": "none|east|south|west"
       },
       "apply": {
         "model": "fundamentals:block/flotation_cell_lip"
@@ -45,138 +73,331 @@
     },
     {
       "when": {
-        "east": "false"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_wall",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "east": "false",
-        "partition": "none|north|south|west"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_rib",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "east": "false",
+        "north": "false",
         "up": "false",
-        "partition": "none|north|south|west"
+        "launder": "north"
       },
       "apply": {
-        "model": "fundamentals:block/flotation_cell_lip",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "south": "false"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_wall",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "south": "false",
-        "partition": "none|north|east|west"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_rib",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "south": "false",
-        "up": "false",
-        "partition": "none|north|east|west"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_lip",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "west": "false"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_wall",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "west": "false",
-        "partition": "none|north|south|east"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_rib",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "west": "false",
-        "up": "false",
-        "partition": "none|north|south|east"
-      },
-      "apply": {
-        "model": "fundamentals:block/flotation_cell_lip",
-        "y": 270
+        "model": "fundamentals:block/flotation_cell_weir"
       }
     },
     {
       "when": {
         "north": "false",
-        "west": "false",
         "up": "false",
-        "partition": "none|south|east"
+        "launder": "north"
       },
       "apply": {
-        "model": "fundamentals:block/flotation_cell_corner"
+        "model": "fundamentals:block/flotation_cell_launder"
       }
     },
     {
       "when": {
-        "east": "false",
-        "north": "false",
         "up": "false",
-        "partition": "none|south|west"
+        "launder": "north",
+        "west": "false",
+        "partition": "none|north|east|south"
       },
       "apply": {
-        "model": "fundamentals:block/flotation_cell_corner",
+        "model": "fundamentals:block/flotation_cell_launder_end_west"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "north",
+        "east": "false",
+        "partition": "none|north|south|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_east"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "up": "true"
+          },
+          {
+            "east": "false",
+            "launder": "none|north|south|west"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_wall",
         "y": 90
       }
     },
     {
       "when": {
-        "south": "false",
-        "east": "false",
-        "up": "false",
-        "partition": "none|north|west"
+        "OR": [
+          {
+            "east": "false",
+            "up": "true",
+            "partition": "none|north|south|west"
+          },
+          {
+            "east": "false",
+            "launder": "none|north|south|west",
+            "partition": "none|north|south|west"
+          }
+        ]
       },
       "apply": {
-        "model": "fundamentals:block/flotation_cell_corner",
+        "model": "fundamentals:block/flotation_cell_rib",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "launder": "none|north|south|west",
+        "partition": "none|north|south|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_lip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "launder": "east"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_weir",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "launder": "east"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "east",
+        "north": "false",
+        "partition": "none|east|south|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_west",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "east",
+        "south": "false",
+        "partition": "none|north|east|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_east",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "false",
+            "up": "true"
+          },
+          {
+            "south": "false",
+            "launder": "none|north|east|west"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_wall",
         "y": 180
       }
     },
     {
       "when": {
-        "west": "false",
-        "south": "false",
-        "up": "false",
-        "partition": "none|north|east"
+        "OR": [
+          {
+            "south": "false",
+            "up": "true",
+            "partition": "none|north|east|west"
+          },
+          {
+            "south": "false",
+            "launder": "none|north|east|west",
+            "partition": "none|north|east|west"
+          }
+        ]
       },
       "apply": {
-        "model": "fundamentals:block/flotation_cell_corner",
+        "model": "fundamentals:block/flotation_cell_rib",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "launder": "none|north|east|west",
+        "partition": "none|north|east|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_lip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "launder": "south"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_weir",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "launder": "south"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "south",
+        "east": "false",
+        "partition": "none|north|south|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_west",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "south",
+        "west": "false",
+        "partition": "none|north|east|south"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_east",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "false",
+            "up": "true"
+          },
+          {
+            "west": "false",
+            "launder": "none|north|east|south"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_wall",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "false",
+            "up": "true",
+            "partition": "none|north|east|south"
+          },
+          {
+            "west": "false",
+            "launder": "none|north|east|south",
+            "partition": "none|north|east|south"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_rib",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "launder": "none|north|east|south",
+        "partition": "none|north|east|south"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_lip",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "launder": "west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_weir",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "launder": "west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "west",
+        "south": "false",
+        "partition": "none|north|east|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_west",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "launder": "west",
+        "north": "false",
+        "partition": "none|east|south|west"
+      },
+      "apply": {
+        "model": "fundamentals:block/flotation_cell_launder_end_east",
         "y": 270
       }
     }

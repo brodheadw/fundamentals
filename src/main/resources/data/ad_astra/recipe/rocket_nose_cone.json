@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " | ",
+    " # ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/aluminium_scandium"
+    },
+    "|": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:rocket_nose_cone"
+  }
+}

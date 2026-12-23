@@ -66,9 +66,53 @@ public record KilnShape(Direction.Axis axis, BlockPos min, int size, int length)
         return Math.floorMod(axis.choose(pos.getX(), 0, pos.getZ()), 2) == 0;
     }
 
-    /** One length in four of a narrow kiln carries the girth gear, between two rings. */
-    public static boolean geared(Direction.Axis axis, BlockPos pos) {
-        return Math.floorMod(axis.choose(pos.getX(), 0, pos.getZ()), 4) == 1;
+    /** The lengths of the cross-section {@code pos} lies in: the ring a girth gear is fitted round. */
+    public List<BlockPos> crossSection(BlockPos pos) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int s = 0; s < size; s++) {
+            for (int u = 0; u < size; u++) out.add(at(along(pos), s, u));
+        }
+        return out;
+    }
+
+    /** Whether a girth gear is fitted round the cross-section {@code pos} lies in. */
+    public boolean geared(Level level, BlockPos pos) {
+        for (BlockPos at : crossSection(pos)) {
+            BlockState state = level.getBlockState(at);
+            if (state.getBlock() instanceof KilnDrumBlock && state.getValue(KilnDrumBlock.GEARED)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * How many turns a small cogwheel makes to one of the girth gear's: its pitch circle over a small cogwheel's, rounded, which
+     * tools/build_kiln_gears.py draws the gear's teeth to. A narrow kiln's gear is Create's large cogwheel.
+     */
+    public int ratio() {
+        return size == 1 ? 2 : size == 2 ? 5 : 7;
+    }
+
+    /**
+     * Where small cogwheels mesh with a girth gear round this length's cross-section, outside its ring. A narrow kiln's gear meets
+     * them on the four diagonals, as a large cogwheel does; a wider ring is met from each outer corner length, two blocks out to the
+     * side and one up or down, or one out and two up or down, which puts a cogwheel's teeth on the ring's.
+     */
+    public List<BlockPos> pinions(BlockPos pos) {
+        List<BlockPos> out = new ArrayList<>();
+        Direction.Axis across = across();
+        if (size == 1) {
+            for (int up : new int[] {-1, 1}) {
+                for (int side : new int[] {-1, 1}) out.add(pos.above(up).relative(across, side));
+            }
+            return out;
+        }
+        int side = across.choose(pos.getX(), pos.getY(), pos.getZ()) - across.choose(min.getX(), min.getY(), min.getZ());
+        int up = pos.getY() - min.getY();
+        if ((side != 0 && side != size - 1) || (up != 0 && up != size - 1)) return out;
+        int s = side == 0 ? -1 : 1, u = up == 0 ? -1 : 1;
+        out.add(pos.relative(across, 2 * s).above(u));
+        out.add(pos.relative(across, s).above(2 * u));
+        return out;
     }
 
     private static boolean drum(Level level, BlockPos pos, Direction.Axis axis) {

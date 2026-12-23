@@ -86,6 +86,20 @@ public class MineralTests {
     }
 
     @GameTest(template = "empty")
+    public void goldComesFromNativeGoldNotFromVanillaGoldOre(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (String id : new String[] {"ore_gold", "ore_gold_lower", "ore_gold_extra"}) {
+            ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.withDefaultNamespace(id));
+            for (ResourceKey<Biome> biome : List.of(Biomes.PLAINS, Biomes.BADLANDS)) {
+                helper.assertTrue(level.registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(biome).getGenerationSettings().features()
+                        .stream().noneMatch(step -> step.stream().anyMatch(f -> f.is(vanilla))), biome.location() + " should no longer place " + id);
+            }
+        }
+        helper.assertTrue(generates(level, Biomes.RIVER, "placer_native_gold"), "rivers should still carry native gold placers");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public void copperComesFromItsOresNotFromVanillaCopperOre(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ResourceKey<PlacedFeature> vanilla = ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.withDefaultNamespace("ore_copper"));

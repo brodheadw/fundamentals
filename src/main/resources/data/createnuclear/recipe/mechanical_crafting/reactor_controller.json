@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createnuclear"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "CCCCC",
+    "CHOHC",
+    "CTXTC",
+    "CBVBC",
+    "CCCCC"
+  ],
+  "key": {
+    "B": {
+      "item": "fundamentals:boron_carbide_control_rod"
+    },
+    "C": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "H": {
+      "item": "fundamentals:hafnium_control_rod"
+    },
+    "O": {
+      "item": "create:content_observer"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "V": {
+      "item": "create:item_vault"
+    },
+    "X": {
+      "item": "fundamentals:microcontroller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createnuclear:reactor_controller"
+  }
+}

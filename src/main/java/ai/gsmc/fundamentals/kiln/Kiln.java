@@ -21,7 +21,7 @@ public final class Kiln {
 
     private static Block drum, support, hood;
     private static BlockEntityType<KilnDrumBlockEntity> drumEntity;
-    private static Item drumItem, supportItem, hoodItem, rawMeal;
+    private static Item drumItem, supportItem, hoodItem, rawMeal, girthGear;
 
     private Kiln() {}
 
@@ -29,7 +29,8 @@ public final class Kiln {
     public static Block support() { return support; }
     public static Block hood() { return hood; }
     public static BlockEntityType<KilnDrumBlockEntity> drumEntity() { return drumEntity; }
-    public static List<Item> items() { return List.of(drumItem, supportItem, hoodItem, rawMeal); }
+    public static Item girthGear() { return girthGear; }
+    public static List<Item> items() { return List.of(drumItem, supportItem, hoodItem, girthGear, rawMeal); }
 
     public static void registerBlocks(BiConsumer<ResourceLocation, Block> registry) {
         drum = new KilnDrumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
@@ -65,6 +66,7 @@ public final class Kiln {
         registry.accept(Fundamentals.id("kiln_drum"), drumItem = new BlockItem(drum, new Item.Properties()));
         registry.accept(Fundamentals.id("kiln_support"), supportItem = new BlockItem(support, new Item.Properties()));
         registry.accept(Fundamentals.id("kiln_hood"), hoodItem = new BlockItem(hood, new Item.Properties()));
+        registry.accept(Fundamentals.id("girth_gear"), girthGear = new Item(new Item.Properties()));
         registry.accept(Fundamentals.id("cement_raw_meal"), rawMeal = new Item(new Item.Properties()));
     }
 }

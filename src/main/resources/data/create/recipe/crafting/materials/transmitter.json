@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "LLL",
+    " R "
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/copper"
+    },
+    "N": {
+      "item": "minecraft:lightning_rod"
+    },
+    "R": {
+      "item": "fundamentals:quartz_resonator"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:transmitter"
+  }
+}

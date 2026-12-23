@@ -24,15 +24,39 @@
           "texture": "#tank"
         },
         "east": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
           "texture": "#tank"
         },
         "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
           "texture": "#tank"
         },
         "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            1
+          ],
           "texture": "#tank"
         },
         "down": {
+          "uv": [
+            7,
+            15,
+            9,
+            16
+          ],
           "texture": "#tank"
         }
       }

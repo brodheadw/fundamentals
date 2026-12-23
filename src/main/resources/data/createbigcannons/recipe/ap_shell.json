@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "ICI",
+    "ITI",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "fundamentals:tungsten_carbide"
+    },
+    "I": {
+      "item": "fundamentals:hardened_steel"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "T": {
+      "tag": "createbigcannons:high_explosive_materials"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:ap_shell"
+  }
+}

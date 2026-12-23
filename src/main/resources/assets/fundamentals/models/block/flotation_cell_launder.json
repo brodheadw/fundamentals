@@ -1,0 +1,182 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "fundamentals:block/flotation_tank",
+    "tank": "fundamentals:block/flotation_tank",
+    "froth": "fundamentals:block/flotation_froth",
+    "inner": "fundamentals:block/kiln_tyre",
+    "launder": "fundamentals:block/flotation_launder"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        -1
+      ],
+      "to": [
+        16,
+        12,
+        1.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            2.5
+          ],
+          "texture": "#froth"
+        },
+        "north": {
+          "texture": "#froth"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        -8
+      ],
+      "to": [
+        16,
+        2,
+        -1
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            9,
+            16,
+            16
+          ],
+          "texture": "#tank"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            7
+          ],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        -8
+      ],
+      "to": [
+        16,
+        7,
+        -7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tank"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#tank"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        -7
+      ],
+      "to": [
+        16,
+        5,
+        -1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#launder"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        -2,
+        -7
+      ],
+      "to": [
+        9,
+        1,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ],
+          "texture": "#tank"
+        },
+        "east": {
+          "uv": [
+            9,
+            13,
+            16,
+            16
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            7,
+            16
+          ],
+          "texture": "#tank"
+        },
+        "down": {
+          "uv": [
+            7,
+            9,
+            9,
+            16
+          ],
+          "texture": "#tank"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WGW",
+    "KAK",
+    "WCW"
+  ],
+  "key": {
+    "A": {
+      "item": "tfmg:industrial_aluminum_casing"
+    },
+    "C": {
+      "item": "tfmg:circuit_board"
+    },
+    "G": {
+      "item": "minecraft:black_stained_glass_pane"
+    },
+    "K": {
+      "item": "fundamentals:led_chip"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "tfmg:segmented_display"
+  }
+}

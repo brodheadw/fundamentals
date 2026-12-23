@@ -11,69 +11,53 @@
     {
       "from": [
         0,
-        10,
-        -5
-      ],
-      "to": [
-        16,
-        11,
+        15,
         -1
       ],
-      "faces": {
-        "down": {
-          "texture": "#tank"
-        },
-        "up": {
-          "texture": "#inner"
-        },
-        "north": {
-          "texture": "#tank"
-        },
-        "south": {
-          "texture": "#tank"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        11,
-        -5
-      ],
       "to": [
         16,
         16,
-        -4
+        0
       ],
       "faces": {
         "north": {
           "texture": "#tank"
         },
-        "south": {
-          "texture": "#inner"
-        },
         "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
           "texture": "#tank"
         },
         "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
           "texture": "#tank"
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        12,
-        -4
-      ],
-      "to": [
-        16,
-        13,
-        -1
-      ],
-      "faces": {
-        "up": {
-          "texture": "#froth"
+        },
+        "east": {
+          "uv": [
+            15,
+            0,
+            16,
+            1
+          ],
+          "texture": "#tank"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#tank"
         }
       }
     }

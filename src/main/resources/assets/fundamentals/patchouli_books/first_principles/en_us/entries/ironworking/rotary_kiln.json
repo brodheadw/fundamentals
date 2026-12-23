@@ -11,17 +11,22 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Lay kiln drums end to end along one axis and turn them with a shaft. A lit burner under one end makes that the hot end. A firebox burning gas or oil, as real kilns do, makes it 1,500 °C; a blaze burner kindled 1,000, seething 1,600. Each length up from the burner is 150 °C cooler. Feed the far end by hand, funnel or chute; the turn carries the charge down, and it falls out of the hot end, into whatever stands there."
+      "text": "Lay rotary kiln blocks end to end along one axis and turn them with a shaft. A lit burner under one end makes that the hot end. A firebox burning gas or oil, as real kilns do, makes it 1,500 °C; a blaze burner kindled 1,000, seething 1,600. Each length up from the burner is 150 °C cooler. Feed the far end by hand, funnel or chute; the turn carries the charge down, and it falls out of the hot end, into whatever stands there."
     },
     {
       "type": "patchouli:text",
       "title": "Wider kilns",
-      "text": "Lay kiln drums side by side as well, in a square two or three across, and they are one wide kiln, as tanks join: one drum turning about its middle. Turn any length and the whole kiln turns. A burner under any block of the bottom layer at an end fires all of it, and every row walks its own charge down to the hot end."
+      "text": "Lay rotary kiln blocks side by side as well, in a square two or three across, and they are one wide kiln, as tanks join: one drum turning about its middle. Turn any length and the whole kiln turns. A burner under any block of the bottom layer at an end fires all of it, and every row walks its own charge down to the hot end."
     },
     {
       "type": "patchouli:text",
-      "title": "Rings, gear and hood",
-      "text": "A narrow kiln rides on steel rings on every other length; set a kiln support under them, its rollers along the drum. One length in four carries the girth gear, a large cogwheel: a small cogwheel on its diagonal meshes with it, to drive the kiln or be driven by it. A firing hood at the hot end lets what comes out fall to whatever stands below it, as clinker drops into a cooler."
+      "title": "Rings and hood",
+      "text": "A narrow kiln rides on steel rings on every other length; set a kiln support under them, its rollers along the drum. A firing hood at the hot end lets what comes out fall to whatever stands below it, as clinker drops into a cooler."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Girth gear",
+      "text": "A real kiln is turned by a girth gear, a ring of cast steel teeth round the shell, and a pinion beside it. Use a girth gear on a length to fit one round the kiln there. A small cogwheel on the kiln's axis meshes with it, to drive the kiln or be driven by it: on a narrow kiln's diagonal, turning twice as fast; round a wider one, two blocks out and one up or down from a corner, or one out and two up, five times as fast round two across, seven round three."
     },
     {
       "type": "patchouli:text",
