@@ -39,6 +39,16 @@ public record FlotationShape(BlockPos min, Direction.Axis along, int width, int 
         return axis.choose(pos.getX(), pos.getY(), pos.getZ()) - axis.choose(min.getX(), min.getY(), min.getZ());
     }
 
+    /** The long side the froth launder hangs on: north, or west for a bank running north and south. */
+    public Direction launder() {
+        return Direction.get(Direction.AxisDirection.NEGATIVE, across());
+    }
+
+    /** Whether a block of the bank stands along its launder side. */
+    public boolean onLaunder(BlockPos pos) {
+        return contains(pos) && coord(pos, across()) == 0;
+    }
+
     /** Which cell of the bank a block stands in, counting from the bank's low end. */
     public int cell(BlockPos pos) {
         return coord(pos, along) / width;
