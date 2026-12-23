@@ -4,8 +4,9 @@ and the natural-draft cooling tower, as OBJ meshes the game draws whole from eac
 where its pipe ports are (data/fundamentals/fission/structures.json), their textures, the fuel and control rod items and the corium.
 
 Everything is drawn in metres, a block a metre, in the frame of a plant facing north: x to the right, y up and the plant running
-away from whoever placed it toward -z; the controller block is the unit cube at the origin. Every quad's texture spans [0, 1], since
-an atlas sprite cannot repeat, so surfaces are cut into pieces about a metre across."""
+away from whoever placed it toward -z; the controller block is the unit cube at the origin. Every corner is on the pixel grid, and since
+an atlas sprite cannot repeat, every face is cut along the block grid of its plane and textured at sixteen texels a block, so the
+plant reads as Create's own big blocks do."""
 import json
 import math
 import random
@@ -50,111 +51,114 @@ def shade(c, k):
     return tuple(max(0, min(255, round(v * k))) for v in c[:3])
 
 
-def insulation():
-    # reflective metal insulation: stainless panels a metre square, clamped by bands, as it jackets a vessel, a generator or a hot pipe
-    base = (198, 202, 206)
-    im = img(base, 1, 3)
+def plate(base, seed, noise=3, rivets=((1, 1), (14, 1), (1, 14), (14, 14))):
+    """A block-sized plate in Create's manner: soft light from above, a bevelled edge lit at the top and left and shadowed at the
+    bottom and right, and a rivet in each corner."""
+    im = img(base, seed, noise)
     for y in range(16):
-        k = 1.04 - 0.08 * y / 15
         for x in range(16):
-            put(im, x, y, shade(im.getpixel((x, y)), k))
-    hline(im, 0, shade(base, 0.84))
-    vline(im, 0, shade(base, 0.9))
-    hline(im, 11, shade(base, 1.08))
-    hline(im, 12, shade(base, 0.9))
+            put(im, x, y, shade(im.getpixel((x, y)), 1.06 - 0.1 * y / 15))
+    hline(im, 0, shade(base, 1.22))
+    vline(im, 0, shade(base, 1.12), 1, 16)
+    hline(im, 15, shade(base, 0.66))
+    vline(im, 15, shade(base, 0.74), 0, 15)
+    for x, y in rivets:
+        put(im, x, y, shade(base, 1.35))
+        put(im, x + 1, y + 1, shade(base, 0.62))
+    return im
+
+
+def insulation():
+    # reflective metal insulation: stainless panels a metre square, a clamp band across each, as it jackets a vessel or a hot pipe
+    base = (188, 192, 196)
+    im = plate(base, 1, 2)
+    hline(im, 7, shade(base, 0.8), 1, 15)
+    hline(im, 8, shade(base, 1.12), 1, 15)
     return im
 
 
 def crdm():
-    # a control rod drive housing: stainless pressure tube with the coil stack's ribbed casing
-    base = (150, 156, 164)
-    im = img(base, 2, 4)
-    for y in range(0, 16, 3):
-        hline(im, y, shade(base, 0.7))
-    vline(im, 3, shade(base, 1.2))
-    vline(im, 4, shade(base, 1.1))
+    # a control rod drive housing: the coil stack's ribbed casing, a two-pixel rib every four
+    base = (132, 138, 146)
+    im = img(base, 2, 3)
+    for y in range(0, 16, 4):
+        hline(im, y, shade(base, 1.25))
+        hline(im, y + 1, shade(base, 1.08))
+        hline(im, y + 3, shade(base, 0.68))
+    vline(im, 15, shade(base, 0.74))
     return im
 
 
 def structural():
-    # painted structural steel, the supports and legs
-    base = (96, 102, 104)
-    im = img(base, 3, 5)
-    vline(im, 0, shade(base, 1.25))
-    vline(im, 15, shade(base, 0.7))
-    hline(im, 15, shade(base, 0.75))
+    # painted structural steel, the supports and legs: Create's dark industrial iron
+    base = (84, 88, 92)
+    im = plate(base, 3, 3)
+    hline(im, 7, shade(base, 0.8), 2, 14)
+    hline(im, 8, shade(base, 1.15), 2, 14)
     return im
 
 
 def pump():
-    # a coolant pump's cast casing, painted
-    base = (62, 92, 124)
-    im = img(base, 4, 5)
-    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13), (7, 2), (7, 13)):
-        put(im, x, y, (30, 34, 40))
-        put(im, x + 1, y, (120, 140, 160))
-    hline(im, 0, shade(base, 0.7))
+    # a coolant pump's cast casing, painted, its bolted cover
+    base = (60, 96, 136)
+    im = plate(base, 4, 3, rivets=((2, 2), (12, 2), (2, 12), (12, 12)))
+    for x, y in ((2, 2), (12, 2), (2, 12), (12, 12)):
+        put(im, x + 1, y, shade(base, 1.35))
+        put(im, x, y + 1, shade(base, 1.2))
     return im
 
 
 def casing():
-    # a turbine's lagging: painted sheet over its insulated casing, a seam each metre and a stiffening rib
+    # a turbine's lagging: painted sheet over its insulated casing, a riveted seam each metre
     base = (58, 104, 140)
-    im = img(base, 5, 4)
-    hline(im, 0, shade(base, 0.62))
-    hline(im, 1, shade(base, 1.18))
-    vline(im, 0, shade(base, 0.72))
-    for x in (4, 12):
-        vline(im, x, shade(base, 0.9), 2, 16)
+    im = plate(base, 5, 3)
     return im
 
 
 def flange():
-    # the horizontal joint of a casing: a dark steel flange and its row of stud nuts
-    base = (70, 72, 76)
-    im = img(base, 6, 3)
-    hline(im, 0, shade(base, 1.4))
+    # the horizontal joint of a casing: a dark steel flange and its row of two-pixel stud nuts
+    base = (66, 68, 72)
+    im = img(base, 6, 2)
+    hline(im, 0, shade(base, 1.5))
     hline(im, 15, shade(base, 0.6))
     for x in range(1, 16, 4):
         for dx in (0, 1):
-            for y in (5, 6, 9, 10):
-                put(im, x + dx, y, (150, 152, 156) if y in (5, 9) else (40, 40, 44))
+            for y in (6, 7, 8, 9):
+                put(im, x + dx, y, (156, 158, 162) if y == 6 else (112, 114, 118) if y < 9 else (36, 36, 40))
     return im
 
 
 def generator():
-    # the generator's frame, in the turbine's livery but darker, with the cooler's louvres
+    # the generator's frame, in the turbine's livery but darker, with the cooler's two-pixel louvres
     base = (44, 80, 108)
-    im = img(base, 7, 4)
-    for y in range(2, 15, 3):
-        hline(im, y, shade(base, 0.6), 2, 14)
-        hline(im, y + 1, shade(base, 1.3), 2, 14)
-    hline(im, 0, shade(base, 0.6))
-    vline(im, 0, shade(base, 0.7))
+    im = plate(base, 7, 3)
+    for y in range(3, 13, 4):
+        hline(im, y, shade(base, 0.5), 3, 13)
+        hline(im, y + 1, shade(base, 0.62), 3, 13)
+        hline(im, y + 2, shade(base, 1.3), 3, 13)
     return im
 
 
 def condenser():
-    # the condenser's plate shell with welded stiffeners
-    base = (112, 116, 118)
-    im = img(base, 8, 5)
-    for x in (0, 8):
-        vline(im, x, shade(base, 1.2))
-        vline(im, x + 1, shade(base, 0.78))
-    hline(im, 0, shade(base, 0.7))
+    # the condenser's plate shell with a welded stiffener
+    base = (110, 114, 118)
+    im = plate(base, 8, 3)
+    for y in (6, 7, 8):
+        hline(im, y, shade(base, (1.2, 1.0, 0.7)[y - 6]), 1, 15)
     return im
 
 
 def concrete(seed=9, base=(178, 176, 170), formwork=True):
-    # a cast-in-place concrete shell, poured a metre lift at a time: the lift joint is the line every tower shows
-    im = img(base, seed, 7)
-    rng = random.Random(seed)
-    for _ in range(5):
-        put(im, rng.randrange(16), rng.randrange(16), shade(base, 0.82))
+    # cast-in-place concrete, poured a metre lift at a time against boards: the lift joint, the board lines and the tie holes
+    im = img(base, seed, 4)
     if formwork:
-        hline(im, 15, shade(base, 0.84))
-        for x in range(0, 16, 4):
-            put(im, x, 14, shade(base, 0.9))
+        for y in (4, 8, 12):
+            hline(im, y, shade(base, 0.96))
+        hline(im, 15, shade(base, 0.8))
+        hline(im, 0, shade(base, 1.08))
+        for x in (3, 12):
+            put(im, x, 6, shade(base, 0.62))
+            put(im, x, 7, shade(base, 1.06))
     return im
 
 
@@ -163,35 +167,37 @@ def concrete_inner():
     base = (128, 128, 124)
     im = concrete(10, base)
     rng = random.Random(10)
-    for x in rng.sample(range(16), 5):
-        vline(im, x, shade(base, 0.82), rng.randrange(4), 16)
+    for x in rng.sample(range(0, 16, 2), 4):
+        vline(im, x, shade(base, 0.84), rng.randrange(4), 16)
+        vline(im, x + 1, shade(base, 0.9), rng.randrange(4, 10), 16)
     return im
 
 
 def fill():
-    # PVC film fill, its sheets hung on edge: dark corrugations seen from beside and below
+    # PVC film fill, its sheets hung on edge: two-pixel corrugations
     base = (54, 58, 60)
-    im = img(base, 11, 3)
-    for x in range(0, 16, 2):
-        vline(im, x, shade(base, 1.45))
+    im = img(base, 11, 2)
+    for x in range(0, 16, 4):
+        vline(im, x, shade(base, 1.5))
+        vline(im, x + 1, shade(base, 1.2))
     return im
 
 
 def water():
-    base = (62, 96, 116)
-    im = img(base, 12, 4)
+    base = (58, 96, 120)
+    im = img(base, 12, 2)
     rng = random.Random(12)
-    for _ in range(7):
-        x, y = rng.randrange(14), rng.randrange(16)
-        for dx in range(3):
-            put(im, x + dx, y, (110, 146, 164))
+    for _ in range(5):
+        x, y = rng.randrange(13), rng.randrange(16)
+        for dx in range(4):
+            put(im, x + dx, y, (104, 146, 170))
     return im
 
 
 def porcelain():
     # a bushing's brown glazed porcelain sheds
     base = (122, 66, 38)
-    im = img(base, 13, 4)
+    im = img(base, 13, 3)
     for y in range(0, 16, 4):
         hline(im, y, shade(base, 1.45))
         hline(im, y + 1, shade(base, 1.15))
@@ -200,21 +206,24 @@ def porcelain():
 
 
 def actuator():
-    # a valve actuator, painted safety yellow with a dark name plate
-    base = (206, 168, 46)
-    im = img(base, 14, 5)
-    hline(im, 3, shade(base, 0.55))
-    hline(im, 12, shade(base, 0.55))
-    vline(im, 2, shade(base, 1.15))
+    # a valve actuator's brass bonnet, in Create's brass
+    base = (214, 164, 64)
+    im = plate(base, 14, 3)
+    hline(im, 0, (252, 226, 132))
+    for y in (5, 10):
+        hline(im, y, shade(base, 0.7), 1, 15)
+        hline(im, y + 1, shade(base, 1.14), 1, 15)
     return im
 
 
 def shaft_steel():
     base = (176, 178, 182)
-    im = img(base, 15, 3)
+    im = img(base, 15, 2)
     for y in range(16):
         put(im, 5, y, (226, 228, 232))
+        put(im, 6, y, (206, 208, 212))
         put(im, 11, y, (120, 122, 126))
+        put(im, 12, y, (136, 138, 142))
     return im
 
 
@@ -354,6 +363,32 @@ def norm(a):
 UP, X_AXIS, Z_AXIS = (0, 1, 0), (1, 0, 0), (0, 0, 1)
 
 
+def snap(p):
+    return tuple(round(c * 16) / 16 for c in p)
+
+
+def clip(pts, axis, bound, keep_above):
+    """Sutherland-Hodgman against one line of the texel grid; a point is (position, s, t)."""
+    out = []
+    for i, a in enumerate(pts):
+        b = pts[(i + 1) % len(pts)]
+        ina, inb = (a[axis] >= bound) == keep_above, (b[axis] >= bound) == keep_above
+        if ina:
+            out.append(a)
+        if ina != inb and a[axis] != b[axis]:
+            k = (bound - a[axis]) / (b[axis] - a[axis])
+            out.append(tuple(add(a[0], mul(sub(b[0], a[0]), k)) if j == 0 else a[j] + (b[j] - a[j]) * k for j in range(3)))
+    return out
+
+
+def octagon(r):
+    """A chamfered square of half-width r, as Create rounds a big part: twelve points counter-clockwise from +u, the four on the
+    axes splitting the flats so a half can be cut at them. Under three pixels it is a plain square."""
+    c = round(r * 8) / 16 if r >= 0.18 else 0
+    q = [(r, 0), (r, r - c), (r - c, r), (0, r)]
+    return [(x, y) for x, y in q] + [(-y, x) for x, y in q[1:]] + [(-x, -y) for x, y in q[1:]] + [(y, -x) for x, y in q[1:-1]]
+
+
 class Plant:
     """A mesh of textured quads and the cells it fills."""
 
@@ -362,17 +397,44 @@ class Plant:
         self.cells = set()
         self.ports = {}
 
-    def quad(self, mat, ps, uv=((0, 0), (1, 0), (1, 1), (0, 1))):
+    def quad(self, mat, ps):
+        """A flat convex polygon, its corners on the pixel grid, cut along the block grid of its own plane so each piece's texture
+        spans at most one sprite at sixteen texels a block, as a vanilla block face is."""
+        ps = [snap(p) for p in ps]
         # Newell's normal, which holds for a quad with one edge shrunk to a point, as a cap's centre is
         n = [0.0, 0.0, 0.0]
-        for i in range(4):
-            a, b = ps[i], ps[(i + 1) % 4]
+        for i in range(len(ps)):
+            a, b = ps[i], ps[(i + 1) % len(ps)]
             n[0] += (a[1] - b[1]) * (a[2] + b[2])
             n[1] += (a[2] - b[2]) * (a[0] + b[0])
             n[2] += (a[0] - b[0]) * (a[1] + b[1])
-        if dot(n, n) < 1e-14:
+        if dot(n, n) < 1e-10:
             return
-        self.quads.append((mat, ps, uv, norm(tuple(n))))
+        n = norm(tuple(n))
+        # t runs up a wall (or north across a top), s to the right seen from outside
+        if abs(n[1]) > 0.7:
+            s_axis, t_axis = X_AXIS, (0, 0, -1 if n[1] > 0 else 1)
+        else:
+            t_axis = norm(sub(UP, mul(n, n[1])))
+            s_axis = cross(t_axis, n)
+        pts = [(p, dot(p, s_axis), dot(p, t_axis)) for p in ps]
+        ss, ts = [p[1] for p in pts], [p[2] for p in pts]
+        for i in range(math.floor(min(ss) + 1e-6), math.ceil(max(ss) - 1e-6)):
+            for j in range(math.floor(min(ts) + 1e-6), math.ceil(max(ts) - 1e-6)):
+                piece = pts
+                for axis, bound, above in ((1, i, True), (1, i + 1, False), (2, j, True), (2, j + 1, False)):
+                    piece = clip(piece, axis, bound, above)
+                    if len(piece) < 3:
+                        break
+                else:
+                    uv = [(p[1] - i, p[2] - j) for p in piece]
+                    area = sum(uv[k][0] * uv[k - 1][1] - uv[k - 1][0] * uv[k][1] for k in range(len(uv)))
+                    if abs(area) < 1e-5:
+                        continue
+                    # a fan of quads, the last a triangle with its fourth corner doubled
+                    for k in range(1, len(piece) - 1, 2):
+                        idx = [0, k, k + 1, min(k + 2, len(piece) - 1)]
+                        self.quads.append((mat, [piece[m][0] for m in idx], [uv[m] for m in idx], n))
 
     def occupy(self, inside, lo, hi):
         """Marks every cell in the box lo..hi any of whose eight sample points the solid holds."""
@@ -382,27 +444,36 @@ class Plant:
                     if any(inside((x + a, y + b, z + c)) for a in (0.3, 0.7) for b in (0.3, 0.7) for c in (0.3, 0.7)):
                         self.cells.add((x, y, z))
 
-    # a solid of revolution about an axis through `origin`: the profile is (radius, height along the axis) from one end to the other
-    def revolve(self, mat, origin, axis, profile, seg=None, solid=True, inner_mat=None, u=None, arc=(0, TAU)):
+    # a solid of revolution about an axis through `origin`: the profile is (radius, height along the axis) from one end to the other,
+    # drawn as chamfered squares (or `draw`, a blockier profile); the cells it fills are the round solid's
+    def revolve(self, mat, origin, axis, profile, seg=None, solid=True, inner_mat=None, u=None, arc=(0, TAU), draw=None):
         axis = norm(axis)
         u = norm(u) if u else norm(cross(axis, (0, 0, 1) if abs(axis[2]) < 0.9 else (1, 0, 0)))
         w = cross(axis, u)
         rmax = max(r for r, _ in profile)
-        seg = seg or max(8, round((arc[1] - arc[0]) * rmax / 0.9))
-        # cut each band into pieces no longer than a metre and a quarter along the profile
-        fine = [profile[0]]
-        for (r0, h0), (r1, h1) in zip(profile, profile[1:]):
-            n = max(1, math.ceil(math.hypot(r1 - r0, h1 - h0) / 1.25))
-            fine += [(r0 + (r1 - r0) * k / n, h0 + (h1 - h0) * k / n) for k in range(1, n + 1)]
+        full = arc[1] - arc[0] >= TAU - 1e-9
+
+        def ring(r):
+            pts = octagon(r)
+            if full:
+                return pts + pts[:1]
+            angle = lambda p: math.atan2(p[1], p[0]) % TAU or (TAU if arc[1] >= TAU - 1e-9 and p[1] == 0 else 0)
+            return sorted((p for p in pts if arc[0] - 1e-9 <= angle(p) <= arc[1] + 1e-9), key=angle)
 
         def at(r, h, k):
-            a = arc[0] + (arc[1] - arc[0]) * k / seg
-            return add(add(origin, mul(axis, h)), add(mul(u, r * math.cos(a)), mul(w, r * math.sin(a))))
+            cu, cw = ring(r)[k]
+            return add(add(origin, mul(axis, h)), add(mul(u, cu), mul(w, cw)))
 
-        for (r0, h0), (r1, h1) in zip(fine, fine[1:]):
+        shape = draw if draw is not None else profile
+        for (r0, h0), (r1, h1) in zip(shape, shape[1:]):
             if r0 < 1e-6 and r1 < 1e-6:
                 continue
-            for k in range(seg):
+            if full and abs(h1 - h0) < 1e-9 and min(r0, r1) < 1e-6:
+                # a flat cap is one polygon, so the block grid cuts it into a piece a block rather than a sliver a segment
+                rim = [at(max(r0, r1), h0, k) for k in range(len(ring(1)) - 1)]
+                self.quad(mat, rim if r1 < 1e-6 else rim[::-1])
+                continue
+            for k in range(len(ring(1)) - 1):
                 ps = [at(r0, h0, k), at(r0, h0, k + 1), at(r1, h1, k + 1), at(r1, h1, k)]
                 self.quad(mat, ps)
                 if inner_mat:
@@ -430,50 +501,52 @@ class Plant:
             hi = tuple(max(e[i] for e in ends) + rmax for i in range(3))
             self.occupy(inside, lo, hi)
 
-    def cylinder(self, mat, a, b, r, caps=True, solid=True, seg=None):
+    def cylinder(self, mat, a, b, r, caps=True, solid=True, seg=None, draw=True):
         axis = sub(b, a)
         length = math.sqrt(dot(axis, axis))
         profile = ([(0, 0)] if caps else []) + [(r, 0), (r, length)] + ([(0, length)] if caps else [])
-        self.revolve(mat, a, axis, profile, seg=seg, solid=solid)
+        self.revolve(mat, a, axis, profile, seg=seg, solid=solid, draw=None if draw else [])
 
     def dome(self, mat, centre, axis, r, height, solid=True, seg=None):
-        """An ellipsoidal head: a quarter ellipse from the rim to the crown, `height` along the axis."""
+        """An ellipsoidal head, drawn as three stepped tiers; the cells are the quarter ellipse's from the rim to the crown."""
         n = 6
         profile = [(r * math.cos(math.pi / 2 * k / n), height * math.sin(math.pi / 2 * k / n)) for k in range(n + 1)]
-        self.revolve(mat, centre, axis, profile, seg=seg, solid=solid)
+        draw = [(r, 0), (r, 0.45 * height), (0.8 * r, 0.45 * height), (0.8 * r, 0.8 * height), (0.5 * r, 0.8 * height),
+                (0.5 * r, height), (0, height)]
+        self.revolve(mat, centre, axis, profile, seg=seg, solid=solid, draw=draw)
 
-    def pipe(self, mat, points, r, solid=True):
+    def pipe(self, mat, points, r, solid=True, route=None):
+        """A square pipe along axis-parallel runs (`route`, if the cells' `points` are not), the corner cube kept by the run that
+        reaches it; the cells are a round pipe's along `points`."""
         for a, b in zip(points, points[1:]):
-            self.cylinder(mat, a, b, r, caps=False, solid=solid, seg=12)
-        for p in points[1:-1]:
-            self.dome(mat, p, UP, r, r, solid=False, seg=12)
-            self.dome(mat, p, (0, -1, 0), r, r, solid=False, seg=12)
+            self.cylinder(mat, a, b, r, caps=False, solid=solid, draw=False)
+        route = route or points
+        runs = list(zip(route, route[1:]))
+        for k, (a, b) in enumerate(runs):
+            d = norm(sub(b, a))
+            if k > 0:
+                a = add(a, mul(d, r))
+            if k < len(runs) - 1:
+                b = add(b, mul(d, r))
+            lo = tuple(min(a[i], b[i]) - (0 if abs(d[i]) > 0.5 else r) for i in range(3))
+            hi = tuple(max(a[i], b[i]) + (0 if abs(d[i]) > 0.5 else r) for i in range(3))
+            self.box(mat, lo, hi, solid=False)
 
     def box(self, mat, lo, hi, solid=True, faces="nsewud"):
         x0, y0, z0 = lo
         x1, y1, z1 = hi
-
-        def tiles(a0, a1):
-            n = max(1, math.ceil((a1 - a0) / 1.0 - 1e-6))
-            return [(a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n) for k in range(n)]
-
-        for (ya, yb) in tiles(y0, y1):
-            for (xa, xb) in tiles(x0, x1):
-                if "n" in faces:
-                    self.quad(mat, [(xb, ya, z0), (xa, ya, z0), (xa, yb, z0), (xb, yb, z0)])
-                if "s" in faces:
-                    self.quad(mat, [(xa, ya, z1), (xb, ya, z1), (xb, yb, z1), (xa, yb, z1)])
-            for (za, zb) in tiles(z0, z1):
-                if "w" in faces:
-                    self.quad(mat, [(x0, ya, za), (x0, ya, zb), (x0, yb, zb), (x0, yb, za)])
-                if "e" in faces:
-                    self.quad(mat, [(x1, ya, zb), (x1, ya, za), (x1, yb, za), (x1, yb, zb)])
-        for (xa, xb) in tiles(x0, x1):
-            for (za, zb) in tiles(z0, z1):
-                if "u" in faces:
-                    self.quad(mat, [(xa, y1, zb), (xb, y1, zb), (xb, y1, za), (xa, y1, za)])
-                if "d" in faces:
-                    self.quad(mat, [(xa, y0, za), (xb, y0, za), (xb, y0, zb), (xa, y0, zb)])
+        if "n" in faces:
+            self.quad(mat, [(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)])
+        if "s" in faces:
+            self.quad(mat, [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)])
+        if "w" in faces:
+            self.quad(mat, [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)])
+        if "e" in faces:
+            self.quad(mat, [(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)])
+        if "u" in faces:
+            self.quad(mat, [(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)])
+        if "d" in faces:
+            self.quad(mat, [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)])
         if solid:
             self.occupy(lambda p: x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and z0 <= p[2] <= z1, lo, hi)
 
@@ -504,52 +577,60 @@ def reactor():
     # the vessel: a 2.9 m shell on its support skirt, the bottom head inside the skirt, the nozzle belt, flange, head and drives
     m.cylinder(steel, P(vx, 0, vf), P(vx, 1.1, vf), 1.2)
     m.revolve(ins, P(vx, 1.45, vf), UP, [(0, -1.45), (0.75, -1.26), (1.25, -0.72), (1.45, 0), (1.45, 3.1), (1.56, 3.2), (1.56, 4.0),
-                                         (1.45, 4.1), (1.45, 4.55), (1.72, 4.55), (1.72, 4.95), (1.45, 4.95)], solid=True)
+                                         (1.45, 4.1), (1.45, 4.55), (1.72, 4.55), (1.72, 4.95), (1.45, 4.95)], solid=True,
+              draw=[(0, -1.2), (1.0, -1.2), (1.0, -0.75), (1.45, -0.75), (1.45, 3.1), (1.575, 3.1), (1.575, 4.05), (1.45, 4.05),
+                    (1.45, 4.55), (1.75, 4.55), (1.75, 4.95), (1.45, 4.95)])
     m.dome(ins, P(vx, 6.4, vf), UP, 1.45, 0.95)
     for i in range(3):
         for j in range(3):
-            cx, cf = vx + (i - 1) * 0.55, vf + (j - 1) * 0.55
-            top = 9.15 if (i, j) != (1, 1) else 9.35
-            m.cylinder(crd, P(cx, 6.8, cf), P(cx, top, cf), 0.11, solid=False, seg=10)
-            m.cylinder(crd, P(cx, 7.5, cf), P(cx, 8.4, cf), 0.17, solid=False, seg=10)
+            cx, cf = vx + (i - 1) * 0.5, vf + (j - 1) * 0.5
+            top = 9.125 if (i, j) != (1, 1) else 9.375
+            m.box(crd, P(cx - 0.125, 6.8, cf + 0.125), P(cx + 0.125, top, cf - 0.125), solid=False)
+            m.box(crd, P(cx - 0.1875, 7.5, cf + 0.1875), P(cx + 0.1875, 8.375, cf - 0.1875), solid=False)
     # the integrated head package: the drives' cooling shroud, a steel ring the drives stand inside, and its lift rig's three legs
     m.revolve(steel, P(vx, 8.55, vf), UP, [(1.0, 0), (1.0, 0.55), (0.92, 0.55), (0.92, 0), (1.0, 0)], solid=False)
     for k in range(3):
         a = TAU * k / 3 + 0.5
-        m.cylinder(steel, P(vx + 0.96 * math.cos(a), 7.0, vf + 0.96 * math.sin(a)), P(vx + 0.96 * math.cos(a), 8.55, vf + 0.96 * math.sin(a)), 0.07, solid=False, seg=6)
+        lx, lf = vx + 0.9 * math.cos(a), vf + 0.9 * math.sin(a)
+        m.box(steel, P(lx - 0.0625, 7.0, lf + 0.0625), P(lx + 0.0625, 8.55, lf - 0.0625), solid=False)
     m.occupy(lambda p: abs(p[0] - vx) < 1.0 and 6.4 <= p[1] <= 9.4 and abs(-p[2] - vf) < 1.0, (vx - 1, 6, -vf - 1), (vx + 1, 10, -vf + 1))
     # the steam generator: four legs, the channel head, the tube bundle's shell, the cone, the steam drum, its head and nozzles
     for dx in (-0.85, 0.85):
         for df in (-0.85, 0.85):
             m.box(steel, P(sx + dx - 0.2, 0, sf + df + 0.2), P(sx + dx + 0.2, 4.4, sf + df - 0.2))
     m.revolve(steel, P(sx, 4.1, sf), UP, [(0.75, 0), (1.25, 0), (1.25, 0.3), (0.75, 0.3), (0.75, 0)], solid=False)
-    m.revolve(ins, P(sx, 5.0, sf), UP, [(0, -1.0), (0.55, -0.86), (0.9, -0.42), (1.0, 0), (1.0, 4.5), (1.45, 5.5), (1.45, 7.5)])
+    m.revolve(ins, P(sx, 5.0, sf), UP, [(0, -1.0), (0.55, -0.86), (0.9, -0.42), (1.0, 0), (1.0, 4.5), (1.45, 5.5), (1.45, 7.5)],
+              draw=[(0, -0.9), (0.75, -0.9), (0.75, -0.45), (1.0, -0.45), (1.0, 4.5), (1.25, 4.5), (1.25, 5.0), (1.45, 5.0), (1.45, 7.5)])
+    for y, r in ((6.5, 1.0), (8.5, 1.0), (11.25, 1.45)):
+        m.revolve(steel, P(sx, y, sf), UP, [(r, 0), (r + 0.125, 0), (r + 0.125, 0.1875), (r, 0.1875)], solid=False)
     m.dome(ins, P(sx, 12.5, sf), UP, 1.45, 0.8)
     m.cylinder(ins, P(sx, 13.1, sf), P(sx, 13.7, sf), 0.32)
-    m.cylinder(steel, P(sx, 13.55, sf), P(sx, 13.72, sf), 0.46)
+    m.cylinder(steel, P(sx, 13.5625, sf), P(sx, 13.75, sf), 0.5)
     m.cylinder(ins, P(sx + 1.3, 11.0, sf), P(sx + 1.95, 11.0, sf), 0.2)
-    m.cylinder(steel, P(sx + 1.8, 11.0, sf), P(sx + 1.95, 11.0, sf), 0.3)
+    m.cylinder(steel, P(sx + 1.8125, 11.0, sf), P(sx + 1.9375, 11.0, sf), 0.3125)
     # the pressuriser on its skirt behind, its relief nozzles on top, its surge line down and across to the hot leg
     px, pf = 0.5, 6.5
     m.cylinder(steel, P(px, 0, pf), P(px, 3.0, pf), 0.5)
-    m.revolve(ins, P(px, 3.4, pf), UP, [(0, -0.6), (0.45, -0.42), (0.65, 0), (0.65, 5.0)])
+    m.revolve(ins, P(px, 3.4, pf), UP, [(0, -0.6), (0.45, -0.42), (0.65, 0), (0.65, 5.0)], draw=[(0, -0.4), (0.65, -0.4), (0.65, 5.0)])
     m.dome(ins, P(px, 8.4, pf), UP, 0.65, 0.6)
     for dx in (-0.25, 0.25):
-        m.cylinder(crd, P(px + dx, 8.8, pf), P(px + dx, 9.4, pf), 0.07, solid=False, seg=8)
-    m.pipe(ins, [P(px, 2.8, pf), P(px, 2.6, pf - 0.4), P(px, 2.6, sf + 0.2), P(px, nozzle_y - 0.2, sf + 0.2)], 0.11)
+        m.box(crd, P(px + dx - 0.0625, 8.8, pf + 0.0625), P(px + dx + 0.0625, 9.4, pf - 0.0625), solid=False)
+    m.pipe(ins, [P(px, 2.8, pf), P(px, 2.6, pf - 0.4), P(px, 2.6, sf + 0.2), P(px, nozzle_y - 0.2, sf + 0.2)], 0.11,
+           route=[P(px, 2.6, pf - 0.3), P(px, 2.6, sf + 0.2), P(px, nozzle_y - 0.2, sf + 0.2)])
     # the hot leg from the vessel's outlet nozzle into the steam generator's channel head
     m.cylinder(ins, P(vx + 1.4, nozzle_y, vf), P(sx - 0.4, nozzle_y, vf), 0.26, caps=False)
     # the cold leg: from the channel head's outlet down the crossover leg to the pump's suction, and from its discharge up to the inlet nozzle
     bend = P(sx - 0.2, 0.5, 0.5)
     m.pipe(ins, [P(sx - 0.2, 4.2, sf - 0.5), P(sx - 0.2, 0.4, sf - 0.5), bend.__class__((bend[0], 0.4, bend[2])), P(0.9, 0.4, 0.5)], 0.22)
     inlet = P(vx + 1.45 * 0.567, nozzle_y, vf - 1.45 * 0.824)
-    m.pipe(ins, [P(0.1, 0.4, 0.5), P(-0.45, 0.4, 0.5), P(-0.45, nozzle_y, 0.5), inlet], 0.22)
+    m.pipe(ins, [P(0.1, 0.4, 0.5), P(-0.45, 0.4, 0.5), P(-0.45, nozzle_y, 0.5), inlet], 0.22,
+           route=[P(0.1, 0.4, 0.5), P(-0.45, 0.4, 0.5), P(-0.45, nozzle_y, 0.5), P(-0.45, nozzle_y, 2.5)])
     # the reactor coolant pump, as they are built: the casing on the cold leg, the motor stand above and the vertical motor on top,
     # its terminal box facing whoever placed it
     m.revolve(pmp, P(0.5, 0.05, 0.5), UP, [(0, 0), (0.3, 0), (0.46, 0.15), (0.46, 0.55), (0.3, 0.7), (0.24, 0.7)], solid=False)
-    m.cylinder(steel, P(0.5, 0.7, 0.5), P(0.5, 1.05, 0.5), 0.24, solid=False, seg=12)
-    m.cylinder(pmp, P(0.5, 1.05, 0.5), P(0.5, 1.9, 0.5), 0.4, seg=16)
-    m.dome(pmp, P(0.5, 1.9, 0.5), UP, 0.4, 0.18, solid=False, seg=16)
+    m.cylinder(steel, P(0.5, 0.7, 0.5), P(0.5, 1.05, 0.5), 0.25, solid=False)
+    m.cylinder(pmp, P(0.5, 1.05, 0.5), P(0.5, 1.9, 0.5), 0.4)
+    m.cylinder(steel, P(0.5, 1.9, 0.5), P(0.5, 2.0, 0.5), 0.3125, solid=False)
     m.box(steel, P(0.3, 1.25, 0.12), P(0.7, 1.6, -0.05), solid=False)
     m.cells.discard((0, 0, 0))
     m.port("steam", (2, 13, -4))
@@ -577,7 +658,7 @@ def turbine():
     m.box(conc, P(-1.0, -3.0, 3.8), P(2.0, -0.85, 0.0))
     m.box(gen, P(-0.4, 1.7, 3.2), P(1.4, 2.2, 0.5))
     for dx in (0.15, 0.5, 0.85):
-        m.cylinder("fission_porcelain", P(dx, -0.25, -0.02), P(dx, -0.25, -0.38), 0.09, solid=False, seg=8)
+        m.box("fission_porcelain", P(dx - 0.0625, -0.3125, -0.02), P(dx + 0.0625, -0.1875, -0.375), solid=False)
     m.box(steel, P(-0.05, -0.6, 0.02), P(1.05, 0.05, -0.05), solid=False)
     # the generator's outboard bearing pedestal; the shaft and the coupling past it are drawn turning by the renderer
     m.box(steel, P(0.05, -3.0, 4.05), P(0.95, -0.05, 3.8))
@@ -587,6 +668,8 @@ def turbine():
     m.box(cas, P(-1.8, -1.0, lp1), P(2.8, ay - 0.05, lp0))
     # the hood: the upper half of a cylinder about the shaft, from +x over the top to -x (u is +x, w comes out as -y)
     m.revolve(cas, P(ax, ay, lp0), FWD, [(0, 0), (2.3, 0), (2.3, lp1 - lp0), (0, lp1 - lp0)], seg=16, solid=False, u=X_AXIS, arc=(math.pi, TAU))
+    for f in (5.5, 7.5):
+        m.revolve(fl, P(ax, ay, f), FWD, [(2.3, 0), (2.4375, 0), (2.4375, 0.125), (2.3, 0.125)], solid=False, u=X_AXIS, arc=(math.pi, TAU))
     m.box(cas, P(-1.8, ay, lp1), P(2.8, 2.8, lp0), solid=True, faces="")
     m.box(fl, P(-1.95, ay - 0.08, lp1 + 0.1), P(2.95, ay + 0.08, lp0 - 0.1), solid=False)
     m.cylinder(cas, P(ax, ay, lp0 - 0.15), P(ax, ay, lp0), 0.7)
@@ -595,6 +678,7 @@ def turbine():
     m.box(cond, P(-1.8, -3.0, lp1 + 0.2), P(2.8, -1.0, lp0 - 0.2))
     for f0, f1 in ((lp0, 6.35), (6.65, lp1)):
         m.revolve(cond, P(-1.8, -2.0, f0), FWD, [(0, 0), (0.75, 0), (0.75, f1 - f0), (0, f1 - f0)], seg=16)
+        m.revolve(fl, P(-1.8, -2.0, f0 + 0.125), FWD, [(0.75, 0), (0.875, 0), (0.875, 0.125), (0.75, 0.125)], solid=False)
     m.cylinder(ins, P(-2.4, -2.5, 5.5), P(-3.0, -2.5, 5.5), 0.3)
     m.cylinder(ins, P(-2.4, -2.5, 7.5), P(-3.0, -2.5, 7.5), 0.3)
     m.box(cond, P(2.8, -3.0, 6.9), P(3.35, -2.2, 6.1))
@@ -613,11 +697,12 @@ def turbine():
     for vx in (-1.0, 2.0):
         m.box(conc, P(vx - 0.45, -3.0, 12.55), P(vx + 0.45, -1.0, 11.65))
         m.cylinder(ins, P(vx, -1.0, 12.1), P(vx, 1.1, 12.1), 0.4)
-        m.cylinder("fission_structural", P(vx, 1.1, 12.1), P(vx, 1.3, 12.1), 0.3, solid=False, seg=12)
-        m.cylinder("fission_actuator", P(vx, 1.3, 12.1), P(vx, 2.1, 12.1), 0.22, solid=False, seg=12)
+        m.cylinder("fission_structural", P(vx, 1.1, 12.1), P(vx, 1.3, 12.1), 0.3125, solid=False)
+        m.cylinder("fission_actuator", P(vx, 1.3, 12.1), P(vx, 2.1, 12.1), 0.25, solid=False)
         m.pipe(ins, [P(vx, 0.5, 11.85), P(vx, 0.5, 11.2), P(ax + (0.55 if vx > 0 else -0.55), ay, 11.2)], 0.2)
     m.cylinder(ins, P(-1.0, -0.6, 12.1), P(2.0, -0.6, 12.1), 0.25, caps=False)
-    m.cylinder(ins, P(0.5, -0.6, 12.1), P(0.5, 0.75, 12.5), 0.22)
+    m.cylinder(ins, P(0.5, -0.6, 12.1), P(0.5, 0.75, 12.5), 0.22, draw=False)
+    m.cylinder(ins, P(0.5, -0.6, 12.5), P(0.5, 0.75, 12.5), 0.22)
     m.cylinder(steel, P(0.5, 0.7, 12.5), P(0.5, 0.95, 12.5), 0.34)
     m.cells.discard((0, 0, 0))
     m.port("steam", (0, 0, -13))
@@ -646,24 +731,28 @@ def cooling_tower():
     cr, cf = TOWER_CENTRE
     centre = P(cr, 0, cf)
     seg = 72
-    ys = [SHELL_FROM + k * (TOP_Y - SHELL_FROM) / 33 for k in range(34)]
     thick = 0.3
-    outer = [(tower_radius(y), y) for y in ys]
+    # the shell in one-metre lifts, each a chamfered square ring stepped in or out from the one below
+    outer = []
+    for y in range(int(SHELL_FROM), int(TOP_Y)):
+        r = round(tower_radius(y + 0.5) * 8) / 8
+        outer += [(r, y), (r, y + 1)]
     m.revolve(conc, centre, UP, outer, seg=seg, solid=False)
     m.revolve(inner, centre, UP, [(r - thick, y) for r, y in outer][::-1], seg=seg, solid=False)
     # the lip at the top and the ring beam at the foot
-    m.revolve(conc, centre, UP, [(tower_radius(TOP_Y) - thick, TOP_Y), (tower_radius(TOP_Y) + 0.15, TOP_Y)], seg=seg, solid=False)
+    top = outer[-1][0]
+    m.revolve(conc, centre, UP, [(top - thick, TOP_Y - 0.25), (top + 0.25, TOP_Y - 0.25), (top + 0.25, TOP_Y + 0.25),
+                                 (top - thick, TOP_Y + 0.25), (top - thick, TOP_Y - 0.25)], seg=seg, solid=False)
     m.revolve(conc, centre, UP, [(BASE_R + 0.2, SHELL_FROM - 0.5), (BASE_R + 0.2, SHELL_FROM), (BASE_R - thick, SHELL_FROM),
                                  (BASE_R - thick - 0.2, SHELL_FROM - 0.5), (BASE_R + 0.2, SHELL_FROM - 0.5)], seg=seg, solid=False)
-    # raker columns in crossed pairs from the pond's rim to the ring beam
-    pairs = 36
-    for k in range(pairs):
-        a = TAU * k / pairs
-        for lean in (-1, 1):
-            a0, a1 = a, a + lean * TAU / pairs * 0.5
-            lo = (cr + BASE_R * math.cos(a0), 0.8, -(cf + BASE_R * math.sin(a0)))
-            hi = (cr + BASE_R * math.cos(a1), SHELL_FROM - 0.4, -(cf + BASE_R * math.sin(a1)))
-            m.cylinder(conc, lo, hi, 0.16, caps=False, solid=False, seg=6)
+    # the columns from the pond's rim to the ring beam, paired, along the ring beam's flats and chamfers
+    ring = octagon(BASE_R)
+    for (a0, b0), (a1, b1) in zip(ring, ring[1:] + ring[:1]):
+        for k in (0.25, 0.75):
+            x, f = cr + a0 + (a1 - a0) * k, cf + b0 + (b1 - b0) * k
+            for d in (-0.375, 0.375):
+                c = (x + d * (a1 - a0) / math.hypot(a1 - a0, b1 - b0), f + d * (b1 - b0) / math.hypot(a1 - a0, b1 - b0))
+                m.box(conc, P(c[0] - 0.1875, 0.8, c[1] + 0.1875), P(c[0] + 0.1875, SHELL_FROM - 0.5, c[1] - 0.1875), solid=False)
     # the pond's rim wall and the water inside
     m.revolve(conc, centre, UP, [(BASE_R + 0.8, 0), (BASE_R + 0.8, 0.8), (BASE_R - 0.1, 0.8), (BASE_R - 0.1, 0.55)], seg=seg, solid=False)
     m.revolve("fission_water", centre, UP, [(BASE_R - 0.1, 0.55), (0, 0.55)], seg=seg, solid=False)
@@ -671,7 +760,8 @@ def cooling_tower():
     fill_r = tower_radius(4.0) - thick - 0.1
     m.revolve("fission_fill", centre, UP, [(0, 3.4), (fill_r, 3.4), (fill_r, 4.4), (0, 4.4)], seg=seg, solid=False)
     # the hot-water riser from the inlet up the inside of the rim to the distribution header over the fill
-    m.pipe("fission_insulation", [P(2.5, 0.8, 1.2), P(2.5, 5.0, 1.2), P(cr, 5.0, cf)], 0.35, solid=False)
+    m.pipe("fission_insulation", [P(2.5, 0.8, 1.2), P(2.5, 5.0, 1.2), P(cr, 5.0, cf)], 0.35, solid=False,
+           route=[P(2.5, 0.8, 1.2), P(2.5, 5.0, 1.2), P(2.5, 5.0, cf), P(cr, 5.0, cf)])
     m.cylinder("fission_structural", P(cr, 0, cf), P(cr, 5.0, cf), 0.25, solid=False)
     # cells: the shell, a ring each metre up; the ring beam; the rim wall
     for y in range(int(SHELL_FROM) - 1, int(TOP_Y)):
@@ -697,7 +787,6 @@ def cooling_tower():
 
 def write_obj(name, plant):
     lines = [f"# {name}: generated by tools/paint_fission.py", f"mtllib {name}.mtl"]
-    lines += ["vt 0 0", "vt 1 0", "vt 1 1", "vt 0 1"]
     by_mat = {}
     for q in plant.quads:
         by_mat.setdefault(q[0], []).append(q)
@@ -708,10 +797,12 @@ def write_obj(name, plant):
         for _, ps, uv, n in quads:
             for p in ps:
                 body.append("v %.4f %.4f %.4f" % p)
+            for t in uv:
+                body.append("vt %.4f %.4f" % t)
             body.append("vn %.4f %.4f %.4f" % n)
             v += 4
             n_index = v // 4
-            body.append(f"f {v - 3}/1/{n_index} {v - 2}/2/{n_index} {v - 1}/3/{n_index} {v}/4/{n_index}")
+            body.append("f " + " ".join(f"{v - 3 + k}/{v - 3 + k}/{n_index}" for k in range(4)))
     (MODELS / "block" / f"{name}.obj").write_text("\n".join(lines + body) + "\n")
     mtl = []
     for mat in sorted(by_mat):
@@ -726,13 +817,11 @@ def coupling():
     """The shaft between the generator and the low-pressure turbine and its bolted coupling, turned about the shaft by the renderer."""
     m = Plant()
     ax, ay = 0.5, 0.5
-    m.cylinder("fission_shaft", P(ax, ay, 4.0), P(ax, ay, 4.62), 0.16, solid=False, seg=12)
-    for f0 in (4.18, 4.33):
-        m.cylinder("fission_flange", P(ax, ay, f0), P(ax, ay, f0 + 0.12), 0.34, solid=False, seg=16)
-    for k in range(6):
-        a = TAU * k / 6
-        x, y = ax + 0.25 * math.cos(a), ay + 0.25 * math.sin(a)
-        m.box("fission_shaft", P(x - 0.04, y - 0.04, 4.46), P(x + 0.04, y + 0.04, 4.14), solid=False)
+    m.cylinder("fission_shaft", P(ax, ay, 4.0), P(ax, ay, 4.625), 0.1875, solid=False)
+    for f0 in (4.1875, 4.3125):
+        m.cylinder("fission_flange", P(ax, ay, f0), P(ax, ay, f0 + 0.125), 0.375, solid=False)
+    for x, y in ((ax - 0.25, ay), (ax + 0.25, ay), (ax, ay - 0.25), (ax, ay + 0.25)):
+        m.box("fission_shaft", P(x - 0.0625, y - 0.0625, 4.5), P(x + 0.0625, y + 0.0625, 4.125), solid=False)
     return m
 
 

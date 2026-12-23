@@ -29,7 +29,7 @@ public final class FissionClient {
     private static final PartialModel REACTOR = PartialModel.of(Fundamentals.id("block/pressurised_water_reactor_mesh"));
     private static final PartialModel TURBINE = PartialModel.of(Fundamentals.id("block/steam_turbine_mesh"));
     private static final PartialModel TOWER = PartialModel.of(Fundamentals.id("block/cooling_tower_mesh"));
-    private static final PartialModel COUPLING = PartialModel.of(Fundamentals.id("block/steam_turbine_coupling"));
+    private static final PartialModel COUPLING = PartialModel.of(Fundamentals.id("block/steam_turbine_coupling_mesh"));
 
     private FissionClient() {}
 
