@@ -213,13 +213,19 @@ public class KilnTests {
     public void aPinionTwoOutAndOneUpFromACornerDrivesATwoWideKiln(GameTestHelper helper) {
         // the axis is on the seam at y 3, z 3: the pinion's centre stands 2.5 out and 1.5 up from it, on the gear's teeth
         geared(helper, 2, 2, true, 4, 5);
-        // on the corner's diagonal it stands inside the ring
-        geared(helper, 2, 10, true, 4, 12);
         helper.runAtTickTime(40, () -> {
             for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) helper.assertTrue(geared(helper, 3, y, z), "the gear goes round the whole cross-section");
             helper.assertTrue(!geared(helper, 2, 2, 2) && !geared(helper, 4, 3, 3), "and only that one");
             turns(helper, 2, 2, -64F / 5);
-            turns(helper, 2, 10, 0);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aPinionOnTheCornerDiagonalStandsInsideATwoWideKilnsRing(GameTestHelper helper) {
+        geared(helper, 2, 2, true, 4, 4);
+        helper.runAtTickTime(40, () -> {
+            turns(helper, 2, 2, 0);
             helper.succeed();
         });
     }
@@ -228,11 +234,18 @@ public class KilnTests {
     public void aPinionThreeOutAndTwoUpFromTheAxisDrivesAThreeWideKiln(GameTestHelper helper) {
         // the axis runs through y 3, z 3; the pinion at y 5, z 6 stands three out and two up from it
         geared(helper, 3, 2, true, 5, 6);
-        // one block nearer, on the corner's diagonal, it stands inside the ring
-        geared(helper, 3, 10, true, 5, 13);
         helper.runAtTickTime(40, () -> {
             turns(helper, 3, 2, -64F / 7);
-            turns(helper, 3, 10, 0);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aPinionOnTheCornerDiagonalStandsInsideAThreeWideKilnsRing(GameTestHelper helper) {
+        // one block nearer than three out and two up, it stands inside the ring and drives nothing
+        geared(helper, 3, 2, true, 5, 5);
+        helper.runAtTickTime(40, () -> {
+            turns(helper, 3, 2, 0);
             helper.succeed();
         });
     }

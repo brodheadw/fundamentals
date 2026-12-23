@@ -14,7 +14,7 @@ public final class CoolingTowerScenes {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("cooling_tower", CoolingTowerPonderText.HEADER);
         scene.configureBasePlate(0, 0, 31);
-        scene.scaleSceneView(0.25f);
+        scene.scaleSceneView(0.16f);
         scene.showBasePlate();
         scene.idle(5);
 

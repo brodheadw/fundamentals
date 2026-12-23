@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.54.0
+- Ponder scenes for every machine: the rotary kiln, bloomery, fluid-bed roaster, acid plant, flotation bank, magnetomigration line, acid handling, arc furnace, solar panels, tesla coil, cell banks, vanadium flow stack, flywheel store, the pressurised water reactor, steam turbine, cooling tower and spent fuel, the thermometers, weather instruments, prospecting, seismic survey, blasting, the Faraday cage and the blast door
+- A second mixer-settler scene shows how big a separation plant is: the whole tree is thirteen cuts and 200 stages, at least 1,800 casings and 200 mixers. The book's cuts entry says so too
+- JEI shows solvent extraction (feed, extractant, strip acid, stages, casings, light and heavy products, spent liquor), the bloomery, magnetomigration and the magnet rebuilds
+- The rotary kiln is driven through a Girth Gear you fit round it, meshing with a small cogwheel beside it, on kilns one, two and three wide (2:1, 5:1 and 7:1). Kilns already driven through the old automatic gear get one fitted on load. The kiln drum is now called Rotary Kiln
+- The flotation bank has a froth launder along one side, impeller standpipes under its mixers, and a froth that looks like froth
+- The reactor plant, turbine-generator and cooling tower are drawn blocky, on the pixel grid; the turbine's coupling no longer shows a missing model
+- Vanilla gold ore no longer generates in the overworld; gold comes from native gold in river and beach placers and quartz and antimony veins
+- The mixer-settler Ponder scene shows its liquor and acid in plastic tanks, as the rules require
 - Create's parts are made of what they are made of: the electron tube is a glass envelope, copper lead and iron anode (no rose quartz); the precision mechanism, steam engine, steam whistle and goggles are brass, the desk bell bronze, the wrench, weighted ejector and toolbox sheet iron. The transmitter and pulse timer keep time on a quartz resonator. Zinc chain and the zinc chain drive are gone
 - Vanilla's compass needle is stroked on magnetite, the clock is brass round a quartz resonator, and the spyglass is a polished lens in a brass tube
 - The Factory: circuit boards are clad in copper, the turbine engine has a superalloy hot section and a titanium compressor, the crankshaft is forged molybdenum steel, the surface scanner listens with a seismometer, segmented displays are LEDs, thermite is aluminium powder and hematite, glass insulators are toughened glass, and the slime resistor is gone
