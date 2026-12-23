@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "GGG",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "tag": "c:nuggets/copper"
+    },
+    "G": {
+      "item": "fundamentals:tempered_glass_pane"
+    },
+    "O": {
+      "tag": "c:nuggets/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfmg:glass_insulator_segment"
+  }
+}

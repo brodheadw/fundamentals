@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "fundamentals:raw_hematite"
+    },
+    {
+      "item": "fundamentals:raw_hematite"
+    },
+    {
+      "item": "fundamentals:aluminium_powder"
+    },
+    {
+      "item": "fundamentals:aluminium_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:thermite_powder"
+    }
+  ]
+}

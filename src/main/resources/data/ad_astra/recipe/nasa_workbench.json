@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "|#|",
+    "MCM",
+    "#B#"
+  ],
+  "key": {
+    "#": {
+      "tag": "ad_astra:steel_plates"
+    },
+    "B": {
+      "tag": "ad_astra:steel_blocks"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    },
+    "|": {
+      "tag": "ad_astra:iron_rods"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:nasa_workbench"
+  }
+}

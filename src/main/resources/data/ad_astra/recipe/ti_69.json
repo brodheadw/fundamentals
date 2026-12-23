@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "#P#",
+    "#B#"
+  ],
+  "key": {
+    "#": {
+      "tag": "ad_astra:steel_plates"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "L": {
+      "item": "fundamentals:lcd_panel"
+    },
+    "P": {
+      "item": "fundamentals:microprocessor"
+    },
+    "B": {
+      "item": "fundamentals:lfp_cell"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:ti_69"
+  }
+}

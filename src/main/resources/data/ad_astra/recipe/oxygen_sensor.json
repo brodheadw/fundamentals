@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#F#",
+    "#Z#",
+    "#M#"
+  ],
+  "key": {
+    "#": {
+      "tag": "ad_astra:ostrum_plates"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    },
+    "Z": {
+      "item": "fundamentals:yttria_stabilised_zirconia"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:oxygen_sensor"
+  }
+}
