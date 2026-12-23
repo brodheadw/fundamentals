@@ -20,8 +20,13 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Rings, gear and hood",
-      "text": "A narrow kiln rides on steel rings on every other length; set a kiln support under them, its rollers along the drum. One length in four carries the girth gear, a large cogwheel: a small cogwheel on its diagonal meshes with it, to drive the kiln or be driven by it. A firing hood at the hot end lets what comes out fall to whatever stands below it, as clinker drops into a cooler."
+      "title": "Rings and hood",
+      "text": "A narrow kiln rides on steel rings on every other length; set a kiln support under them, its rollers along the drum. A firing hood at the hot end lets what comes out fall to whatever stands below it, as clinker drops into a cooler."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Girth gear",
+      "text": "A real kiln is turned by a girth gear, a ring of cast steel teeth round the shell, and a pinion beside it. Use a girth gear on a length to fit one round the kiln there. A small cogwheel on the kiln's axis meshes with it, to drive the kiln or be driven by it: on a narrow kiln's diagonal, turning twice as fast; round a wider one, two blocks out and one up or down from a corner, or one out and two up, five times as fast round two across, seven round three."
     },
     {
       "type": "patchouli:text",

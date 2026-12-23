@@ -5,7 +5,7 @@ import ai.gsmc.fundamentals.kiln.Kiln;
 import ai.gsmc.fundamentals.kiln.KilnDrumBlockEntity;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import ai.gsmc.fundamentals.kiln.KilnShape;
+import ai.gsmc.fundamentals.kiln.KilnDrumBlock;
 import com.drmangotea.tfmg.registry.TFMGBlocks;
 import com.drmangotea.tfmg.registry.TFMGFluids;
 import com.simibubi.create.AllBlocks;
@@ -19,8 +19,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -150,34 +154,120 @@ public class KilnTests {
         });
     }
 
-    /** The length of a row at x 2 to 5 that carries the girth gear, by world position. */
-    private static int gearedX(GameTestHelper helper) {
-        for (int x = 2; x <= 5; x++) if (KilnShape.geared(Direction.Axis.X, helper.absolutePos(new BlockPos(x, 2, 2)))) return x;
-        throw new IllegalStateException("four lengths always hold one geared");
-    }
-
     private static void cog(GameTestHelper helper, BlockPos at) {
         helper.setBlock(at, AllBlocks.COGWHEEL.getDefaultState().setValue(RotatedPillarKineticBlock.AXIS, Direction.Axis.X));
+    }
+
+    private static boolean geared(GameTestHelper helper, int x, int y, int z) {
+        return helper.getBlockState(new BlockPos(x, y, z)).getValue(KilnDrumBlock.GEARED);
+    }
+
+    /** Fits a girth gear round the cross-section of {@code at} as a player does, and checks the gear was used. */
+    private static void fit(GameTestHelper helper, BlockPos at) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Kiln.girthGear()));
+        helper.useBlock(at, player);
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "fitting the girth gear uses it");
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public void theGirthGearDrivesASmallCogwheelOnItsDiagonal(GameTestHelper helper) {
         for (int x = 2; x <= 5; x++) drum(helper, x, 2, 2);
-        int geared = gearedX(helper);
-        cog(helper, new BlockPos(geared, 3, 3));
+        fit(helper, new BlockPos(3, 2, 2));
+        cog(helper, new BlockPos(3, 3, 3));
         motor(helper, new BlockPos(1, 2, 2), 32);
-        helper.succeedWhen(() -> helper.assertTrue(speed(helper, geared, 3, 3) == -64,
-                "a large gear turns a small cog twice as fast the other way: -64, not " + speed(helper, geared, 3, 3)));
+        helper.succeedWhen(() -> helper.assertTrue(speed(helper, 3, 3, 3) == -64,
+                "a large gear turns a small cog twice as fast the other way: -64, not " + speed(helper, 3, 3, 3)));
+    }
+
+    /** A kiln {@code size} across at x 2 to 4 and z from {@code z}, a gear fitted round x 3, and a small cogwheel at x 3 driven at 64 RPM. */
+    private static void geared(GameTestHelper helper, int size, int z, boolean fitted, int cogY, int cogZ) {
+        for (int x = 2; x <= 4; x++) for (int y = 2; y < 2 + size; y++) for (int dz = 0; dz < size; dz++) drum(helper, x, y, z + dz);
+        if (fitted) fit(helper, new BlockPos(3, 2, z));
+        cog(helper, new BlockPos(3, cogY, cogZ));
+        motor(helper, new BlockPos(2, cogY, cogZ), 64);
+    }
+
+    /** After two seconds, every length of the kiln at z turns at {@code rpm}. */
+    private static void turns(GameTestHelper helper, int size, int z, float rpm) {
+        for (int x = 2; x <= 4; x++) for (int y = 2; y < 2 + size; y++) for (int dz = 0; dz < size; dz++) {
+            float at = speed(helper, x, y, z + dz);
+            helper.assertTrue(Math.abs(at - rpm) < 0.01, "the kiln at z " + z + " turns at " + rpm + ", not " + at + " at " + x + "," + y + "," + (z + dz));
+        }
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
-    public void aSmallCogwheelOnItsDiagonalDrivesTheKiln(GameTestHelper helper) {
-        for (int x = 2; x <= 5; x++) drum(helper, x, 2, 2);
-        int geared = gearedX(helper);
-        cog(helper, new BlockPos(geared, 3, 3));
-        motor(helper, new BlockPos(geared - 1, 3, 3), 64);
-        helper.succeedWhen(() -> {
-            for (int x = 2; x <= 5; x++) helper.assertTrue(speed(helper, x, 2, 2) == -32, "the whole kiln turns at -32, not " + speed(helper, x, 2, 2));
+    public void aSmallCogwheelOnTheGirthGearsDiagonalDrivesANarrowKiln(GameTestHelper helper) {
+        geared(helper, 1, 2, true, 3, 3);
+        // no gear fitted: a cogwheel on the diagonal touches nothing
+        geared(helper, 1, 8, false, 3, 9);
+        helper.runAtTickTime(40, () -> {
+            helper.assertTrue(geared(helper, 3, 2, 2) && !geared(helper, 2, 2, 2), "the gear goes round the length it was fitted to");
+            turns(helper, 1, 2, -32);
+            turns(helper, 1, 8, 0);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aPinionTwoOutAndOneUpFromACornerDrivesATwoWideKiln(GameTestHelper helper) {
+        // the axis is on the seam at y 3, z 3: the pinion's centre stands 2.5 out and 1.5 up from it, on the gear's teeth
+        geared(helper, 2, 2, true, 4, 5);
+        // on the corner's diagonal it stands inside the ring
+        geared(helper, 2, 10, true, 4, 12);
+        helper.runAtTickTime(40, () -> {
+            for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) helper.assertTrue(geared(helper, 3, y, z), "the gear goes round the whole cross-section");
+            helper.assertTrue(!geared(helper, 2, 2, 2) && !geared(helper, 4, 3, 3), "and only that one");
+            turns(helper, 2, 2, -64F / 5);
+            turns(helper, 2, 10, 0);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void aPinionThreeOutAndTwoUpFromTheAxisDrivesAThreeWideKiln(GameTestHelper helper) {
+        // the axis runs through y 3, z 3; the pinion at y 5, z 6 stands three out and two up from it
+        geared(helper, 3, 2, true, 5, 6);
+        // one block nearer, on the corner's diagonal, it stands inside the ring
+        geared(helper, 3, 10, true, 5, 13);
+        helper.runAtTickTime(40, () -> {
+            turns(helper, 3, 2, -64F / 7);
+            turns(helper, 3, 10, 0);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void breakingAGearedLengthDropsTheGearAndTakesItOffTheCrossSection(GameTestHelper helper) {
+        for (int x = 2; x <= 4; x++) for (int y = 2; y <= 3; y++) for (int z = 2; z <= 3; z++) drum(helper, x, y, z);
+        fit(helper, new BlockPos(3, 2, 2));
+        helper.getLevel().destroyBlock(helper.absolutePos(new BlockPos(3, 3, 3)), true);
+        helper.assertTrue(!geared(helper, 3, 2, 2) && !geared(helper, 3, 3, 2) && !geared(helper, 3, 2, 3), "the rest of the ring loses the gear");
+        helper.assertItemEntityPresent(Kiln.girthGear(), new BlockPos(3, 3, 3), 2);
+        helper.succeed();
+    }
+
+    /** A narrow kiln saved before gears were fitted by hand, driven through its old gear: where one length in four had one. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public void anOldNarrowKilnDrivenThroughItsGearKeepsIt(GameTestHelper helper) {
+        int old = -1;
+        for (int x = 2; x <= 5; x++) if (Math.floorMod(helper.absolutePos(new BlockPos(x, 2, 2)).getX(), 4) == 1) old = x;
+        int at = old;
+        for (int x = 2; x <= 5; x++) {
+            drum(helper, x, 2, 2);
+            drum(helper, x, 2, 8);
+            // as it was read from a save made before
+            for (int z : new int[] {2, 8}) helper.getBlockEntity(new BlockPos(x, 2, z)).loadWithComponents(new CompoundTag(), helper.getLevel().registryAccess());
+        }
+        cog(helper, new BlockPos(at, 3, 3));
+        motor(helper, new BlockPos(at - 1, 3, 3), 64);
+        // no cogwheel on the old gear's diagonal: nothing to keep
+        helper.runAtTickTime(40, () -> {
+            helper.assertTrue(geared(helper, at, 2, 2), "the old gear is fitted");
+            for (int x = 2; x <= 5; x++) helper.assertTrue(x == at || !geared(helper, x, 2, 2), "and no other");
+            for (int x = 2; x <= 5; x++) helper.assertTrue(!geared(helper, x, 2, 8), "a kiln with no cogwheel on it gets none");
+            for (int x = 2; x <= 5; x++) helper.assertTrue(speed(helper, x, 2, 2) == -32, "the kiln still turns at -32, not " + speed(helper, x, 2, 2));
+            helper.succeed();
         });
     }
 }

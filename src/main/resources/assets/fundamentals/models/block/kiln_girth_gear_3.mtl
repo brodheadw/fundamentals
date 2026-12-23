@@ -1,0 +1,6 @@
+newmtl steel
+map_Kd tfmg:block/large_steel_cogwheel
+
+newmtl band
+map_Kd fundamentals:block/kiln_tyre
+

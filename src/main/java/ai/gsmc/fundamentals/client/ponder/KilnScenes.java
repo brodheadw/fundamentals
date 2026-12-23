@@ -1,6 +1,8 @@
 package ai.gsmc.fundamentals.client.ponder;
 
 import ai.gsmc.fundamentals.Fundamentals;
+import ai.gsmc.fundamentals.kiln.Kiln;
+import ai.gsmc.fundamentals.kiln.KilnDrumBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -42,11 +44,17 @@ public final class KilnScenes {
         scene.overlay().showText(90).text(t[2]).pointAt(util.vector().blockSurface(util.grid().at(7, 2, 3), Direction.UP)).placeNearTarget().attachKeyFrame();
         scene.idle(100);
 
+        BlockPos geared = util.grid().at(5, 2, 3);
+        scene.overlay().showControls(util.vector().blockSurface(geared, Direction.NORTH), Pointing.DOWN, 40).rightClick()
+                .withItem(new ItemStack(Kiln.girthGear()));
+        scene.idle(45);
+        scene.world().modifyBlock(geared, s -> s.setValue(KilnDrumBlock.GEARED, true), false);
+        scene.idle(10);
         scene.world().showSection(util.select().position(5, 3, 4), Direction.DOWN);
         scene.idle(5);
         scene.world().setKineticSpeed(util.select().position(5, 3, 4), -64);
-        scene.overlay().showText(110).text(t[3]).pointAt(util.vector().blockSurface(util.grid().at(5, 3, 4), Direction.WEST)).placeNearTarget().attachKeyFrame();
-        scene.idle(120);
+        scene.overlay().showText(150).text(t[3]).pointAt(util.vector().blockSurface(util.grid().at(5, 3, 4), Direction.WEST)).placeNearTarget().attachKeyFrame();
+        scene.idle(160);
 
         scene.world().showSection(util.select().position(3, 1, 3), Direction.UP);
         scene.idle(5);
