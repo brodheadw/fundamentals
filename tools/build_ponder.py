@@ -47,7 +47,9 @@ def int_list(v):
 
 
 def fluid(id, amount):
-    return compound({"Fluid": compound({"id": string(f"fundamentals:{id}"), "amount": integer(amount)})})
+    """A one-block Create (or plastic/titanium) tank's NBT; Create reads TankContent, not Fluid."""
+    content = compound({"Fluid": compound({"id": string(id if ":" in id else f"fundamentals:{id}"), "amount": integer(amount)})}) if amount else compound({})
+    return compound({"Size": integer(1), "Height": integer(1), "Window": (1, 1), "TankContent": content})
 
 
 def structure(size, blocks):
