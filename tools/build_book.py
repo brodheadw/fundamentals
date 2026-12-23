@@ -333,7 +333,9 @@ def rare_earths():
         f"{count.capitalize()} cuts take the mixed liquor down to single elements. A battery too short for its cut does nothing; the goggles say how many stages it wants. "
         "The number is set by how alike the pair is: samarium leaves neodymium in eight, but neodymium from praseodymium takes thirty-two. "
         "A cut does not halve its liquor: a batch comes out light and heavy as the ore carries them. Monazite is nine parts lights to one of the rest, "
-        "and the clay's heavy liquor two-thirds yttrium, so europium and terbium come out a trickle.",
+        "and the clay's heavy liquor two-thirds yttrium, so europium and terbium come out a trickle. "
+        f"All {count} together are {sum(c['stages'] for c in tree.values())} stages: at least {9 * sum(c['stages'] for c in tree.values()):,} casings and as many mixers as stages, "
+        "twice the casings in plant vats. That is a real plant's scale; separation plants run hundreds to thousands of mixer-settlers in line.",
         f"The {count} cuts") + pages_of(
         "Europium is not cut from gadolinium at all, though P507 would do it in eighteen stages. It alone of the rare earths goes to a 2+ ion, and zinc takes it there. "
         f"{batch:,} mB of {pretty(feed)}, a zinc nugget and {acid} mB of sulfuric acid under a mixer give {left} mB of {pretty(gadolinium)}, and the europium drops "

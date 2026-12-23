@@ -15,7 +15,8 @@ public final class FundamentalsPonderPlugin implements PonderPlugin {
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(Fundamentals.id("mixer_settler"))
-                .addStoryBoard("mixer_settler", MixerSettlerScenes::battery);
+                .addStoryBoard("mixer_settler", MixerSettlerScenes::battery)
+                .addStoryBoard("separation_plant", SeparationPlantScenes::plant);
         helper.forComponents(Fundamentals.id("kiln_drum"), Fundamentals.id("kiln_hood"), Fundamentals.id("kiln_support"))
                 .addStoryBoard("kiln", KilnScenes::kiln);
         helper.forComponents(Fundamentals.id("bloomery"))
