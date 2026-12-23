@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "LGL",
+    " W "
+  ],
+  "key": {
+    "G": {
+      "tag": "createbigcannons:glass"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "fundamentals:activated_carbon"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:gas_mask"
+  }
+}

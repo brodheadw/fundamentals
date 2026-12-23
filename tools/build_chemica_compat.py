@@ -67,6 +67,8 @@ SWITCHED_OFF = {
     "mixing/nitrogen_dioxide": "ammonia burnt with no oxygen and its catalyst used up; the vat's, with oxygen over platinum, stands in",
     "vat_machine_recipe/electrolysis/charcoal_dust": "charcoal does not electrolyse into coal",
     "vat_machine_recipe/vat_reaction/reformate": "benzene reformed back into aromatics; reformate is what reforming naphtha gives",
+    "vat_machine_recipe/leaching_ochrum": "gold does not dissolve in sulfuric acid; it wants cyanide or aqua regia",
+    "vat_machine_recipe/leaching_lead": "lead sulfate is insoluble, so sulfuric acid coats lead instead of dissolving it",
 }
 ORE_ITEM = re.compile(r"chemica:((deepslate_)?[a-z]+_ore|raw_[a-z_]+|crushed_raw_[a-z]+|crushed_graphite|([a-z]+_grade_)?rutile_(crystal|dust)"
                       r"|fervorite|zelosite|antimony_(ingot|nugget|dust))")
@@ -130,6 +132,10 @@ def single(id, amount):
 
 # Chemistry Chemica gets wrong, put right: each its real reactants, conditions and byproducts.
 REPAIRED = {
+    # solder paste is tin-lead solder powder in a flux binder, not silver
+    "mixing/solder_solution": {"ingredients": [single("chemica:epoxy_resin", 500), {"count": 2, "item": "fundamentals:solder"}]},
+    # a board is clad in copper foil and etched; gold is only plated on its contacts
+    "deploying/coated_epoxy_circuit_board": {"ingredients": [{"item": "chemica:empty_epoxy_circuit_board"}, {"tag": "c:plates/copper"}]},
     # Ostwald's first step: 4 NH3 + 7 O2 over platinum, which is a catalyst and comes back
     "vat_machine_recipe/mixing/nitrogen_dioxide": {"ingredients": [single("chemica:ammonia", 1000), single("chemica:oxygen", 1750), {"item": "chemica:platinum_catalyst"}],
                                                    "results": [{"amount": 750, "id": "chemica:nitrogen_dioxide"}, {"id": "chemica:platinum_catalyst"}]},

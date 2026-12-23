@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "W",
+    "N"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "N": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:electron_tube"
+  }
+}

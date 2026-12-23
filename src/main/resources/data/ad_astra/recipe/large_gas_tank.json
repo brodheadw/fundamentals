@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " | ",
+    "#G#",
+    "#G#"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/aluminium_scandium"
+    },
+    "G": {
+      "item": "ad_astra:gas_tank"
+    },
+    "|": {
+      "item": "ad_astra:steel_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:large_gas_tank"
+  }
+}

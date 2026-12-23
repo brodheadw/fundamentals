@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BAB"
+  ],
+  "key": {
+    "A": {
+      "item": "tfmg:rebar"
+    },
+    "B": {
+      "tag": "c:ingots/molybdenum_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfmg:crankshaft"
+  }
+}

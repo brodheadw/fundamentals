@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemica"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "chemica:epoxy_resin"
+    },
+    {
+      "count": 2,
+      "item": "fundamentals:solder"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "chemica:solder_solution"
+    }
+  ]
+}

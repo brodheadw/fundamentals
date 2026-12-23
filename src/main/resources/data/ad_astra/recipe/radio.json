@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "|  ",
+    "#Q#",
+    "#M#"
+  ],
+  "key": {
+    "#": {
+      "tag": "ad_astra:steel_plates"
+    },
+    "|": {
+      "tag": "ad_astra:steel_rods"
+    },
+    "Q": {
+      "item": "fundamentals:quartz_resonator"
+    },
+    "M": {
+      "item": "fundamentals:microcontroller"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:radio"
+  }
+}

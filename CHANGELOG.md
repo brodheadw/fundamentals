@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+- Create's parts are made of what they are made of: the electron tube is a glass envelope, copper lead and iron anode (no rose quartz); the precision mechanism, steam engine, steam whistle and goggles are brass, the desk bell bronze, the wrench, weighted ejector and toolbox sheet iron. The transmitter and pulse timer keep time on a quartz resonator. Zinc chain and the zinc chain drive are gone
+- Vanilla's compass needle is stroked on magnetite, the clock is brass round a quartz resonator, and the spyglass is a polished lens in a brass tube
+- The Factory: circuit boards are clad in copper, the turbine engine has a superalloy hot section and a titanium compressor, the crankshaft is forged molybdenum steel, the surface scanner listens with a seismometer, segmented displays are LEDs, thermite is aluminium powder and hematite, glass insulators are toughened glass, and the slime resistor is gone
+- Create: Nuclear: the reactor controller runs hafnium and boron carbide control rods off a microcontroller, the alarm is an alarm tube and a Geiger counter, the frame is stainless steel round a Zircaloy tube, reactor casing takes stainless plate, and the anti-radiation suit is lead sewn into leather
+- Big Cannons: AP shot, shells and autocannon rounds are a tungsten carbide penetrator in hardened steel; shot balls are antimonial lead; the smoke shell is white phosphorus; the gas mask filters through activated carbon. Autocannon cartridge sheet is cut from brass only
+- ComputerCraft: turtles carry an electric motor and a battery (nickel-metal hydride, or lithium iron phosphate in the advanced one); the advanced turtle and pocket computer upgrades need the advanced processor, memory and colour LCD that the advanced computer does, not gold
+- Ad Astra: no more steel from iron and coal in its alloying furnace; fins, nose cones and gas tanks are aluminium-scandium, engines are superalloy with a niobium nozzle, the etrium cell is a silicon wafer and the solar panel our photovoltaic panels, the oxygen sensor is yttria-stabilised zirconia, the radio a quartz-controlled microcontroller, the TI-69 a microprocessor, LCD and LFP cell, the etrionic capacitor supercapacitor cells, the NASA workbench is run by microcontrollers, and wheels have rubber tyres
+- Chemica: solder paste is our solder; epoxy boards are copper-clad; ochre and lead are no longer leached in sulfuric acid
+
 ## 0.53.0
 - Lepidolite gives everything it carries. The sulfuric acid leach now leaves a leached silica and 50 mB of hydrofluoric acid; cooled, the liquor drops a mixed alum and keeps the lithium sulfate
 - The mixed alum parts into potassium, rubidium and caesium alum (caesium crystallises first). Lime turns potassium alum into potassium sulfate, a potash for NPK fertiliser, with aluminium hydroxide and gypsum; with calcium chloride, rubidium and caesium alum give their chlorides

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createnuclear"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "CCCCC",
+    "CSGSC",
+    "CGZGC",
+    "CSGSC",
+    "CCCCC"
+  ],
+  "key": {
+    "C": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "G": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "S": {
+      "tag": "c:plates/stainless_steel"
+    },
+    "Z": {
+      "item": "fundamentals:zircaloy_tube"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createnuclear:reactor_frame"
+  }
+}

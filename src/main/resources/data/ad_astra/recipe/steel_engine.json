@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#N#",
+    "#E#",
+    " F "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/superalloy"
+    },
+    "N": {
+      "tag": "c:plates/niobium"
+    },
+    "E": {
+      "item": "ad_astra:engine_frame"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ad_astra:steel_engine"
+  }
+}

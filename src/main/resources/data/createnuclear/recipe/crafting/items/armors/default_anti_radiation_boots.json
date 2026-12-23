@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createnuclear"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "Y Y",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/lead"
+    },
+    "Y": {
+      "tag": "c:leathers"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createnuclear:default_anti_radiation_boots"
+  }
+}
